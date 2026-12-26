@@ -155,6 +155,10 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         return leashPersistenceListener;
     }
 
+    public RealWagonPrototypeManager getRealWagonPrototypeManager() {
+        return realWagonPrototypeManager;
+    }
+
     private void registerVanillaFixesCommand() {
         VanillaFixesCommand command = new VanillaFixesCommand(this);
         if (getCommand("vanillafixes") == null) {
