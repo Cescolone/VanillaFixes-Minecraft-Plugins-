@@ -12,9 +12,9 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.13.0
-- Ultima build del codice 0.13.0: riuscita nella run 138, artifact `VanillaFixes-019783de5ed0a095a3f9468e490cdc2c9d5272e6`
-- Stato: tredici MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.14.0
+- Ultima build del codice 0.14.0: in attesa di verifica
+- Stato: quattordici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: Portal Convoy; Real Wagon è rimandato
 
@@ -169,6 +169,25 @@ Parametro principale: delay-ticks.
 Parametri principali: enabled, notify-player, message.
 
 ### Mount Sync
+### Portal Convoy
+
+Portal Convoy mantiene insieme veicoli, passeggeri e mob legati durante il passaggio attraverso i portali.
+
+Comportamento attuale:
+
+- intercetta il passaggio di giocatori ed entità nei portali;
+- identifica il veicolo principale e l’albero dei passeggeri;
+- include i mob e le barche legati ai membri del convoglio;
+- lascia al server vanilla il trasferimento degli elementi già sincronizzati;
+- recupera dopo il passaggio le entità legate rimaste nel mondo di origine;
+- mantiene le distanze relative rispetto al veicolo o al giocatore principale;
+- evita teletrasporti duplicati per passeggeri già trasferiti;
+- supporta portali Nether ed End tramite gli eventi server-side;
+- funziona per Java e Bedrock tramite Geyser;
+- si ricarica con il comando di reload.
+
+Parametri principali: portal-convoy.enabled, max-companions.
+
 ### Dual Mount
 
 Dual Mount permette a due giocatori di condividere una cavalcatura.
@@ -339,6 +358,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Minecart Coupling | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Leash Chain Physics | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Dual Mount | 4 | Implementata, pronta al test | Da testare | Da testare |
+| Portal Convoy | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
@@ -392,7 +412,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [~] Boat Stability (in forse: la vanilla gestisce già il normale trasporto; da rivalutare solo per desync riproducibili).
 - [x] Mount Sync.
-- [ ] Portal Convoy.
+- [x] Portal Convoy.
 - [x] Minecart Coupling.
 - [x] Leash Chain Physics.
 - [x] Dual Mount.
@@ -475,4 +495,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Modifica Dual Mount compilata con successo nella run 138, artifact `VanillaFixes-019783de5ed0a095a3f9468e490cdc2c9d5272e6` pubblicato.
 - 2026-12-26 — Real Wagon rimandato: resta nel backlog approvato, ma verrà affrontato più avanti.
 - 2026-12-26 — Prossimo plugin selezionato: Portal Convoy.
+- 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione aggiornata a 0.14.0, build CI in attesa.
 
