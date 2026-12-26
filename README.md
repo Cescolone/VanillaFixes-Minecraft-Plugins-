@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.18.0
-- Ultima build del codice 0.17.0: riuscita nella run 175; è in preparazione la 0.18.0 senza Mob Nests & Territories
+- Ultima build del codice 0.18.0: riuscita nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d`; Mob Nests & Territories escluso
 - Stato: sedici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: Village Guards; Mob Nests & Territories è rimandato per una revisione futura, Real Wagon rimandato
@@ -522,7 +522,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.17.0 è la run 175; l’artifact pubblicato è `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e`. Include Lupo Alfa, Mob Nests & Territories e l’audit delle ricette delle Pozioni Vanilla Plus. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.18.0 è la run 184; l’artifact pubblicato è `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d`. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories è escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -595,5 +595,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Lupo Alfa completato e pronto per il test; prossimo plugin selezionato: Mob Nests & Territories.
 - 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
 - 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
-- 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener e configurazione non vengono più caricati, mentre il prototipo resta nella cronologia del repository per una futura riscrittura. Prossimo plugin: Village Guards.
+- 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener, sorgente e configurazione non vengono più inclusi nella build attiva, mentre il prototipo resta nella cronologia Git per una futura riscrittura. Versione 0.18.0 compilata con successo nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d` pubblicato. Prossimo plugin: Village Guards.
 
