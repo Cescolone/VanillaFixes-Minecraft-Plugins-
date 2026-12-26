@@ -143,7 +143,7 @@ public final class LeashPersistenceListener implements Listener {
         }
 
         for (Entity entity : event.getChunk().getEntities()) {
-            captureLeashable(entity);
+            captureLivingEntity(entity);
         }
         saveData();
     }
@@ -169,7 +169,7 @@ public final class LeashPersistenceListener implements Listener {
     private void captureLoadedLeashes() {
         for (World world : Bukkit.getWorlds()) {
             for (Entity entity : world.getEntities()) {
-                captureLeashable(entity);
+                captureLivingEntity(entity);
             }
         }
     }
@@ -189,8 +189,8 @@ public final class LeashPersistenceListener implements Listener {
         }
     }
 
-    private void captureLeashable(Entity entity) {
-        if (!(entity instanceof Leashable leashable) || !leashable.isLeashed()) {
+    private void captureLivingEntity(Entity entity) {
+        if (!(entity instanceof LivingEntity leashable) || !leashable.isLeashed()) {
             return;
         }
 
@@ -242,7 +242,7 @@ public final class LeashPersistenceListener implements Listener {
 
     private void restoreForEntity(Entity target) {
         LinkRecord record = links.get(target.getUniqueId());
-        if (record == null || !(target instanceof Leashable leashable)) {
+        if (record == null || !(target instanceof LivingEntity leashable)) {
             return;
         }
 
@@ -258,7 +258,7 @@ public final class LeashPersistenceListener implements Listener {
             }
 
             links.remove(target.getUniqueId());
-            captureLeashable(target);
+            captureLivingEntity(target);
             return;
         }
 
