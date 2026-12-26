@@ -30,6 +30,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private LeashPersistenceListener leashPersistenceListener;
     private LeashRecoveryListener leashRecoveryListener;
     private FletchingTableListener fletchingTableListener;
+    private VanillaPlusPotionListener vanillaPlusPotionListener;
 
     @Override
     public void onEnable() {
@@ -59,6 +60,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(leashRecoveryListener, this);
         fletchingTableListener = new FletchingTableListener(this);
         getServer().getPluginManager().registerEvents(fletchingTableListener, this);
+        vanillaPlusPotionListener = new VanillaPlusPotionListener(this);
+        getServer().getPluginManager().registerEvents(vanillaPlusPotionListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -76,6 +79,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (leashPersistenceListener != null) {
             leashPersistenceListener.shutdown();
+        }
+        if (vanillaPlusPotionListener != null) {
+            vanillaPlusPotionListener.shutdown();
         }
         stopCampfireRest();
         unregisterRecipes();
@@ -121,6 +127,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (fletchingTableListener != null) {
             fletchingTableListener.reload();
+        }
+        if (vanillaPlusPotionListener != null) {
+            vanillaPlusPotionListener.reload();
         }
     }
 
