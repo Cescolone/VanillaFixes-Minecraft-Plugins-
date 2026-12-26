@@ -180,7 +180,7 @@ Comportamento attuale:
 - permette di collegare più barche allo stesso mob;
 - usa la fisica vanilla del guinzaglio, senza mod o resource pack sul client;
 - il legame resta gestibile con le normali interazioni di sgancio;
-- il collegamento al mob viene salvato da Leash Persistence anche durante chunk unload e riavvio;
+- il collegamento al mob viene salvato immediatamente da Leash Persistence e resta valido anche durante chunk unload e riavvio;
 - funziona tramite API Paper server-side ed è progettato per Java e Bedrock tramite Geyser;
 - si ricarica con il comando di reload.
 
