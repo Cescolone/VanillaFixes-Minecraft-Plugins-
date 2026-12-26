@@ -97,17 +97,20 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 - [ ] Verificare che il plugin si avvii senza errori con vanilla-plus-potions.enabled attivo.
-- [ ] Preparare una Awkward Potion e ottenere Fretta I con Sugar.
+- [ ] Preparare una Awkward Potion e ottenere Fretta I con Amethyst Shard.
 - [ ] Verificare Fretta I bevibile: Haste I per 3:00.
 - [ ] Usare Glowstone Dust e verificare Fretta II: Haste II per 1:30.
 - [ ] Usare Redstone Dust e verificare le durate prolungate: 8:00 al livello I e 4:00 al livello II.
 - [ ] Trasformare una pozione in splash con Gunpowder e verificarne la durata al 75%.
 - [ ] Trasformare una splash in lingering con Dragon's Breath e verificarne la durata al 25%.
+- [ ] Verificare che una splash potion si rompa all'impatto e applichi subito l'effetto alle entità vicine.
+- [ ] Verificare che una lingering potion crei una nuvola persistente e riapplichi l'effetto alle entità che entrano nell'area.
+- [ ] Verificare le durate splash al 75% e lingering al 25% rispetto alla forma bevibile.
 - [ ] Preparare Isolamento I con Obsidian e verificare il raggio di 8 blocchi.
 - [ ] Verificare Isolamento II: raggio di 16 blocchi e rimozione dei bersagli ostili già agganciati.
 - [ ] Preparare Silenzio I con Echo Shard e verificare che le vibrazioni originate dal giocatore siano bloccate entro 8 blocchi.
 - [ ] Verificare Silenzio II entro 16 blocchi.
-- [ ] Preparare Fortuna migliorata I e II con Rabbit's Foot e Glowstone Dust.
+- [ ] Preparare Fortuna migliorata I e II con Emerald e Glowstone Dust.
 - [ ] Verificare Luck I e Luck II in situazioni che usano la fortuna.
 - [ ] Provare tutte le varianti bevibili, splash e lingering.
 - [ ] Verificare che gli oggetti restino utilizzabili senza mod o resource pack.
