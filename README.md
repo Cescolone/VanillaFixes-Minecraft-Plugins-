@@ -49,7 +49,6 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 1. Universal Better Towing — qualsiasi mob cavalcabile controllato da un giocatore può trainare barche e chest boat con passeggeri.
 2. Leash Persistence — i guinzagli restano collegati dopo logout, riavvii e caricamento dei chunk.
 3. Leash Recovery — se un guinzaglio si spezza, torna al giocatore o viene recuperato a terra.
-4. Boat Stability — riduzione di desync, blocchi ed espulsioni casuali dalle barche.
 5. Mount Sync — cavalcature, veicoli e passeggeri restano sincronizzati.
 6. Portal Convoy — veicoli, passeggeri, cavalcature e mob legati attraversano insieme i portali.
 7. Minecart Coupling — collegamento di più carrelli con una catena.
