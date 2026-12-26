@@ -345,7 +345,7 @@ Stato:
 
 - **Codice:** implementato.
 - **Configurazione:** implementata.
-- **Build:** da verificare sul nuovo commit.
+- **Build:** verificata con successo sul nuovo commit; JAR disponibile come artifact.
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
 
@@ -460,3 +460,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** implementate Doppie porte e cancelli sincronizzati, con supporto alle porte a due metà.
 - **2026-12-26:** build finale delle porte e dei cancelli riuscita e nuovo JAR verificato come artifact.
 - **2026-12-26:** implementato Bundle intelligente con filtro per materiale, messaggio configurabile e protezione senza perdita di oggetti.
+- **2026-12-26:** build finale del Bundle intelligente riuscita e nuovo JAR verificato come artifact.
