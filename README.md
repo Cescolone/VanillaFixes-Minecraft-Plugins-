@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** primi due MVP implementati e rinforzati, build verificata
-- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest
-- **Prossimo obiettivo:** completare i test reali Java/PlayStation prima di iniziare altre funzioni
+- **Stato del progetto:** tre MVP implementati, build di verifica in corso
+- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest + Goat Horn di gruppo
+- **Prossimo obiettivo:** completare la build e i test reali Java/PlayStation dei primi tre MVP
 
 ## Obiettivo del progetto
 
@@ -270,11 +270,39 @@ Prima di passare a nuove funzionalità, i primi MVP sono stati rinforzati:
 
 Questa stabilizzazione non sostituisce il test sul server reale: il completamento richiede ancora la verifica Java e PlayStation Bedrock tramite Geyser.
 
+## Terzo MVP implementato — Goat Horn di gruppo
+
+Goat Horn di gruppo è stato aggiunto come listener server-side.
+
+Comportamento attuale:
+
+- intercetta l'uso del Goat Horn;
+- mantiene la variante sonora presente nell'oggetto;
+- invia il suono solo ai giocatori dello stesso mondo entro il raggio configurato;
+- applica un cooldown configurabile;
+- evita che il suono vanilla venga riprodotto oltre il gruppo;
+- si ricarica con `/vanillafixes reload`.
+
+Parametri configurabili in `src/main/resources/config.yml`:
+
+- `radius: 32.0`;
+- `volume: 2.0`;
+- `pitch: 1.0`;
+- `cooldown-ticks: 140`.
+
+Stato:
+
+- **Codice:** implementato.
+- **Configurazione:** implementata.
+- **Build:** da verificare sul nuovo commit.
+- **Test Java:** da eseguire.
+- **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
+
 ## Registro di sviluppo
 
 | Funzionalità | Gruppo | Difficoltà iniziale | Java | Bedrock/PlayStation | Stato |
 |---|---|---:|---|---|---|
-| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |
+| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
 | Campfire Rest | 1 | Facile | Da testare | Da testare | Pianificata |
 | Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Pianificata |
 | Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Pianificata |
@@ -311,6 +339,7 @@ Questa stabilizzazione non sostituisce il test sul server reale: il completament
 - [x] Implementare il secondo MVP del primo gruppo: Campfire Rest.
 - [x] Aggiungere la configurazione di Campfire Rest.
 - [x] Aggiungere ricarica configurazione, validazioni e checklist di test.
+- [x] Implementare Goat Horn di gruppo con raggio e cooldown configurabili.
 - [x] Verificare la build automatica.
 - [ ] Testare su Java.
 - [ ] Testare con Bedrock da PlayStation tramite Geyser.
@@ -373,3 +402,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** build di Campfire Rest riuscita e nuovo JAR pubblicato come artifact.
 - **2026-12-26:** rinforzati i primi MVP con reload, validazioni, gestione pulita dei task e checklist di test Java/PlayStation.
 - **2026-12-26:** build finale della versione rinforzata riuscita e nuovo JAR verificato come artifact.
+- **2026-12-26:** implementato Goat Horn di gruppo con filtro per raggio, variante sonora e cooldown configurabili.
