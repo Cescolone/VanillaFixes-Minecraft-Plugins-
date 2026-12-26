@@ -143,3 +143,11 @@ goat-horn-group:
 double-doors-gates:
   enabled: true
   delay-ticks: 1
+
+  
+# Bundle intelligente
+# Un bundle che contiene già un materiale rifiuta materiali diversi.
+bundle-smart:
+  enabled: true
+  notify-player: true
+  message: "&cQuesto bundle contiene gia un altro tipo di oggetto."
