@@ -10,14 +10,13 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerLeashEntityEvent;
-import org.bukkit.plugin.java.JavaPlugin;
 
 public final class UniversalBetterTowingListener implements Listener {
 
-    private final JavaPlugin plugin;
+    private final VanillaFixesPlugin plugin;
     private boolean enabled;
 
-    public UniversalBetterTowingListener(JavaPlugin plugin) {
+    public UniversalBetterTowingListener(VanillaFixesPlugin plugin) {
         this.plugin = plugin;
         reload();
     }
@@ -87,6 +86,8 @@ public final class UniversalBetterTowingListener implements Listener {
                     "Could not transfer boat leash to controlled mount: "
                             + boat.getUniqueId()
             );
+        } else if (plugin.getLeashPersistenceListener() != null) {
+            plugin.getLeashPersistenceListener().captureCurrentLeash(boat);
         }
     }
 }
