@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.8.0
-- Ultima build del codice 0.8.0: in attesa di verifica
+- Ultima build del codice 0.8.0: riuscita nella run 82, artifact `VanillaFixes-9cd6503d4b348772bc22d86d158693b8a9714622`
 - Stato: otto MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: Universal Better Towing
@@ -309,7 +309,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.7.0 è la run 72; l’artifact pubblicato è VanillaFixes-af99de69f90791fdf1a22db327a813440d51a27b. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery e Leash Persistence, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.8.0 è la run 82; l’artifact pubblicato è `VanillaFixes-9cd6503d4b348772bc22d86d158693b8a9714622`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery e Leash Persistence, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -356,6 +356,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Whistle & Recall spostato nello stato in forse.
 - 2026-12-26 — Pet Boarding scartato: la meccanica vanilla copre già l’imbarco base spingendo il mob.
 - 2026-12-26 — Implementato Fletching Table potenziato con GUI Workbench vanilla, frecce incendiarie, congelanti e traccianti; versione 0.7.0 compilata con successo nella run 72, artifact VanillaFixes-af99de69f90791fdf1a22db327a813440d51a27b pubblicato.
-- 2026-12-26 — Implementato Leash Persistence con salvataggio su leashes.yml, ripristino dopo logout/riavvio/chunk e coordinamento con Leash Recovery; versione aggiornata a 0.8.0, build CI in attesa.
+- 2026-12-26 — Implementato Leash Persistence con salvataggio su `leashes.yml`, ripristino dopo logout/riavvio/chunk e coordinamento con Leash Recovery; versione 0.8.0 compilata con successo nella run 82, artifact `VanillaFixes-9cd6503d4b348772bc22d86d158693b8a9714622` pubblicato.
 - 2026-12-26 — Prossimo plugin selezionato: Universal Better Towing.
 
