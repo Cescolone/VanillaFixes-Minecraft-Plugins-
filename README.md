@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** quattro MVP implementati, build verificata
-- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest + Goat Horn di gruppo + porte/cancelli sincronizzati
-- **Prossimo obiettivo:** implementare Bundle intelligente, poi completare i test aggregati
+- **Stato del progetto:** cinque MVP implementati, build verificata
+- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest + Goat Horn + porte/cancelli + Bundle intelligente
+- **Prossimo obiettivo:** implementare Leash Recovery, poi completare i test aggregati
 
 ## Obiettivo del progetto
 
@@ -133,7 +133,6 @@ Gli effetti precisi e i bilanciamenti delle pozioni saranno definiti nella sched
 ### Vanilla Plus — Piccole migliorie
 
 - **Doppie porte e cancelli sincronizzati**.
-- **Smithing table per riparare** mantenendo gli incantesimi.
 - **Bundle intelligente** – raccoglie solo oggetti dello stesso tipo già presenti nel bundle.
 - **Goat Horn di gruppo** – il segnale viene ricevuto solo dai giocatori entro un raggio configurabile.
 
@@ -143,7 +142,8 @@ Restano esplicitamente esclusi dal progetto:
 
 - **Pozione del Magnetismo**;
 - **trapdoor sincronizzate**;
-- **Vanilla Encounters**.
+- **Vanilla Encounters**;
+- **Riparazione di oggetti incantati tramite smithing table**, perché la riparazione va già gestita dall'incudine vanilla.
 
 Non vanno reintrodotti nel backlog senza una nuova decisione esplicita.
 
@@ -165,7 +165,6 @@ Questo è un ordine iniziale basato sulla semplicità tecnica, non sostituisce l
 
 ### Secondo gruppo — Logica intermedia
 
-1. Smithing table per riparare mantenendo gli incantesimi.
 2. Leash Recovery.
 3. Whistle & Recall.
 4. Pet Boarding.
@@ -461,3 +460,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** build finale delle porte e dei cancelli riuscita e nuovo JAR verificato come artifact.
 - **2026-12-26:** implementato Bundle intelligente con filtro per materiale, messaggio configurabile e protezione senza perdita di oggetti.
 - **2026-12-26:** build finale del Bundle intelligente riuscita e nuovo JAR verificato come artifact.
+- **2026-12-26:** rimossa dal backlog la riparazione tramite smithing table: gli oggetti incantati si riparano già con l'incudine vanilla.
