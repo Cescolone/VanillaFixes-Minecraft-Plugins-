@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** backlog approvato, sviluppo non ancora iniziato
-- **Codice dei plugin:** non ancora implementato
-- **Prossimo obiettivo:** classificare il backlog e iniziare dal plugin più semplice e veloce
+- **Stato del progetto:** primo MVP implementato, build automatica in verifica
+- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus configurabili
+- **Prossimo obiettivo:** compilare, testare su Paper e verificare il comportamento Bedrock da PlayStation
 
 ## Obiettivo del progetto
 
@@ -197,15 +197,45 @@ Questo è un ordine iniziale basato sulla semplicità tecnica, non sostituisce l
 
 L'ordine potrà cambiare dopo i primi test, soprattutto per le funzioni che interagiscono con Geyser, passeggeri, veicoli e portali.
 
+## Primo MVP implementato — Ricette Vanilla Plus
+
+È stata implementata la prima base del plugin VanillaFixes con registrazione configurabile di ricette Paper/Spigot.
+
+### Ricette incluse nella configurazione iniziale
+
+- sella;
+- name tag;
+- elmo, corazza, gambali e stivali in chainmail;
+- armatura per cavallo in pelle, ferro, oro e diamante.
+
+Le ricette sono disattivabili e modificabili in `src/main/resources/config.yml`. I pattern scelti sono una prima configurazione tecnica: vanno verificati e, se necessario, bilanciati prima del rilascio definitivo.
+
+### File aggiunti
+
+- `build.gradle.kts` e `settings.gradle.kts`: progetto Gradle con Paper API 26.3 e Java 25;
+- `src/main/resources/plugin.yml`: manifest del plugin;
+- `src/main/resources/config.yml`: ricette configurabili;
+- `src/main/java/me/cescolone/vanillafixes/VanillaFixesPlugin.java`: registrazione delle ricette;
+- `.github/workflows/build.yml`: build automatica a ogni push e pull request.
+
+### Stato del primo MVP
+
+- **Codice:** implementato.
+- **Configurazione:** implementata.
+- **Build automatica:** avviata/verifica in corso.
+- **Test su server Paper 26.3:** da eseguire.
+- **Test Java:** da eseguire.
+- **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
+
 ## Registro di sviluppo
 
 | Funzionalità | Gruppo | Difficoltà iniziale | Java | Bedrock/PlayStation | Stato |
 |---|---|---:|---|---|---|
-| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Pianificata |
+| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
 | Campfire Rest | 1 | Facile | Da testare | Da testare | Pianificata |
 | Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Pianificata |
 | Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Pianificata |
-| Resto del backlog approvato | 2–4 | Da classificare | Da testare | Da testare | Pianificato |
+| Build automatica Gradle | Struttura | Facile | In verifica | Non applicabile | Configurata |\n| Resto del backlog approvato | 2–4 | Da classificare | Da testare | Da testare | Pianificato |
 
 ## Roadmap di lavoro
 
@@ -222,20 +252,22 @@ L'ordine potrà cambiare dopo i primi test, soprattutto per le funzioni che inte
 
 ### Fase 1 — Struttura del progetto
 
-- [ ] Scegliere la struttura delle cartelle.
-- [ ] Definire convenzioni per configurazioni, permessi, messaggi e versioni.
-- [ ] Preparare il primo progetto compilabile.
-- [ ] Aggiungere istruzioni di build e installazione.
+- [x] Scegliere la struttura delle cartelle.
+- [x] Definire le prime convenzioni per configurazioni, permessi, messaggi e versioni.
+- [x] Preparare il primo progetto Gradle compilabile.
+- [x] Aggiungere una build automatica GitHub Actions.
+- [ ] Aggiungere istruzioni complete di build e installazione.
 - [ ] Decidere se usare un progetto separato per ogni plugin o un progetto multi-plugin.
 
 ### Fase 2 — Plugin facili / primi MVP
 
-- [ ] Selezionare il primo MVP dal primo gruppo.
-- [ ] Implementare una prima versione minima.
-- [ ] Aggiungere configurazione e permessi, se necessari.
+- [x] Selezionare il primo MVP dal primo gruppo: Ricette Vanilla Plus.
+- [x] Implementare una prima versione minima.
+- [x] Aggiungere la configurazione delle ricette.
+- [ ] Verificare la build automatica.
 - [ ] Testare su Java.
 - [ ] Testare con Bedrock da PlayStation tramite Geyser.
-- [ ] Aggiornare README e documentazione del plugin.
+- [x] Aggiornare README e documentazione del plugin.
 - [ ] Passare al plugin successivo solo dopo aver registrato il risultato.
 
 ### Fase 3 — Plugin medi e stabilizzazione
@@ -285,3 +317,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** repository verificata; README trasformato in memoria operativa con stato iniziale, vincoli Bedrock/PlayStation, roadmap e registro delle decisioni.
 - **2026-12-26:** registrati Minecraft 26.3, server Paper/Spigot, Geyser installato e strategia di sviluppare prima i plugin più semplici dopo l'analisi della lista completa.
 - **2026-12-26:** inserito il backlog completo approvato di Vanilla Fixes, Village Guards, Natural Custom Mobs e Vanilla Plus; registrati gli elementi esclusi e il primo ordine tecnico consigliato.
+- **2026-12-26:** creato il primo MVP Vanilla Plus con ricette configurabili, progetto Gradle Paper 26.3/Java 25 e workflow automatico di build.
