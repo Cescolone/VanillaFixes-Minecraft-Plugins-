@@ -292,3 +292,20 @@ alpha-wolf:
   pack-radius: 12.0
   show-name: true
   custom-name: "Lupo Alfa"
+
+
+# Mob Nests & Territories
+# Una tana nasce raramente dal naturale spawn di uno dei mob configurati.
+# Il centro è un marker vanilla invisibile e persistente, senza resource pack.
+mob-nests-territories:
+  enabled: true
+  natural-nest-chance: 0.02
+  territory-radius: 12.0
+  defend-radius: 16.0
+  reinforcement-minimum: 2
+  reinforcement-maximum: 4
+  max-members: 8
+  mob-types:
+    - ZOMBIE
+    - SKELETON
+    - SPIDER
