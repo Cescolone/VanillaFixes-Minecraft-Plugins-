@@ -26,7 +26,7 @@ public final class DualMountListener implements Listener {
 
     public void reload() {
         enabled = plugin.getConfig().getBoolean("dual-mount.enabled", true);
-        requireSneak = plugin.getConfig().getBoolean("dual-mount.require-sneak", true);
+        requireSneak = plugin.getConfig().getBoolean("dual-mount.require-sneak", false);
         maxPassengers = Math.max(
                 2,
                 plugin.getConfig().getInt("dual-mount.max-passengers", 2)
