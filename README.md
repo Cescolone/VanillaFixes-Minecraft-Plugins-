@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.14.0
-- Ultima build del codice 0.14.0: in attesa di verifica
+- Ultima build del codice 0.14.0: riuscita nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f`
 - Stato: quattordici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Portal Convoy; Real Wagon è rimandato
+- Prossimo plugin da sviluppare: da confermare; Real Wagon è rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -495,5 +495,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Modifica Dual Mount compilata con successo nella run 138, artifact `VanillaFixes-019783de5ed0a095a3f9468e490cdc2c9d5272e6` pubblicato.
 - 2026-12-26 — Real Wagon rimandato: resta nel backlog approvato, ma verrà affrontato più avanti.
 - 2026-12-26 — Prossimo plugin selezionato: Portal Convoy.
-- 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione aggiornata a 0.14.0, build CI in attesa.
+- 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione 0.14.0 compilata con successo nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f` pubblicato.
+- 2026-12-26 — Portal Convoy completato; il prossimo plugin resta da confermare mentre Real Wagon è rimandato.
 
