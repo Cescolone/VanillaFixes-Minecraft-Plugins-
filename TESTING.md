@@ -92,6 +92,29 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che una freccia disattivata in config non sia più disponibile.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
+## Pozioni Vanilla Plus
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Verificare che il plugin si avvii senza errori con vanilla-plus-potions.enabled attivo.
+- [ ] Preparare una Awkward Potion e ottenere Fretta I con Sugar.
+- [ ] Verificare Fretta I bevibile: Haste I per 3:00.
+- [ ] Usare Glowstone Dust e verificare Fretta II: Haste II per 1:30.
+- [ ] Usare Redstone Dust e verificare le durate prolungate: 8:00 al livello I e 4:00 al livello II.
+- [ ] Trasformare una pozione in splash con Gunpowder e verificarne la durata al 75%.
+- [ ] Trasformare una splash in lingering con Dragon's Breath e verificarne la durata al 25%.
+- [ ] Preparare Isolamento I con Obsidian e verificare il raggio di 8 blocchi.
+- [ ] Verificare Isolamento II: raggio di 16 blocchi e rimozione dei bersagli ostili già agganciati.
+- [ ] Preparare Silenzio I con Echo Shard e verificare che le vibrazioni originate dal giocatore siano bloccate entro 8 blocchi.
+- [ ] Verificare Silenzio II entro 16 blocchi.
+- [ ] Preparare Fortuna migliorata I e II con Rabbit's Foot e Glowstone Dust.
+- [ ] Verificare Luck I e Luck II in situazioni che usano la fortuna.
+- [ ] Provare tutte le varianti bevibili, splash e lingering.
+- [ ] Verificare che gli oggetti restino utilizzabili senza mod o resource pack.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+- [ ] Modificare durate, ingredienti o raggi in config.yml e usare /vanillafixes reload.
+- [ ] Verificare che il reload sostituisca le ricette senza duplicarle o lasciarne di obsolete.
+
 ## Mount Sync
 ## Portal Convoy
 
