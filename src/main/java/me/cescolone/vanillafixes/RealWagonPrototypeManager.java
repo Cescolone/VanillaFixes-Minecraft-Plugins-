@@ -6,6 +6,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Minecart;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
@@ -70,7 +71,10 @@ public final class RealWagonPrototypeManager {
             return null;
         }
 
-        Minecart minecart = player.getWorld().spawn(player.getLocation(), Minecart.class);
+        Minecart minecart = (Minecart) player.getWorld().spawnEntity(
+                player.getLocation(),
+                EntityType.COMMAND_BLOCK_MINECART
+        );
         minecart.setCustomName(ChatColor.GOLD + "Real Wagon Prototype");
         minecart.setCustomNameVisible(true);
         minecart.setPersistent(true);

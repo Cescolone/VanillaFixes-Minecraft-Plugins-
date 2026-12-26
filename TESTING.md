@@ -101,7 +101,7 @@ Il prototipo è disattivato di default e non rappresenta ancora il carro complet
 - [ ] Installare il JAR `geyser-extension-0.19.0.jar` nella cartella `extensions` di Geyser.
 - [ ] Verificare che l’estensione registri il pack Bedrock senza errori.
 - [ ] Usare `/vanillafixes wagon-prototype spawn` da Java.
-- [ ] Verificare il minecart di fallback e il nome del prototipo da Java.
+- [ ] Verificare il command block minecart di fallback e il nome del prototipo da Java.
 - [ ] Verificare che il carro venga renderizzato dal pack Bedrock su PlayStation.
 - [ ] Far salire il primo giocatore e verificare il sedile del guidatore.
 - [ ] Far salire il secondo giocatore e verificare il sedile del passeggero.

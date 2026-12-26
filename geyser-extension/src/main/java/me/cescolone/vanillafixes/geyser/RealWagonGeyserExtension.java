@@ -22,7 +22,8 @@ import java.util.stream.Collectors;
 
 public final class RealWagonGeyserExtension implements Extension {
 
-    private static final Identifier JAVA_MINECART = Identifier.of("minecraft", "minecart");
+    private static final Identifier JAVA_PROTOTYPE_MINECART =
+            Identifier.of("minecraft", "command_block_minecart");
     private static final Path DEFAULT_REGISTRY =
             Path.of("plugins", "VanillaFixes", "real-wagon-entities.txt");
 
@@ -57,7 +58,7 @@ public final class RealWagonGeyserExtension implements Extension {
 
     @Subscribe
     public void onServerSpawnEntity(ServerSpawnEntityEvent event) {
-        if (!event.entityType().is(JAVA_MINECART)
+        if (!event.entityType().is(JAVA_PROTOTYPE_MINECART)
                 || !isRegisteredPrototype(event.uuid())) {
             return;
         }

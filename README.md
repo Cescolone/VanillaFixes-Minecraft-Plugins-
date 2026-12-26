@@ -156,7 +156,7 @@ Scheda tecnica approvata per Real Wagon:
 Il Real Wagon non verrà implementato direttamente nel plugin Paper finché non sarà superato un prototipo di compatibilità crossplay. L’obiettivo è evitare di costruire la meccanica attorno a una soluzione visiva che poi non funzioni su Bedrock/PlayStation.
 
 - Il plugin Paper gestirà tutta la logica: creazione del carro, proprietario, uno o due trainanti scelti dal giocatore, sedili, guidatore, passeggeri, due inventari-cassa, animali collegati dietro, salvataggio e ripristino.
-- Il carro avrà un identificatore persistente e un tag server-side dedicato, così la sua rappresentazione speciale non potrà modificare barche, chest boat o altri veicoli vanilla.
+- Il carro avrà un identificatore persistente e un tag server-side dedicato. Il prototipo usa il tipo vanilla riservato `command_block_minecart`, così la sua rappresentazione speciale non può modificare minecart, barche, chest boat o altri veicoli vanilla.
 - La rappresentazione Java userà un modello/resource pack Java; la rappresentazione Bedrock userà un resource pack Bedrock inviato da Geyser nella cartella `packs`. Non sarà richiesta un’installazione manuale sulla PlayStation.
 - Per Bedrock verrà preparata una mappatura/estensione Geyser dedicata al carro. Il resource pack Java non verrà riutilizzato direttamente: Geyser non converte automaticamente i pack Java in Bedrock.
 - La soluzione visuale Bedrock verrà isolata in un adapter Geyser separato dal codice Paper. Questo è importante perché l’Entity API custom di Geyser è attualmente sperimentale; così un futuro aggiornamento di Geyser non obbligherà a riscrivere la logica del carro.
@@ -621,5 +621,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Real Wagon aggiornato su decisione dell’utente: il giocatore sceglie se usare uno o due trainanti davanti; il secondo, se presente, segue sincronizzato.
 - 2026-12-26 — Avviata la definizione tecnica crossplay di Real Wagon: prima del codice completo verrà validato un prototipo Java + Geyser/Bedrock su PlayStation, con pack Bedrock server-sent e adapter Geyser separato.
 - 2026-12-26 — Avviato il prototipo tecnico Real Wagon: JAR Paper con registro UUID, comando di spawn controllato e modulo Geyser separato con pack Bedrock incorporato. Il prototipo è disattivato di default e non è pronto al test finale.
+- 2026-12-26 — Corretto il primo spawn del prototipo: il mapping Geyser usa il tipo vanilla riservato `command_block_minecart`, evitando che il registro UUID venga letto dopo il pacchetto di spawn.
 - 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 
