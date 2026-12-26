@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.6.1
-- Ultima build del codice 0.6.1: riuscita, run 62
-- Stato: sei MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.7.0
+- Ultima build del codice 0.7.0: in attesa di verifica
+- Stato: sette MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Utilità completa per il fletching table
+- Prossimo plugin da sviluppare: Leash Persistence
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -168,6 +168,27 @@ Parametro principale: delay-ticks.
 
 Parametri principali: enabled, notify-player, message.
 
+### Fletching Table potenziato
+
+Il fletching table vanilla viene usato come stazione server-side con una GUI di tipo Workbench, uguale alla schermata del crafting table.
+
+Comportamento attuale:
+
+- apre una griglia 3x3 con slot risultato;
+- crea frecce normali con flint, stick e feather;
+- crea frecce incendiarie usando 8 frecce e 1 fire charge;
+- crea frecce congelanti usando 8 frecce e 1 packed ice;
+- crea frecce traccianti usando 8 frecce e 1 glow ink sac;
+- applica al bersaglio rispettivamente fuoco, Slowness o Glowing;
+- supporta Shift + click per la produzione rapida;
+- restituisce correttamente gli ingredienti alla chiusura;
+- usa nomi e descrizioni configurabili senza resource pack;
+- si ricarica con il comando di reload.
+
+Le frecce speciali sono oggetti vanilla con metadati server-side e non richiedono mod sul client.
+
+Parametri principali: fletching-table.enabled, normal-arrows-enabled, fire-arrow, frost-arrow, tracking-arrow.
+
 ### Leash Recovery
 
 - quando un giocatore stacca manualmente un’entità o un guinzaglio da un recinto, il plugin impedisce il drop vanilla e restituisce esattamente un LEAD all’inventario;
@@ -196,6 +217,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Doppie porte e cancelli | 1 | Implementata, pronta al test | Da testare | Da testare |
 | Bundle intelligente | 1 | Implementata, pronta al test | Da testare | Da testare |
 | Leash Recovery | 2 | Implementata, pronta al test | Da testare | Da testare |
+| Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -233,7 +255,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Eseguire test Java aggregati.
 - [ ] Eseguire test Bedrock da PlayStation tramite Geyser.
 - [ ] Registrare e correggere eventuali problemi.
-- [ ] Implementare l’utilità completa per il fletching table.
+- [x] Implementare Fletching Table potenziato.
 - [ ] Valutare Whistle & Recall in futuro (in forse).
 
 ### Fase 3 — Plugin medi
@@ -268,7 +290,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.6.1 è la run 62; l’artifact pubblicato è VanillaFixes-b358f15f38e32d808b863d04d5a08df9c8a742b1. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente e Leash Recovery, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.6.1 è la run 62; l’artifact pubblicato è VanillaFixes-b358f15f38e32d808b863d04d5a08df9c8a742b1. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato e Leash Recovery, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -283,7 +305,6 @@ Un plugin è pronto per la fase di test quando:
 - La build precisa di Paper/Spigot usata sul server reale.
 - L’eventuale presenza di Floodgate.
 - Gli effetti e il bilanciamento delle pozioni.
-- Le specifiche dell’utilità completa per il fletching table.
 - La separazione futura in più progetti o plugin JAR.
 - La strategia finale di distribuzione, release e rollback.
 
@@ -314,5 +335,7 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Leash Recovery con recupero nell’inventario del giocatore e drop sicuro per gli sganci automatici.
 - 2026-12-26 — Corretto Bundle intelligente: whitelist dinamica di più materiali, aggiunta volontaria di nuovi tipi con Shift + click o accovacciandosi; versione 0.6.1 compilata con successo nella run 62, artifact VanillaFixes-b358f15f38e32d808b863d04d5a08df9c8a742b1 pubblicato.
 - 2026-12-26 — Whistle & Recall spostato nello stato in forse.
-- 2026-12-26 — Pet Boarding scartato: la meccanica vanilla copre già l’imbarco base spingendo il mob; prossimo plugin selezionato: utilità completa per il fletching table.
+- 2026-12-26 — Pet Boarding scartato: la meccanica vanilla copre già l’imbarco base spingendo il mob.
+- 2026-12-26 — Implementato Fletching Table potenziato con GUI Workbench vanilla, frecce incendiarie, congelanti e traccianti; versione aggiornata a 0.7.0, build CI in attesa.
+- 2026-12-26 — Prossimo plugin selezionato: Leash Persistence.
 
