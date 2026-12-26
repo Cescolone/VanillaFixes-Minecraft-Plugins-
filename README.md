@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** tre MVP implementati, build di verifica in corso
+- **Stato del progetto:** tre MVP implementati, build verificata
 - **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest + Goat Horn di gruppo
-- **Prossimo obiettivo:** completare la build e i test reali Java/PlayStation dei primi tre MVP
+- **Prossimo obiettivo:** implementare Doppie porte e cancelli sincronizzati, poi completare i test aggregati
 
 ## Obiettivo del progetto
 
@@ -294,7 +294,7 @@ Stato:
 
 - **Codice:** implementato.
 - **Configurazione:** implementata.
-- **Build:** da verificare sul nuovo commit.
+- **Build:** verificata con successo sul nuovo commit; JAR disponibile come artifact.
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
 
@@ -403,3 +403,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** rinforzati i primi MVP con reload, validazioni, gestione pulita dei task e checklist di test Java/PlayStation.
 - **2026-12-26:** build finale della versione rinforzata riuscita e nuovo JAR verificato come artifact.
 - **2026-12-26:** implementato Goat Horn di gruppo con filtro per raggio, variante sonora e cooldown configurabili.
+- **2026-12-26:** build finale di Goat Horn di gruppo riuscita e nuovo JAR verificato come artifact.
