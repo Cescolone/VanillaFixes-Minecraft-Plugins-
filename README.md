@@ -323,11 +323,37 @@ Stato:
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
 
+## Quinto MVP implementato — Bundle intelligente
+
+È stato aggiunto un controllo server-side per i bundle.
+
+Comportamento attuale:
+
+- se il bundle è vuoto, accetta normalmente gli oggetti;
+- se contiene già un materiale, consente solo oggetti dello stesso materiale;
+- blocca l'inserimento di materiali diversi senza rimuovere o perdere oggetti;
+- mostra un messaggio configurabile al giocatore;
+- si ricarica con `/vanillafixes reload`.
+
+Parametri configurabili in `src/main/resources/config.yml`:
+
+- `enabled: true`;
+- `notify-player: true`;
+- `message`.
+
+Stato:
+
+- **Codice:** implementato.
+- **Configurazione:** implementata.
+- **Build:** da verificare sul nuovo commit.
+- **Test Java:** da eseguire.
+- **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
+
 ## Registro di sviluppo
 
 | Funzionalità | Gruppo | Difficoltà iniziale | Java | Bedrock/PlayStation | Stato |
 |---|---|---:|---|---|---|
-| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Implementata, test da fare |\n| Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
+| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Implementata, test da fare |\n| Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Implementata, test da fare |\n| Bundle intelligente | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
 | Campfire Rest | 1 | Facile | Da testare | Da testare | Pianificata |
 | Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Pianificata |
 | Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Pianificata |
@@ -366,6 +392,7 @@ Stato:
 - [x] Aggiungere ricarica configurazione, validazioni e checklist di test.
 - [x] Implementare Goat Horn di gruppo con raggio e cooldown configurabili.
 - [x] Implementare Doppie porte e cancelli sincronizzati.
+- [x] Implementare Bundle intelligente.
 - [x] Verificare la build automatica.
 - [ ] Testare su Java.
 - [ ] Testare con Bedrock da PlayStation tramite Geyser.
@@ -432,3 +459,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** build finale di Goat Horn di gruppo riuscita e nuovo JAR verificato come artifact.
 - **2026-12-26:** implementate Doppie porte e cancelli sincronizzati, con supporto alle porte a due metà.
 - **2026-12-26:** build finale delle porte e dei cancelli riuscita e nuovo JAR verificato come artifact.
+- **2026-12-26:** implementato Bundle intelligente con filtro per materiale, messaggio configurabile e protezione senza perdita di oggetti.
