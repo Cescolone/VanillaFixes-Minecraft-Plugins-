@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.15.1: riuscita nella run 163, artifact `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`
 - Stato: quindici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: da scegliere; Pozioni Vanilla Plus completate e Real Wagon rimandato
+- Prossimo plugin da sviluppare: Lupo Alfa; Pozioni Vanilla Plus completate e Real Wagon rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -482,7 +482,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ### Fase 5 — Sistemi complessi
 
-- [ ] Lupo Alfa.
+- [~] Lupo Alfa (in sviluppo).
 - [ ] Mob Nests & Territories.
 - [ ] Village Guards.
 - [ ] Village Alarm.
@@ -562,4 +562,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus. Definita la scheda tecnica: due livelli, ricette, durate, versioni bevibili/splash/lingering e comportamento server-side di Isolamento e Silenzio.
 - 2026-12-26 — Implementate le Pozioni Vanilla Plus con ricette di brewing configurabili e compatibilità server-side Java/Geyser; versione 0.15.0 compilata con successo nella run 155.
 - 2026-12-26 — Rilevati i conflitti di Sugar e Rabbit’s Foot con ricette vanilla; sostituiti con Amethyst Shard ed Emerald e aggiornata la versione a 0.15.1. Build riuscita nella run 163, artifact `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`.
+- 2026-12-26 — Prossimo plugin selezionato: Lupo Alfa.
 
