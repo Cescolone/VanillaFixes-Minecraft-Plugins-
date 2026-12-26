@@ -6,18 +6,52 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.util.Locale;
 import java.util.Map;
 
 public final class VanillaFixesPlugin extends JavaPlugin {
 
+    private BukkitTask campfireRestTask;
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
         registerConfiguredRecipes();
-        getLogger().info("VanillaFixes enabled: configured recipes loaded.");
+        startCampfireRest();
+        getLogger().info("VanillaFixes enabled: configured recipes and Campfire Rest loaded.");
+    }
+
+    @Override
+    public void onDisable() {
+        if (campfireRestTask != null) {
+            campfireRestTask.cancel();
+        }
+    }
+
+    private void startCampfireRest() {
+        ConfigurationSection section = getConfig().getConfigurationSection("campfire-rest");
+        if (section == null || !section.getBoolean("enabled", true)) {
+            getLogger().info("Campfire Rest is disabled in config.");
+            return;
+        }
+
+        double radius = Math.max(1.0, section.getDouble("radius", 5.0));
+        long period = Math.max(20L, section.getLong("scan-period-ticks", 40L));
+        int effectDuration = Math.max(20, section.getInt("effect-duration-ticks", 80));
+        int amplifier = Math.max(0, section.getInt("regeneration-amplifier", 0));
+        boolean includeSoulCampfire = section.getBoolean("include-soul-campfire", true);
+
+        campfireRestTask = new CampfireRestTask(
+                this,
+                radius,
+                effectDuration,
+                amplifier,
+                includeSoulCampfire
+        ).runTaskTimer(this, period, period);
     }
 
     private void registerConfiguredRecipes() {
