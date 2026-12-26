@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.9.0
-- Ultima build del codice 0.9.0: riuscita nella run 93, artifact `VanillaFixes-6491e02d64734cc0c07bbc3cefc209808eddc96e`
+- Ultima build del codice 0.9.0: riuscita nella run 97, artifact `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f`
 - Stato: nove MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: Universal Better Towing
@@ -328,7 +328,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.9.0 è la run 93; l’artifact pubblicato è `VanillaFixes-6491e02d64734cc0c07bbc3cefc209808eddc96e`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence e Universal Better Towing, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.9.0 è la run 97; l’artifact pubblicato è `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence e Universal Better Towing, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -376,6 +376,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Pet Boarding scartato: la meccanica vanilla copre già l’imbarco base spingendo il mob.
 - 2026-12-26 — Implementato Fletching Table potenziato con GUI Workbench vanilla, frecce incendiarie, congelanti e traccianti; versione 0.7.0 compilata con successo nella run 72, artifact VanillaFixes-af99de69f90791fdf1a22db327a813440d51a27b pubblicato.
 - 2026-12-26 — Implementato Leash Persistence con salvataggio su `leashes.yml`, ripristino dopo logout/riavvio/chunk e coordinamento con Leash Recovery; versione 0.8.0 compilata con successo nella run 84, artifact `VanillaFixes-79586e3c7bbe927ab4d0eaf117076c190c6f5fa8` pubblicato.
-- 2026-12-26 — Implementato Universal Better Towing: barche e chest boat collegabili a un mob cavalcato tramite guinzaglio, con passeggeri mantenuti e persistenza integrata; versione 0.9.0 compilata con successo nella run 93, artifact `VanillaFixes-6491e02d64734cc0c07bbc3cefc209808eddc96e` pubblicato.
+- 2026-12-26 — Implementato Universal Better Towing: barche e chest boat collegabili a un mob cavalcato tramite guinzaglio, con passeggeri mantenuti e persistenza integrata; versione 0.9.0 compilata con successo nella run 97, artifact `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f` pubblicato.
 - 2026-12-26 — Prossimo plugin selezionato: Universal Better Towing.
 
