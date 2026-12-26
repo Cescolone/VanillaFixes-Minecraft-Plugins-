@@ -171,16 +171,16 @@ Parametri principali: enabled, notify-player, message.
 ### Mount Sync
 ### Minecart Coupling
 
-Minecart Coupling collega più carrelli in un convoglio usando l’oggetto vanilla chain.
+Minecart Coupling collega più carrelli in un convoglio usando l’oggetto vanilla IRON_CHAIN, visualizzato come chain di ferro.
 
 Comportamento attuale:
 
-- il primo click con una chain seleziona il carrello davanti;
-- il secondo click su un altro carrello crea il collegamento;
+- il primo click con una chain di ferro seleziona il carrello davanti;
+- il secondo click con una chain di ferro su un altro carrello crea il collegamento;
 - il convoglio usa una fisica server-side di traino tra carrelli;
 - più collegamenti possono formare una catena di carrelli;
 - Shift + click con una chain scollega tutti i collegamenti del carrello cliccato;
-- la chain viene consumata quando il collegamento viene creato e restituita quando viene rimosso manualmente;
+- la chain di ferro viene consumata quando il collegamento viene creato e restituita quando viene rimosso manualmente;
 - i collegamenti vengono salvati in minecart-couplings.yml;
 - i rapporti vengono mantenuti quando i carrelli vengono scaricati e ricaricati;
 - i carrelli distrutti vengono rimossi dai collegamenti;
