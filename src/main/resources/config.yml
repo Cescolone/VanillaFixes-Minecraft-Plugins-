@@ -222,3 +222,11 @@ leash-chain-physics:
   pull-strength: 0.08
   max-pull-speed: 0.75
   tick-period: 1
+# Dual Mount
+# Un secondo giocatore può salire su una cavalcatura già occupata.
+# Per attivarlo deve usare sneak e interagire a mano vuota.
+dual-mount:
+  enabled: true
+  require-sneak: true
+  max-passengers: 2
+  max-distance: 4.0
