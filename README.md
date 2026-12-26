@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.16.0
-- Ultima build del codice 0.16.0: riuscita nella run 169, artifact `VanillaFixes-a4aa00a47361f420f8a120aba58e8cbbd94d02b1`
-- Stato: sedici MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.17.0
+- Ultima build del codice 0.17.0: riuscita nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e`
+- Stato: diciassette MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Mob Nests & Territories; Lupo Alfa e Pozioni Vanilla Plus completati, Real Wagon rimandato
+- Prossimo plugin da sviluppare: Village Guards; Mob Nests & Territories, Lupo Alfa e Pozioni Vanilla Plus completati, Real Wagon rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -362,6 +362,28 @@ Le frecce speciali sono oggetti vanilla con metadati server-side e non richiedon
 
 Parametri principali: fletching-table.enabled, normal-arrows-enabled, fire-arrow, frost-arrow, tracking-arrow.
 
+### Mob Nests & Territories
+
+Mob Nests & Territories crea tane e territori naturali usando mob vanilla e un marker server-side invisibile.
+
+Comportamento attuale:
+
+- una tana nasce solo quando uno dei mob configurati genera naturalmente;
+- probabilità predefinita del 2%, configurabile;
+- il primo mob diventa membro della tana e vengono generati da 2 a 4 rinforzi dello stesso tipo;
+- il limite predefinito è di 8 membri per tana;
+- il centro è un Armor Stand vanilla invisibile, invulnerabile, persistente e senza marker visibile;
+- i mob configurati che generano naturalmente vicino a una tana esistente possono unirsi al territorio;
+- quando un membro aggancia un bersaglio, gli altri membri vicini condividono il bersaglio;
+- il territorio usa un raggio di difesa configurabile;
+- i marker e i legami dei membri restano dopo chunk unload e riavvio;
+- i tipi predefiniti sono Zombie, Skeleton e Spider;
+- non richiede mod o resource pack;
+- funziona tramite logica server-side per Java e Bedrock tramite Geyser;
+- si ricarica con il comando di reload.
+
+Parametri principali: mob-nests-territories.enabled, natural-nest-chance, territory-radius, defend-radius, reinforcement-minimum, reinforcement-maximum, max-members, mob-types.
+
 ### Lupo Alfa
 
 Lupo Alfa aggiunge una variante rara dei lupi vanilla senza creare una nuova entità client-side.
@@ -443,6 +465,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Lupo Alfa | 5 | Implementata, pronta al test | Da testare | Da testare |
+| Mob Nests & Territories | 5 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -505,8 +528,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 ### Fase 5 — Sistemi complessi
 
 - [x] Lupo Alfa.
-- [~] Mob Nests & Territories (prossimo).
-- [ ] Village Guards.
+- [x] Mob Nests & Territories.
+- [~] Village Guards (prossimo).
 - [ ] Village Alarm.
 - [ ] Guard Formations.
 - [ ] Weapon Handoff.
@@ -516,7 +539,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.16.0 è la run 169; l’artifact pubblicato è `VanillaFixes-a4aa00a47361f420f8a120aba58e8cbbd94d02b1`. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.17.0 è la run 175; l’artifact pubblicato è `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e`. Include Lupo Alfa, Mob Nests & Territories e l’audit delle ricette delle Pozioni Vanilla Plus. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -587,4 +610,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Lupo Alfa.
 - 2026-12-26 — Implementato Lupo Alfa: variante naturale rara con scala 1.20, 20 HP, 6 danni e condivisione del bersaglio tra lupi selvatici vicini; versione 0.16.0 compilata con successo nella run 169, artifact `VanillaFixes-a4aa00a47361f420f8a120aba58e8cbbd94d02b1` pubblicato.
 - 2026-12-26 — Lupo Alfa completato e pronto per il test; prossimo plugin selezionato: Mob Nests & Territories.
+- 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
+- 2026-12-26 — Mob Nests & Territories completato e pronto per il test; prossimo plugin selezionato: Village Guards.
 
