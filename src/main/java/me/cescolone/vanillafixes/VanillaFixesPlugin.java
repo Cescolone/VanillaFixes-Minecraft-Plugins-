@@ -45,7 +45,6 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         boolean includeSoulCampfire = section.getBoolean("include-soul-campfire", true);
 
         campfireRestTask = new CampfireRestTask(
-                this,
                 radius,
                 effectDuration,
                 amplifier,
