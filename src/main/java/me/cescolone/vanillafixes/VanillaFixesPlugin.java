@@ -31,6 +31,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private LeashRecoveryListener leashRecoveryListener;
     private FletchingTableListener fletchingTableListener;
     private VanillaPlusPotionListener vanillaPlusPotionListener;
+    private AlphaWolfListener alphaWolfListener;
 
     @Override
     public void onEnable() {
@@ -62,6 +63,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(fletchingTableListener, this);
         vanillaPlusPotionListener = new VanillaPlusPotionListener(this);
         getServer().getPluginManager().registerEvents(vanillaPlusPotionListener, this);
+        alphaWolfListener = new AlphaWolfListener(this);
+        getServer().getPluginManager().registerEvents(alphaWolfListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -130,6 +133,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (vanillaPlusPotionListener != null) {
             vanillaPlusPotionListener.reload();
+        }
+        if (alphaWolfListener != null) {
+            alphaWolfListener.reload();
         }
     }
 
