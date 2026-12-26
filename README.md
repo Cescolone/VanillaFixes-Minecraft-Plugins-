@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.7.0
-- Ultima build del codice 0.7.0: riuscita, run 72
-- Stato: sette MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.8.0
+- Ultima build del codice 0.8.0: in attesa di verifica
+- Stato: otto MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Leash Persistence
+- Prossimo plugin da sviluppare: Universal Better Towing
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -168,6 +168,24 @@ Parametro principale: delay-ticks.
 
 Parametri principali: enabled, notify-player, message.
 
+### Leash Persistence
+
+Leash Persistence salva i legami dei guinzagli e li ripristina quando il server o il chunk tornano disponibili.
+
+Comportamento attuale:
+
+- registra i guinzagli collegati a un giocatore o a un recinto;
+- salva i dati nel file leashes.yml nella cartella del plugin;
+- conserva i legami durante logout e riavvio;
+- conserva i legami quando il chunk viene scaricato e ricaricato;
+- ripristina il legame al rientro del giocatore o al caricamento dell’entità;
+- rimuove i record quando il giocatore stacca manualmente il guinzaglio;
+- rimuove i record quando l’entità muore;
+- coordina Leash Recovery per evitare drop o duplicazioni durante un ripristino;
+- si ricarica con il comando di reload.
+
+Parametro principale: leash-persistence.enabled.
+
 ### Fletching Table potenziato
 
 Il fletching table vanilla viene usato come stazione server-side con una GUI di tipo Workbench, uguale alla schermata del crafting table.
@@ -217,6 +235,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Doppie porte e cancelli | 1 | Implementata, pronta al test | Da testare | Da testare |
 | Bundle intelligente | 1 | Implementata, pronta al test | Da testare | Da testare |
 | Leash Recovery | 2 | Implementata, pronta al test | Da testare | Da testare |
+| Leash Persistence | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
@@ -261,7 +280,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 ### Fase 3 — Plugin medi
 
 
-- [ ] Leash Persistence.
+- [x] Leash Persistence.
 - [ ] Universal Better Towing.
 - [ ] Definire e verificare le pozioni custom.
 - [ ] Gestire casi limite e conflitti tra plugin.
@@ -290,7 +309,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.7.0 è la run 72; l’artifact pubblicato è VanillaFixes-af99de69f90791fdf1a22db327a813440d51a27b. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato e Leash Recovery, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.7.0 è la run 72; l’artifact pubblicato è VanillaFixes-af99de69f90791fdf1a22db327a813440d51a27b. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery e Leash Persistence, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -337,5 +356,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Whistle & Recall spostato nello stato in forse.
 - 2026-12-26 — Pet Boarding scartato: la meccanica vanilla copre già l’imbarco base spingendo il mob.
 - 2026-12-26 — Implementato Fletching Table potenziato con GUI Workbench vanilla, frecce incendiarie, congelanti e traccianti; versione 0.7.0 compilata con successo nella run 72, artifact VanillaFixes-af99de69f90791fdf1a22db327a813440d51a27b pubblicato.
-- 2026-12-26 — Prossimo plugin selezionato: Leash Persistence.
+- 2026-12-26 — Implementato Leash Persistence con salvataggio su leashes.yml, ripristino dopo logout/riavvio/chunk e coordinamento con Leash Recovery; versione aggiornata a 0.8.0, build CI in attesa.
+- 2026-12-26 — Prossimo plugin selezionato: Universal Better Towing.
 
