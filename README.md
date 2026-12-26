@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.19.0
-- Ultima build del codice 0.18.0: riuscita nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d`; Mob Nests & Territories escluso
+- Ultima build del codice 0.19.0: riuscita nella run 198, artifact `VanillaFixes-8cd771ad87c91c98678740b2ed5ad692d672c9f9`; include il prototipo Real Wagon, mentre Mob Nests & Territories resta escluso
 - Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon in sviluppo, non pronto al test finale
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: prototipo crossplay Real Wagon; il carro completo resta rimandato finché il prototipo non supera Java e PlayStation tramite Geyser
@@ -543,7 +543,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.18.0 è la run 184; l’artifact pubblicato è `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d`. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories è escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.0 è la run 198; l’artifact pubblicato è `VanillaFixes-8cd771ad87c91c98678740b2ed5ad692d672c9f9` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17934897120/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
