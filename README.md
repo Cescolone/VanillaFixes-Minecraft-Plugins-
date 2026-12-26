@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** primi due MVP implementati e rinforzati, build di verifica in corso
+- **Stato del progetto:** primi due MVP implementati e rinforzati, build verificata
 - **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest
-- **Prossimo obiettivo:** completare build e test reali Java/PlayStation prima di iniziare altre funzioni
+- **Prossimo obiettivo:** completare i test reali Java/PlayStation prima di iniziare altre funzioni
 
 ## Obiettivo del progetto
 
@@ -252,7 +252,7 @@ Stato:
 
 - **Codice:** implementato.
 - **Configurazione:** implementata.
-- **Build:** verificata con successo sul nuovo commit.
+- **Build:** verificata con successo sul commit rinforzato; JAR disponibile come artifact.
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
 
@@ -372,3 +372,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** implementato Campfire Rest come secondo MVP, con rilevamento configurabile dei falò accesi e rigenerazione lenta.
 - **2026-12-26:** build di Campfire Rest riuscita e nuovo JAR pubblicato come artifact.
 - **2026-12-26:** rinforzati i primi MVP con reload, validazioni, gestione pulita dei task e checklist di test Java/PlayStation.
+- **2026-12-26:** build finale della versione rinforzata riuscita e nuovo JAR verificato come artifact.
