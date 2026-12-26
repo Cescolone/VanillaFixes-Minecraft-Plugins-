@@ -37,13 +37,18 @@ public final class SmartBundleListener implements Listener {
         notifyPlayer = section.getBoolean("notify-player", true);
         message = ChatColor.translateAlternateColorCodes(
                 '&',
-                section.getString("message", "&cQuesto bundle contiene gia un altro tipo di oggetto.")
+                section.getString(
+                        "message",
+                        "&cQuesto bundle accetta solo i tipi gia presenti. Usa Shift + click per aggiungere un nuovo tipo."
+                )
         );
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInventoryClick(InventoryClickEvent event) {
-        if (!enabled || !(event.getWhoClicked() instanceof Player player) || !event.isRightClick()) {
+        if (!enabled
+                || !(event.getWhoClicked() instanceof Player player)
+                || (!event.isRightClick() && !event.isShiftClick())) {
             return;
         }
 
@@ -63,7 +68,8 @@ public final class SmartBundleListener implements Listener {
             return;
         }
 
-        if (isEmpty(candidate) || canAccept(bundle, candidate)) {
+        boolean deliberateNewType = event.isShiftClick() || player.isSneaking();
+        if (isEmpty(candidate) || canAccept(bundle, candidate, deliberateNewType)) {
             return;
         }
 
@@ -73,28 +79,26 @@ public final class SmartBundleListener implements Listener {
         }
     }
 
-    private boolean canAccept(ItemStack bundle, ItemStack candidate) {
+    private boolean canAccept(ItemStack bundle, ItemStack candidate, boolean deliberateNewType) {
         BundleMeta meta = (BundleMeta) bundle.getItemMeta();
         if (meta == null || !meta.hasItems()) {
             return true;
         }
 
-        Material existingType = firstItemType(meta.getItems());
-        return existingType == null || existingType == candidate.getType();
-    }
-
-    private Material firstItemType(List<ItemStack> items) {
+        List<ItemStack> items = meta.getItems();
         for (ItemStack item : items) {
-            if (!isEmpty(item)) {
-                return item.getType();
+            if (!isEmpty(item) && item.getType() == candidate.getType()) {
+                return true;
             }
         }
 
-        return null;
+        return deliberateNewType;
     }
 
     private boolean isBundle(ItemStack item) {
-        return !isEmpty(item) && item.getType() == Material.BUNDLE && item.getItemMeta() instanceof BundleMeta;
+        return !isEmpty(item)
+                && item.getType() == Material.BUNDLE
+                && item.getItemMeta() instanceof BundleMeta;
     }
 
     private boolean isEmpty(ItemStack item) {
