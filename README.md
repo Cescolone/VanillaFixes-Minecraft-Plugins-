@@ -12,9 +12,9 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.10.0
-- Ultima build del codice 0.10.0: riuscita nella run 107, artifact `VanillaFixes-0d0cb301850080cb8e8bb49ba6023fc250d2e2a8`
-- Stato: dieci MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.11.0
+- Ultima build del codice 0.11.0: in attesa di verifica
+- Stato: undici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: Minecart Coupling
 
@@ -169,6 +169,27 @@ Parametro principale: delay-ticks.
 Parametri principali: enabled, notify-player, message.
 
 ### Mount Sync
+### Minecart Coupling
+
+Minecart Coupling collega più carrelli in un convoglio usando l’oggetto vanilla chain.
+
+Comportamento attuale:
+
+- il primo click con una chain seleziona il carrello davanti;
+- il secondo click su un altro carrello crea il collegamento;
+- il convoglio usa una fisica server-side di traino tra carrelli;
+- più collegamenti possono formare una catena di carrelli;
+- Shift + click con una chain scollega tutti i collegamenti del carrello cliccato;
+- la chain viene consumata quando il collegamento viene creato e restituita quando viene rimosso manualmente;
+- i collegamenti vengono salvati in minecart-couplings.yml;
+- i rapporti vengono mantenuti quando i carrelli vengono scaricati e ricaricati;
+- i carrelli distrutti vengono rimossi dai collegamenti;
+- non richiede mod o resource pack sul client;
+- funziona tramite logica server-side per Java e Bedrock tramite Geyser;
+- si ricarica con il comando di reload.
+
+Parametri principali: minecart-coupling.enabled, desired-distance, pull-strength, max-pull-speed, tick-period.
+
 
 Mount Sync conserva i rapporti tra cavalcature o veicoli e i loro passeggeri.
 
@@ -276,6 +297,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Leash Persistence | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Universal Better Towing | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Mount Sync | 3 | Implementata, pronta al test | Da testare | Da testare |
+| Minecart Coupling | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
@@ -330,7 +352,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [~] Boat Stability (in forse: la vanilla gestisce già il normale trasporto; da rivalutare solo per desync riproducibili).
 - [x] Mount Sync.
 - [ ] Portal Convoy.
-- [ ] Minecart Coupling.
+- [x] Minecart Coupling.
 - [ ] Leash Chain Physics.
 - [ ] Dual Mount.
 - [ ] Real Wagon.
@@ -349,7 +371,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.10.0 è la run 107; l’artifact pubblicato è `VanillaFixes-0d0cb301850080cb8e8bb49ba6023fc250d2e2a8`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing e Mount Sync, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.11.0 è in attesa di verifica. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync e Minecart Coupling, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -403,4 +425,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Mount Sync.
 - 2026-12-26 — Implementato Mount Sync con persistenza dei rapporti cavalcatura/veicolo-passeggero su mounts.yml; versione 0.10.0 compilata con successo nella run 107, artifact `VanillaFixes-0d0cb301850080cb8e8bb49ba6023fc250d2e2a8` pubblicato.
 - 2026-12-26 — Prossimo plugin selezionato: Minecart Coupling.
+- 2026-12-26 — Implementato Minecart Coupling con collegamenti tramite chain e fisica server-side del convoglio; versione aggiornata a 0.11.0, build CI in attesa.
 
