@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.6.1: riuscita, run 62
 - Stato: sei MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Pet Boarding
+- Prossimo plugin da sviluppare: Utilità completa per il fletching table
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -47,18 +47,17 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 ### Vanilla Fixes
 
 1. Universal Better Towing — qualsiasi mob cavalcabile controllato da un giocatore può trainare barche e chest boat con passeggeri.
-2. Pet Boarding — animali addomesticati che salgono automaticamente su barche e carrelli.
-3. Leash Persistence — i guinzagli restano collegati dopo logout, riavvii e caricamento dei chunk.
-4. Leash Recovery — se un guinzaglio si spezza, torna al giocatore o viene recuperato a terra.
-5. Boat Stability — riduzione di desync, blocchi ed espulsioni casuali dalle barche.
-6. Mount Sync — cavalcature, veicoli e passeggeri restano sincronizzati.
-7. Portal Convoy — veicoli, passeggeri, cavalcature e mob legati attraversano insieme i portali.
-8. Minecart Coupling — collegamento di più carrelli con una catena.
-9. Leash Chain Physics — più entità legate si muovono come una carovana.
-10. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
-11. Whistle & Recall — il fischio richiama animali addomesticati e l’ultima cavalcatura usata. Funzionalità attualmente in forse.
-12. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
-13. Real Wagon — cavalcature che trainano carri con casse, passeggeri e animali collegati. La base sarà una chest boat o un minecart per garantire il crossplay; il modello estetico potrà essere aggiunto dopo.
+2. Leash Persistence — i guinzagli restano collegati dopo logout, riavvii e caricamento dei chunk.
+3. Leash Recovery — se un guinzaglio si spezza, torna al giocatore o viene recuperato a terra.
+4. Boat Stability — riduzione di desync, blocchi ed espulsioni casuali dalle barche.
+5. Mount Sync — cavalcature, veicoli e passeggeri restano sincronizzati.
+6. Portal Convoy — veicoli, passeggeri, cavalcature e mob legati attraversano insieme i portali.
+7. Minecart Coupling — collegamento di più carrelli con una catena.
+8. Leash Chain Physics — più entità legate si muovono come una carovana.
+9. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
+10. Whistle & Recall — il fischio richiama animali addomesticati e l’ultima cavalcatura usata. Funzionalità attualmente in forse.
+11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
+12. Real Wagon — cavalcature che trainano carri con casse, passeggeri e animali collegati. La base sarà una chest boat o un minecart per garantire il crossplay; il modello estetico potrà essere aggiunto dopo.
 
 ### Village Guards
 
@@ -109,6 +108,7 @@ Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione 
 - Pozione del Magnetismo;
 - trapdoor sincronizzate;
 - Vanilla Encounters;
+- Pet Boarding, perché la meccanica vanilla permette già di far salire il mob spingendolo nella barca o nel carrello;
 - riparazione di oggetti incantati tramite smithing table, perché gli oggetti incantati si possono già riparare con l’incudine vanilla.
 
 ## Funzionalità implementate
@@ -233,13 +233,12 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Eseguire test Java aggregati.
 - [ ] Eseguire test Bedrock da PlayStation tramite Geyser.
 - [ ] Registrare e correggere eventuali problemi.
-- [ ] Implementare Pet Boarding.
+- [ ] Implementare l’utilità completa per il fletching table.
 - [ ] Valutare Whistle & Recall in futuro (in forse).
 
 ### Fase 3 — Plugin medi
 
 
-- [ ] Utilità completa per il fletching table.
 - [ ] Leash Persistence.
 - [ ] Universal Better Towing.
 - [ ] Definire e verificare le pozioni custom.
@@ -314,5 +313,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Rimossa la riparazione tramite smithing table dal backlog: l’incudine vanilla è già sufficiente.
 - 2026-12-26 — Implementato Leash Recovery con recupero nell’inventario del giocatore e drop sicuro per gli sganci automatici.
 - 2026-12-26 — Corretto Bundle intelligente: whitelist dinamica di più materiali, aggiunta volontaria di nuovi tipi con Shift + click o accovacciandosi; versione 0.6.1 compilata con successo nella run 62, artifact VanillaFixes-b358f15f38e32d808b863d04d5a08df9c8a742b1 pubblicato.
-- 2026-12-26 — Whistle & Recall spostato nello stato in forse; prossimo plugin selezionato per lo sviluppo: Pet Boarding.
+- 2026-12-26 — Whistle & Recall spostato nello stato in forse.
+- 2026-12-26 — Pet Boarding scartato: la meccanica vanilla copre già l’imbarco base spingendo il mob; prossimo plugin selezionato: utilità completa per il fletching table.
 
