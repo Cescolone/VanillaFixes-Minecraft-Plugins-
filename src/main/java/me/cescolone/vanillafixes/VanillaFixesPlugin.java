@@ -20,6 +20,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private BukkitTask campfireRestTask;
     private GoatHornGroupListener goatHornGroupListener;
     private DoubleDoorGateListener doubleDoorGateListener;
+    private SmartBundleListener smartBundleListener;
 
     @Override
     public void onEnable() {
@@ -29,6 +30,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
         doubleDoorGateListener = new DoubleDoorGateListener(this);
         getServer().getPluginManager().registerEvents(doubleDoorGateListener, this);
+        smartBundleListener = new SmartBundleListener(this);
+        getServer().getPluginManager().registerEvents(smartBundleListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -49,6 +52,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (doubleDoorGateListener != null) {
             doubleDoorGateListener.reload();
+        }
+        if (smartBundleListener != null) {
+            smartBundleListener.reload();
         }
     }
 
