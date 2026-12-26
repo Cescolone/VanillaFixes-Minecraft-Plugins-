@@ -21,6 +21,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private GoatHornGroupListener goatHornGroupListener;
     private DoubleDoorGateListener doubleDoorGateListener;
     private SmartBundleListener smartBundleListener;
+    private UniversalBetterTowingListener universalBetterTowingListener;
     private LeashPersistenceListener leashPersistenceListener;
     private LeashRecoveryListener leashRecoveryListener;
     private FletchingTableListener fletchingTableListener;
@@ -35,6 +36,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(doubleDoorGateListener, this);
         smartBundleListener = new SmartBundleListener(this);
         getServer().getPluginManager().registerEvents(smartBundleListener, this);
+        universalBetterTowingListener = new UniversalBetterTowingListener(this);
+        getServer().getPluginManager().registerEvents(universalBetterTowingListener, this);
         leashPersistenceListener = new LeashPersistenceListener(this);
         getServer().getPluginManager().registerEvents(leashPersistenceListener, this);
         leashRecoveryListener = new LeashRecoveryListener(this);
@@ -67,6 +70,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (smartBundleListener != null) {
             smartBundleListener.reload();
+        }
+        if (universalBetterTowingListener != null) {
+            universalBetterTowingListener.reload();
         }
         if (leashPersistenceListener != null) {
             leashPersistenceListener.reload();
