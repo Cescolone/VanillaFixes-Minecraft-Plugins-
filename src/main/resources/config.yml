@@ -200,3 +200,8 @@ leash-persistence:
 # o chest boat viene trasferito al mob e la barca conserva i suoi passeggeri.
 universal-better-towing:
   enabled: true
+# Mount Sync
+# Mantiene i rapporti tra cavalcature/veicoli e passeggeri dopo chunk unload e riavvio.
+# Gli smontaggi volontari rimuovono il rapporto salvato.
+mount-sync:
+  enabled: true
