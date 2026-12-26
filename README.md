@@ -222,7 +222,7 @@ Le ricette sono disattivabili e modificabili in `src/main/resources/config.yml`.
 
 - **Codice:** implementato.
 - **Configurazione:** implementata.
-- **Build automatica:** ultimo run riuscito; codice compilato con Paper 26.3 e Java 25; JAR pubblicato come artifact.
+- **Build automatica:** ultimo run riuscito; codice compilato con Paper 26.3 e Java 25; JAR pubblicato e verificato come artifact.
 - **Test su server Paper 26.3:** da eseguire.
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
@@ -322,4 +322,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** corretto il primo errore CI causato dalla repository Paper dichiarata due volte in Gradle.
 - **2026-12-26:** il primo run sul commit corretto ha compilato con successo; sistemati ordine dei repository Gradle e setup Java per ridurre errori transitori.
 - **2026-12-26:** verificato con successo il run finale della build automatica sul progetto aggiornato.
-- **2026-12-26:** configurata la pubblicazione automatica del JAR come artifact per i test sul server Paper.
+- **2026-12-26:** configurata e verificata la pubblicazione automatica del JAR come artifact per i test sul server Paper.
