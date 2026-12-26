@@ -277,3 +277,18 @@ vanilla-plus-potions:
       ingredient: EMERALD
       level-1-duration-ticks: 3600
       level-2-duration-ticks: 1800
+
+
+# Lupo Alfa
+# Solo i lupi generati naturalmente possono diventare alpha.
+# La probabilità è 5%, la scala è +20% e il branco condivide il bersaglio
+# tra lupi selvatici vicini all'alpha.
+alpha-wolf:
+  enabled: true
+  natural-spawn-chance: 0.05
+  scale: 1.20
+  max-health: 20.0
+  attack-damage: 6.0
+  pack-radius: 12.0
+  show-name: true
+  custom-name: "Lupo Alfa"
