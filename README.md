@@ -407,7 +407,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Leash Chain Physics | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Dual Mount | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Portal Convoy | 4 | Implementata, pronta al test | Da testare | Da testare |
-| Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |\n| Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
+| Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
+| Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -453,7 +454,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Leash Persistence.
 - [x] Universal Better Towing.
-- [x] Definire la scheda tecnica delle pozioni custom.\n- [x] Implementare e verificare le pozioni custom.
+- [x] Definire la scheda tecnica delle pozioni custom.
+- [x] Implementare e verificare le pozioni custom.
 - [ ] Gestire casi limite e conflitti tra plugin.
 
 ### Fase 4 — Sincronizzazione e veicoli
@@ -545,5 +547,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Portal Convoy.
 - 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione 0.14.0 compilata con successo nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f` pubblicato.
 - 2026-12-26 — Portal Convoy completato; Real Wagon resta rimandato.
-- 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus. Definita la scheda tecnica: due livelli, ricette, durate, versioni bevibili/splash/lingering e comportamento server-side di Isolamento e Silenzio.\n- 2026-12-26 — Implementate le Pozioni Vanilla Plus con ricette di brewing configurabili e compatibilità server-side Java/Geyser; versione 0.15.0 compilata con successo nella run 155, artifact `VanillaFixes-f15f433247f8ea2de64691e3fc967154aeb3d1f9` pubblicato.
+- 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus. Definita la scheda tecnica: due livelli, ricette, durate, versioni bevibili/splash/lingering e comportamento server-side di Isolamento e Silenzio.
+- 2026-12-26 — Implementate le Pozioni Vanilla Plus con ricette di brewing configurabili e compatibilità server-side Java/Geyser; versione 0.15.0 compilata con successo nella run 155, artifact `VanillaFixes-f15f433247f8ea2de64691e3fc967154aeb3d1f9` pubblicato.
 
