@@ -21,6 +21,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private GoatHornGroupListener goatHornGroupListener;
     private DoubleDoorGateListener doubleDoorGateListener;
     private SmartBundleListener smartBundleListener;
+    private LeashPersistenceListener leashPersistenceListener;
     private LeashRecoveryListener leashRecoveryListener;
     private FletchingTableListener fletchingTableListener;
 
@@ -34,6 +35,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(doubleDoorGateListener, this);
         smartBundleListener = new SmartBundleListener(this);
         getServer().getPluginManager().registerEvents(smartBundleListener, this);
+        leashPersistenceListener = new LeashPersistenceListener(this);
+        getServer().getPluginManager().registerEvents(leashPersistenceListener, this);
         leashRecoveryListener = new LeashRecoveryListener(this);
         getServer().getPluginManager().registerEvents(leashRecoveryListener, this);
         fletchingTableListener = new FletchingTableListener(this);
@@ -44,6 +47,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (leashPersistenceListener != null) {
+            leashPersistenceListener.shutdown();
+        }
         stopCampfireRest();
         unregisterRecipes();
     }
@@ -62,12 +68,19 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (smartBundleListener != null) {
             smartBundleListener.reload();
         }
+        if (leashPersistenceListener != null) {
+            leashPersistenceListener.reload();
+        }
         if (leashRecoveryListener != null) {
             leashRecoveryListener.reload();
         }
         if (fletchingTableListener != null) {
             fletchingTableListener.reload();
         }
+    }
+
+    public LeashPersistenceListener getLeashPersistenceListener() {
+        return leashPersistenceListener;
     }
 
     private void registerVanillaFixesCommand() {
