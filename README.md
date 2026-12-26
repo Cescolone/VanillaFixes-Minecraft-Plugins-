@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.15.1
-- Ultima build del codice 0.15.1: riuscita nella run 163, artifact `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`
-- Stato: quindici MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.16.0
+- Ultima build del codice 0.16.0: riuscita nella run 169, artifact `VanillaFixes-a4aa00a47361f420f8a120aba58e8cbbd94d02b1`
+- Stato: sedici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Lupo Alfa; Pozioni Vanilla Plus completate e Real Wagon rimandato
+- Prossimo plugin da sviluppare: Mob Nests & Territories; Lupo Alfa e Pozioni Vanilla Plus completati, Real Wagon rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -362,6 +362,27 @@ Le frecce speciali sono oggetti vanilla con metadati server-side e non richiedon
 
 Parametri principali: fletching-table.enabled, normal-arrows-enabled, fire-arrow, frost-arrow, tracking-arrow.
 
+### Lupo Alfa
+
+Lupo Alfa aggiunge una variante rara dei lupi vanilla senza creare una nuova entità client-side.
+
+Comportamento attuale:
+
+- solo i lupi generati naturalmente possono diventare alpha;
+- probabilità predefinita del 5%, configurabile;
+- scala 1.20, quindi circa il 20% più grande;
+- 20 punti vita massimi e 6 danni d’attacco predefiniti;
+- nome visibile configurabile: Lupo Alfa;
+- viene salvato come alpha tramite Persistent Data Container e mantiene il ruolo dopo chunk unload e riavvio;
+- quando l’alpha aggancia un bersaglio, i lupi selvatici vicini entro 12 blocchi condividono il bersaglio;
+- lupi addomesticati, seduti o già morti non vengono trascinati nella formazione;
+- lupi ottenuti da uova, comando o allevamento non diventano alpha automaticamente;
+- usa un normale lupo vanilla, senza mod o resource pack;
+- funziona tramite logica server-side per Java e Bedrock tramite Geyser;
+- si ricarica con il comando di reload.
+
+Parametri principali: alpha-wolf.enabled, natural-spawn-chance, scale, max-health, attack-damage, pack-radius, show-name, custom-name.
+
 ### Pozioni Vanilla Plus
 
 Le quattro pozioni custom sono implementate e pronte per il test.
@@ -421,6 +442,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Portal Convoy | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
+| Lupo Alfa | 5 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -482,8 +504,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ### Fase 5 — Sistemi complessi
 
-- [~] Lupo Alfa (in sviluppo).
-- [ ] Mob Nests & Territories.
+- [x] Lupo Alfa.
+- [~] Mob Nests & Territories (prossimo).
 - [ ] Village Guards.
 - [ ] Village Alarm.
 - [ ] Guard Formations.
@@ -494,7 +516,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.15.1 è la run 163; l’artifact pubblicato è `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`. Include anche l’audit delle ricette delle Pozioni Vanilla Plus. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.16.0 è la run 169; l’artifact pubblicato è `VanillaFixes-a4aa00a47361f420f8a120aba58e8cbbd94d02b1`. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -563,4 +585,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementate le Pozioni Vanilla Plus con ricette di brewing configurabili e compatibilità server-side Java/Geyser; versione 0.15.0 compilata con successo nella run 155.
 - 2026-12-26 — Rilevati i conflitti di Sugar e Rabbit’s Foot con ricette vanilla; sostituiti con Amethyst Shard ed Emerald e aggiornata la versione a 0.15.1. Build riuscita nella run 163, artifact `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`.
 - 2026-12-26 — Prossimo plugin selezionato: Lupo Alfa.
+- 2026-12-26 — Implementato Lupo Alfa: variante naturale rara con scala 1.20, 20 HP, 6 danni e condivisione del bersaglio tra lupi selvatici vicini; versione 0.16.0 compilata con successo nella run 169, artifact `VanillaFixes-a4aa00a47361f420f8a120aba58e8cbbd94d02b1` pubblicato.
+- 2026-12-26 — Lupo Alfa completato e pronto per il test; prossimo plugin selezionato: Mob Nests & Territories.
 
