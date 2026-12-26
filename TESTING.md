@@ -93,6 +93,26 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
 ## Mount Sync
+## Minecart Coupling
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Posizionare due carrelli sulla stessa ferrovia.
+- [ ] Tenere una chain e cliccare il primo carrello.
+- [ ] Cliccare il secondo carrello e verificare il messaggio di collegamento.
+- [ ] Verificare che una chain venga consumata.
+- [ ] Spingere il primo carrello e verificare che il secondo venga trainato.
+- [ ] Collegare un terzo carrello formando una catena.
+- [ ] Verificare che tutto il convoglio mantenga le distanze senza teletrasporti improvvisi.
+- [ ] Scaricare e ricaricare il chunk con il convoglio presente.
+- [ ] Verificare che i collegamenti restino attivi.
+- [ ] Riavviare il server con il convoglio presente e verificare il ripristino.
+- [ ] Fare Shift + click con una chain su un carrello collegato.
+- [ ] Verificare che i collegamenti vengano rimossi e le chain restituite.
+- [ ] Distruggere un carrello e verificare che il collegamento venga pulito.
+- [ ] Modificare minecart-coupling.enabled o i parametri fisici e usare /vanillafixes reload.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
