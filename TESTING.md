@@ -2,6 +2,10 @@
 
 Questa checklist serve per verificare i primi MVP sul server reale Paper/Spigot 26.3.
 
+## Compatibilità crossplay
+
+Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/Geyser. Il plugin esegue la logica sul server e non richiede mod installate sul client.
+
 ## Installazione
 
 - [ ] Scaricare l'artifact JAR dall'ultima build GitHub Actions.
@@ -56,13 +60,17 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Bundle intelligente
 
-- [ ] Inserire un oggetto in un bundle vuoto.
-- [ ] Inserire un secondo oggetto dello stesso materiale.
-- [ ] Verificare che un materiale diverso venga rifiutato.
-- [ ] Verificare che l'oggetto rifiutato resti integro.
+- [ ] Inserire un primo tipo di oggetto in un bundle vuoto.
+- [ ] Inserire un secondo, terzo e quarto tipo compatibile.
+- [ ] Verificare che tutti i tipi già presenti vengano accettati.
+- [ ] Provare ad aggiungere normalmente un tipo non ancora presente.
+- [ ] Verificare che il nuovo tipo venga rifiutato senza perdita di oggetti.
+- [ ] Aggiungere volontariamente il nuovo tipo con Shift + click oppure mentre si è accovacciati.
+- [ ] Verificare che il quinto tipo venga aggiunto alla whitelist del bundle.
+- [ ] Inserire nuovamente il quinto tipo senza Shift e verificare che venga accettato.
 - [ ] Verificare il messaggio configurabile.
-- [ ] Estrarre oggetti e verificare che il bundle continui a funzionare.
-- [ ] Ripetere il test da PlayStation Bedrock tramite Geyser.
+- [ ] Estrarre oggetti e verificare che la whitelist continui a funzionare.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 - [ ] Verificare che /vanillafixes reload applichi il messaggio aggiornato.
 
 ## Leash Recovery
