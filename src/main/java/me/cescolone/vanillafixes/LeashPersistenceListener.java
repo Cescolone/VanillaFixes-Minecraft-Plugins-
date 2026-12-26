@@ -1,5 +1,6 @@
 package me.cescolone.vanillafixes;
 
+import io.papermc.paper.entity.Leashable;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
@@ -8,7 +9,6 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LeashHitch;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -65,7 +65,8 @@ public final class LeashPersistenceListener implements Listener {
             return false;
         }
 
-        if (!links.containsKey(event.getEntity().getUniqueId())) {
+        LinkRecord record = links.get(event.getEntity().getUniqueId());
+        if (record == null || record.holderType() != HolderType.PLAYER) {
             return false;
         }
 
@@ -145,7 +146,7 @@ public final class LeashPersistenceListener implements Listener {
         }
 
         for (Entity entity : event.getChunk().getEntities()) {
-            captureLivingEntity(entity);
+            captureLeashable(entity);
         }
         saveData();
     }
@@ -161,7 +162,12 @@ public final class LeashPersistenceListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onEntityDeath(EntityDeathEvent event) {
-        if (links.remove(event.getEntity().getUniqueId()) != null) {
+        boolean changed = links.remove(event.getEntity().getUniqueId()) != null;
+        changed |= links.entrySet().removeIf(entry ->
+                event.getEntity().getUniqueId().equals(entry.getValue().holderUuid())
+        );
+
+        if (changed) {
             saveData();
         }
     }
@@ -169,7 +175,7 @@ public final class LeashPersistenceListener implements Listener {
     private void captureLoadedLeashes() {
         for (World world : Bukkit.getWorlds()) {
             for (Entity entity : world.getEntities()) {
-                captureLivingEntity(entity);
+                captureLeashable(entity);
             }
         }
     }
@@ -177,7 +183,7 @@ public final class LeashPersistenceListener implements Listener {
     private void captureForPlayer(UUID playerUuid) {
         for (World world : Bukkit.getWorlds()) {
             for (Entity entity : world.getEntities()) {
-                if (!(entity instanceof LivingEntity leashable) || !leashable.isLeashed()) {
+                if (!(entity instanceof Leashable leashable) || !leashable.isLeashed()) {
                     continue;
                 }
 
@@ -189,8 +195,8 @@ public final class LeashPersistenceListener implements Listener {
         }
     }
 
-    private void captureLivingEntity(Entity entity) {
-        if (!(entity instanceof LivingEntity leashable) || !leashable.isLeashed()) {
+    private void captureLeashable(Entity entity) {
+        if (!(entity instanceof Leashable leashable) || !leashable.isLeashed()) {
             return;
         }
 
@@ -222,6 +228,14 @@ public final class LeashPersistenceListener implements Listener {
                             location.getZ()
                     )
             );
+        } else if (holder.isValid()) {
+            links.put(
+                    target.getUniqueId(),
+                    LinkRecord.entity(
+                            holder.getUniqueId(),
+                            holder.getWorld().getName()
+                    )
+            );
         }
     }
 
@@ -247,19 +261,30 @@ public final class LeashPersistenceListener implements Listener {
 
         for (Map.Entry<UUID, LinkRecord> entry : new ArrayList<>(links.entrySet())) {
             LinkRecord record = entry.getValue();
-            if (record.holderType() != HolderType.HITCH
-                    || !chunk.getWorld().getName().equals(record.worldName())) {
-                continue;
-            }
+            if (record.holderType() == HolderType.ENTITY) {
+                Entity holder = findLoadedEntity(record.holderUuid());
+                if (holder == null
+                        || holder.getWorld() != chunk.getWorld()
+                        || holder.getChunk().getX() != chunk.getX()
+                        || holder.getChunk().getZ() != chunk.getZ()) {
+                    continue;
+                }
+            } else if (record.holderType() == HolderType.HITCH) {
+                if (!chunk.getWorld().getName().equals(record.worldName())) {
+                    continue;
+                }
 
-            Location hitchLocation = new Location(
-                    chunk.getWorld(),
-                    record.x(),
-                    record.y(),
-                    record.z()
-            );
-            if (hitchLocation.getChunk().getX() != chunk.getX()
-                    || hitchLocation.getChunk().getZ() != chunk.getZ()) {
+                Location hitchLocation = new Location(
+                        chunk.getWorld(),
+                        record.x(),
+                        record.y(),
+                        record.z()
+                );
+                if (hitchLocation.getChunk().getX() != chunk.getX()
+                        || hitchLocation.getChunk().getZ() != chunk.getZ()) {
+                    continue;
+                }
+            } else {
                 continue;
             }
 
@@ -272,7 +297,7 @@ public final class LeashPersistenceListener implements Listener {
 
     private void restoreForEntity(Entity target) {
         LinkRecord record = links.get(target.getUniqueId());
-        if (record == null || !(target instanceof LivingEntity leashable)) {
+        if (record == null || !(target instanceof Leashable leashable)) {
             return;
         }
 
@@ -288,7 +313,7 @@ public final class LeashPersistenceListener implements Listener {
             }
 
             links.remove(target.getUniqueId());
-            captureLivingEntity(target);
+            captureLeashable(target);
             saveData();
             return;
         }
@@ -309,6 +334,14 @@ public final class LeashPersistenceListener implements Listener {
                 return null;
             }
             return player;
+        }
+
+        if (record.holderType() == HolderType.ENTITY) {
+            Entity holder = findLoadedEntity(record.holderUuid());
+            if (holder == null || holder.getWorld() != targetWorld) {
+                return null;
+            }
+            return holder;
         }
 
         if (record.worldName() == null || !record.worldName().equals(targetWorld.getName())) {
@@ -365,6 +398,17 @@ public final class LeashPersistenceListener implements Listener {
                             configuration.getString(path + ".holder-uuid", "")
                     );
                     links.put(targetUuid, LinkRecord.player(holderUuid));
+                } else if (holderType == HolderType.ENTITY) {
+                    UUID holderUuid = UUID.fromString(
+                            configuration.getString(path + ".holder-uuid", "")
+                    );
+                    links.put(
+                            targetUuid,
+                            LinkRecord.entity(
+                                    holderUuid,
+                                    configuration.getString(path + ".world")
+                            )
+                    );
                 } else {
                     links.put(
                             targetUuid,
@@ -391,8 +435,12 @@ public final class LeashPersistenceListener implements Listener {
             LinkRecord record = entry.getValue();
             section.set(path + ".holder-type", record.holderType().name());
 
-            if (record.holderType() == HolderType.PLAYER) {
+            if (record.holderType() == HolderType.PLAYER
+                    || record.holderType() == HolderType.ENTITY) {
                 section.set(path + ".holder-uuid", record.holderUuid().toString());
+                if (record.holderType() == HolderType.ENTITY) {
+                    section.set(path + ".world", record.worldName());
+                }
             } else {
                 section.set(path + ".world", record.worldName());
                 section.set(path + ".x", record.x());
@@ -419,6 +467,7 @@ public final class LeashPersistenceListener implements Listener {
 
     private enum HolderType {
         PLAYER,
+        ENTITY,
         HITCH
     }
 
@@ -432,6 +481,10 @@ public final class LeashPersistenceListener implements Listener {
     ) {
         private static LinkRecord player(UUID holderUuid) {
             return new LinkRecord(HolderType.PLAYER, holderUuid, null, 0, 0, 0);
+        }
+
+        private static LinkRecord entity(UUID holderUuid, String worldName) {
+            return new LinkRecord(HolderType.ENTITY, holderUuid, worldName, 0, 0, 0);
         }
 
         private static LinkRecord hitch(String worldName, double x, double y, double z) {
