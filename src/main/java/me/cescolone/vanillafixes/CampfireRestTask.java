@@ -55,6 +55,10 @@ public final class CampfireRestTask extends BukkitRunnable {
         for (int x = playerX - radiusInBlocks; x <= playerX + radiusInBlocks; x++) {
             for (int y = playerY - 2; y <= playerY + 1; y++) {
                 for (int z = playerZ - radiusInBlocks; z <= playerZ + radiusInBlocks; z++) {
+                    if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+                        continue;
+                    }
+
                     Block block = world.getBlockAt(x, y, z);
                     if (!isLitCampfire(block)) {
                         continue;
