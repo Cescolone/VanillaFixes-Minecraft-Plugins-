@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.6.1
-- Ultima build CI: riuscita, run 56
+- Ultima build del codice 0.6.1: riuscita, run 62
 - Stato: sei MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin dopo la fase codice: Whistle & Recall
@@ -264,7 +264,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build riuscita è la run 56; l’artifact pubblicato è VanillaFixes-0261d7b21f0a32c3ec15709e0103d5a67a29e0d8. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente e Leash Recovery, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.6.1 è la run 62; l’artifact pubblicato è VanillaFixes-b358f15f38e32d808b863d04d5a08df9c8a742b1. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente e Leash Recovery, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -308,5 +308,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Bundle intelligente.
 - 2026-12-26 — Rimossa la riparazione tramite smithing table dal backlog: l’incudine vanilla è già sufficiente.
 - 2026-12-26 — Implementato Leash Recovery con recupero nell’inventario del giocatore e drop sicuro per gli sganci automatici.
-- 2026-12-26 — Corretto Bundle intelligente: whitelist dinamica di più materiali, aggiunta volontaria di nuovi tipi con Shift + click o accovacciandosi; versione aggiornata a 0.6.1, build CI in attesa.
+- 2026-12-26 — Corretto Bundle intelligente: whitelist dinamica di più materiali, aggiunta volontaria di nuovi tipi con Shift + click o accovacciandosi; versione 0.6.1 compilata con successo nella run 62, artifact VanillaFixes-b358f15f38e32d808b863d04d5a08df9c8a742b1 pubblicato.
 
