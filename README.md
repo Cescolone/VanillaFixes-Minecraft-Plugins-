@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.9.0: riuscita nella run 97, artifact `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f`
 - Stato: nove MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Universal Better Towing
+- Prossimo plugin da sviluppare: Boat Stability
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -377,5 +377,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Fletching Table potenziato con GUI Workbench vanilla, frecce incendiarie, congelanti e traccianti; versione 0.7.0 compilata con successo nella run 72, artifact VanillaFixes-af99de69f90791fdf1a22db327a813440d51a27b pubblicato.
 - 2026-12-26 — Implementato Leash Persistence con salvataggio su `leashes.yml`, ripristino dopo logout/riavvio/chunk e coordinamento con Leash Recovery; versione 0.8.0 compilata con successo nella run 84, artifact `VanillaFixes-79586e3c7bbe927ab4d0eaf117076c190c6f5fa8` pubblicato.
 - 2026-12-26 — Implementato Universal Better Towing: barche e chest boat collegabili a un mob cavalcato tramite guinzaglio, con passeggeri mantenuti e persistenza integrata; versione 0.9.0 compilata con successo nella run 97, artifact `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f` pubblicato.
-- 2026-12-26 — Prossimo plugin selezionato: Universal Better Towing.
+- 2026-12-26 — Universal Better Towing confermato come completato e pronto per il test.
+- 2026-12-26 — Prossimo plugin selezionato: Boat Stability.
 
