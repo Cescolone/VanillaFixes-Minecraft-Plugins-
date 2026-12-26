@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.9.0: riuscita nella run 97, artifact `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f`
 - Stato: nove MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Boat Stability
+- Prossimo plugin da sviluppare: Mount Sync
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -306,7 +306,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ### Fase 4 — Sincronizzazione e veicoli
 
-- [ ] Boat Stability.
+- [~] Boat Stability (in forse: la vanilla gestisce già il normale trasporto; da rivalutare solo per desync riproducibili).
 - [ ] Mount Sync.
 - [ ] Portal Convoy.
 - [ ] Minecart Coupling.
@@ -378,5 +378,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Leash Persistence con salvataggio su `leashes.yml`, ripristino dopo logout/riavvio/chunk e coordinamento con Leash Recovery; versione 0.8.0 compilata con successo nella run 84, artifact `VanillaFixes-79586e3c7bbe927ab4d0eaf117076c190c6f5fa8` pubblicato.
 - 2026-12-26 — Implementato Universal Better Towing: barche e chest boat collegabili a un mob cavalcato tramite guinzaglio, con passeggeri mantenuti e persistenza integrata; versione 0.9.0 compilata con successo nella run 97, artifact `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f` pubblicato.
 - 2026-12-26 — Universal Better Towing confermato come completato e pronto per il test.
-- 2026-12-26 — Prossimo plugin selezionato: Boat Stability.
+- 2026-12-26 — Boat Stability messo in forse: non verrà implementato finché non emergono desync riproducibili oltre il comportamento vanilla.
+- 2026-12-26 — Prossimo plugin selezionato: Mount Sync.
 
