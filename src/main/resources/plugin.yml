@@ -1,0 +1,6 @@
+name: VanillaFixes
+version: ${version}
+main: me.cescolone.vanillafixes.VanillaFixesPlugin
+api-version: '26.3'
+author: Cescolone
+description: Vanilla quality-of-life fixes and improvements with Geyser/Bedrock compatibility in mind.
