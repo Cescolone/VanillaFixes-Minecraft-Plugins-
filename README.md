@@ -216,13 +216,13 @@ Le ricette sono disattivabili e modificabili in `src/main/resources/config.yml`.
 - `src/main/resources/plugin.yml`: manifest del plugin;
 - `src/main/resources/config.yml`: ricette configurabili;
 - `src/main/java/me/cescolone/vanillafixes/VanillaFixesPlugin.java`: registrazione delle ricette;
-- `.github/workflows/build.yml`: build automatica a ogni push e pull request.
+- `.github/workflows/build.yml`: build automatica a ogni push e pull request, con pubblicazione del JAR.
 
 ### Stato del primo MVP
 
 - **Codice:** implementato.
 - **Configurazione:** implementata.
-- **Build automatica:** ultimo run riuscito; codice compilato con Paper 26.3 e Java 25.
+- **Build automatica:** ultimo run riuscito; codice compilato con Paper 26.3 e Java 25; JAR pubblicato come artifact.
 - **Test su server Paper 26.3:** da eseguire.
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
@@ -256,6 +256,7 @@ Le ricette sono disattivabili e modificabili in `src/main/resources/config.yml`.
 - [x] Definire le prime convenzioni per configurazioni, permessi, messaggi e versioni.
 - [x] Preparare il primo progetto Gradle compilabile.
 - [x] Aggiungere una build automatica GitHub Actions.
+- [x] Pubblicare il JAR compilato come artifact.
 - [ ] Aggiungere istruzioni complete di build e installazione.
 - [ ] Decidere se usare un progetto separato per ogni plugin o un progetto multi-plugin.
 
@@ -321,3 +322,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** corretto il primo errore CI causato dalla repository Paper dichiarata due volte in Gradle.
 - **2026-12-26:** il primo run sul commit corretto ha compilato con successo; sistemati ordine dei repository Gradle e setup Java per ridurre errori transitori.
 - **2026-12-26:** verificato con successo il run finale della build automatica sul progetto aggiornato.
+- **2026-12-26:** configurata la pubblicazione automatica del JAR come artifact per i test sul server Paper.
