@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     java
 }
@@ -33,7 +35,7 @@ val decodeWagonTexture = tasks.register("decodeWagonTexture") {
         val source = file("src/main/bedrock-pack/textures/entity/real_wagon.png.b64")
         val target = packStagingDir.get().file("textures/entity/real_wagon.png").asFile
         target.parentFile.mkdirs()
-        target.writeBytes(java.util.Base64.getDecoder().decode(source.readText().trim()))
+        target.writeBytes(Base64.getDecoder().decode(source.readText().trim()))
     }
 }
 
