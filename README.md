@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.10.0
-- Ultima build del codice 0.10.0: in attesa di verifica
+- Ultima build del codice 0.10.0: riuscita nella run 107, artifact `VanillaFixes-0d0cb301850080cb8e8bb49ba6023fc250d2e2a8`
 - Stato: dieci MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Mount Sync
+- Prossimo plugin da sviluppare: Minecart Coupling
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -349,7 +349,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.10.0 è in attesa di verifica. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing e Mount Sync, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.10.0 è la run 107; l’artifact pubblicato è `VanillaFixes-0d0cb301850080cb8e8bb49ba6023fc250d2e2a8`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing e Mount Sync, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -401,5 +401,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Universal Better Towing confermato come completato e pronto per il test.
 - 2026-12-26 — Boat Stability messo in forse: non verrà implementato finché non emergono desync riproducibili oltre il comportamento vanilla.
 - 2026-12-26 — Prossimo plugin selezionato: Mount Sync.
-- 2026-12-26 — Implementato Mount Sync con persistenza dei rapporti cavalcatura/veicolo-passeggero su mounts.yml; versione aggiornata a 0.10.0, build CI in attesa.
+- 2026-12-26 — Implementato Mount Sync con persistenza dei rapporti cavalcatura/veicolo-passeggero su mounts.yml; versione 0.10.0 compilata con successo nella run 107, artifact `VanillaFixes-0d0cb301850080cb8e8bb49ba6023fc250d2e2a8` pubblicato.
+- 2026-12-26 — Prossimo plugin selezionato: Minecart Coupling.
 
