@@ -12,7 +12,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.6.0
+- Versione del plugin in sviluppo: 0.6.1
 - Ultima build CI: riuscita, run 56
 - Stato: sei MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
@@ -153,9 +153,12 @@ Parametro principale: delay-ticks.
 
 ### Bundle intelligente
 
-- un bundle vuoto accetta normalmente gli oggetti;
-- un bundle che contiene già un materiale accetta solo lo stesso materiale;
-- l’inserimento di un materiale diverso viene bloccato senza perdita di oggetti;
+- un bundle vuoto accetta normalmente qualsiasi tipo;
+- il bundle mantiene una whitelist dinamica di tutti i materiali già presenti;
+- se contiene pietra, legno e ferro, accetta solo pietra, legno e ferro;
+- un nuovo tipo viene rifiutato durante l’interazione normale senza perdita di oggetti;
+- Shift + click, oppure un’interazione mentre si è accovacciati, aggiunge volontariamente un nuovo tipo alla whitelist;
+- dopo l’aggiunta volontaria, anche il nuovo tipo viene accettato normalmente;
 - il messaggio è configurabile;
 - si ricarica con il comando di reload.
 
@@ -305,5 +308,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Bundle intelligente.
 - 2026-12-26 — Rimossa la riparazione tramite smithing table dal backlog: l’incudine vanilla è già sufficiente.
 - 2026-12-26 — Implementato Leash Recovery con recupero nell’inventario del giocatore e drop sicuro per gli sganci automatici.
-- 2026-12-26 — Versione aggiornata a 0.6.0; build CI riuscita nella run 56 e artifact VanillaFixes-0261d7b21f0a32c3ec15709e0103d5a67a29e0d8 pubblicato.
+- 2026-12-26 — Corretto Bundle intelligente: whitelist dinamica di più materiali, aggiunta volontaria di nuovi tipi con Shift + click o accovacciandosi; versione aggiornata a 0.6.1, build CI in attesa.
 
