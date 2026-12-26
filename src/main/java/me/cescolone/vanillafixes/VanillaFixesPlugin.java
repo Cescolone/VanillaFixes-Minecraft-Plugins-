@@ -22,6 +22,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private DoubleDoorGateListener doubleDoorGateListener;
     private SmartBundleListener smartBundleListener;
     private LeashRecoveryListener leashRecoveryListener;
+    private FletchingTableListener fletchingTableListener;
 
     @Override
     public void onEnable() {
@@ -35,6 +36,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(smartBundleListener, this);
         leashRecoveryListener = new LeashRecoveryListener(this);
         getServer().getPluginManager().registerEvents(leashRecoveryListener, this);
+        fletchingTableListener = new FletchingTableListener(this);
+        getServer().getPluginManager().registerEvents(fletchingTableListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -61,6 +64,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (leashRecoveryListener != null) {
             leashRecoveryListener.reload();
+        }
+        if (fletchingTableListener != null) {
+            fletchingTableListener.reload();
         }
     }
 
