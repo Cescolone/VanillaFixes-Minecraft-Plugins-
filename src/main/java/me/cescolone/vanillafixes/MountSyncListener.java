@@ -2,7 +2,6 @@ package me.cescolone.vanillafixes;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
-import org.bukkit.EntityEffect;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
