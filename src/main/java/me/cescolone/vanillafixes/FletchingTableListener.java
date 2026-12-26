@@ -289,8 +289,7 @@ public final class FletchingTableListener implements Listener {
         for (SpecialArrowSettings setting : settings) {
             if (!setting.enabled()
                     || !isMaterial(inventory, 5, setting.ingredient())
-                    || !allPlainArrows(inventory, SPECIAL_ARROW_SLOTS)
-                    || !onlySlotsUsed(inventory, SPECIAL_ARROW_SLOTS)) {
+                    || !allPlainArrows(inventory, SPECIAL_ARROW_SLOTS)) {
                 continue;
             }
 
