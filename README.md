@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** primo MVP implementato, build automatica in verifica
-- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus configurabili
-- **Prossimo obiettivo:** compilare, testare su Paper e verificare il comportamento Bedrock da PlayStation
+- **Stato del progetto:** primi due MVP implementati, build automatica in verifica
+- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest
+- **Prossimo obiettivo:** compilare e testare Campfire Rest su Paper e da PlayStation Bedrock
 
 ## Obiettivo del progetto
 
@@ -227,11 +227,40 @@ Le ricette sono disattivabili e modificabili in `src/main/resources/config.yml`.
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
 
+## Secondo MVP implementato — Campfire Rest
+
+Campfire Rest è stato aggiunto al plugin come task sincronizzato sul server.
+
+Comportamento attuale:
+
+- rileva i campfire accesi entro un raggio configurabile;
+- può includere anche i soul campfire;
+- applica una rigenerazione lenta come effetto Comfort;
+- non sostituisce un effetto di rigenerazione più forte o già più duraturo;
+- esegue il controllo ogni 40 tick per impostazione predefinita;
+- mantiene il codice compatibile con le API standard Paper/Spigot.
+
+Parametri configurabili in `src/main/resources/config.yml`:
+
+- `radius: 5.0`;
+- `scan-period-ticks: 40`;
+- `effect-duration-ticks: 80`;
+- `regeneration-amplifier: 0`;
+- `include-soul-campfire: true`.
+
+Stato:
+
+- **Codice:** implementato.
+- **Configurazione:** implementata.
+- **Build:** da verificare sul nuovo commit.
+- **Test Java:** da eseguire.
+- **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
+
 ## Registro di sviluppo
 
 | Funzionalità | Gruppo | Difficoltà iniziale | Java | Bedrock/PlayStation | Stato |
 |---|---|---:|---|---|---|
-| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
+| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
 | Campfire Rest | 1 | Facile | Da testare | Da testare | Pianificata |
 | Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Pianificata |
 | Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Pianificata |
@@ -263,8 +292,10 @@ Le ricette sono disattivabili e modificabili in `src/main/resources/config.yml`.
 ### Fase 2 — Plugin facili / primi MVP
 
 - [x] Selezionare il primo MVP dal primo gruppo: Ricette Vanilla Plus.
-- [x] Implementare una prima versione minima.
+- [x] Implementare una prima versione minima: Ricette Vanilla Plus.
 - [x] Aggiungere la configurazione delle ricette.
+- [x] Implementare il secondo MVP del primo gruppo: Campfire Rest.
+- [x] Aggiungere la configurazione di Campfire Rest.
 - [x] Verificare la build automatica.
 - [ ] Testare su Java.
 - [ ] Testare con Bedrock da PlayStation tramite Geyser.
@@ -323,3 +354,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** il primo run sul commit corretto ha compilato con successo; sistemati ordine dei repository Gradle e setup Java per ridurre errori transitori.
 - **2026-12-26:** verificato con successo il run finale della build automatica sul progetto aggiornato.
 - **2026-12-26:** configurata e verificata la pubblicazione automatica del JAR come artifact per i test sul server Paper.
+- **2026-12-26:** implementato Campfire Rest come secondo MVP, con rilevamento configurabile dei falò accesi e rigenerazione lenta.
