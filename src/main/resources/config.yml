@@ -126,3 +126,13 @@ campfire-rest:
   effect-duration-ticks: 80
   regeneration-amplifier: 0
   include-soul-campfire: true
+
+  
+# Goat Horn di gruppo
+# Il suono viene inviato solo ai giocatori entro il raggio configurato.
+goat-horn-group:
+  enabled: true
+  radius: 32.0
+  volume: 2.0
+  pitch: 1.0
+  cooldown-ticks: 140
