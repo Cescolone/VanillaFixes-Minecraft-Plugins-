@@ -92,6 +92,23 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che una freccia disattivata in config non sia più disponibile.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
+## Mount Sync
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Far salire un player su una cavalcatura e verificare che resti passeggero.
+- [ ] Far salire un mob o un secondo passeggero su un veicolo compatibile.
+- [ ] Verificare che più livelli di passeggeri restino collegati.
+- [ ] Smontare volontariamente e verificare che il rapporto venga rimosso.
+- [ ] Far salire nuovamente il passeggero e scaricare il chunk.
+- [ ] Ricaricare il chunk e verificare il ripristino del passeggero.
+- [ ] Riavviare il server con cavalcatura/veicolo e passeggeri presenti.
+- [ ] Verificare che il rapporto venga ripristinato dopo il riavvio.
+- [ ] Uccidere la cavalcatura o il passeggero e verificare la pulizia del record.
+- [ ] Verificare il file mounts.yml nella cartella del plugin.
+- [ ] Modificare mount-sync.enabled e usare /vanillafixes reload.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
 ## Universal Better Towing
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
