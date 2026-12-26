@@ -116,3 +116,14 @@ recipes:
       - " D "
     ingredients:
       D: DIAMOND
+
+  
+  # Campfire Rest
+  # Il task gira sul thread principale e rinnova l'effetto solo vicino a un falò acceso.
+campfire-rest:
+  enabled: true
+  radius: 5.0
+  scan-period-ticks: 40
+  effect-duration-ticks: 80
+  regeneration-amplifier: 0
+  include-soul-campfire: true
