@@ -76,12 +76,38 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 
 ### Vanilla Plus — Pozioni
 
-- Pozione della Fretta
-- Pozione dell’Isolamento
-- Pozione del Silenzio
-- Pozione della Fortuna migliorata
+La prima versione implementerà quattro pozioni custom usando gli oggetti vanilla `POTION`, `SPLASH_POTION` e `LINGERING_POTION`. Non serviranno mod o resource pack: l’uso e il lancio resteranno compatibili con Java e Bedrock tramite Geyser.
 
-Gli effetti e i bilanciamenti saranno definiti nella scheda tecnica prima dell’implementazione.
+#### Regole comuni
+
+- Due soli livelli per pozione: I e II. Non viene aggiunto un livello III nella prima versione.
+- Ricetta base: `Awkward Potion` + ingrediente dedicato = pozione bevibile di livello I.
+- `Glowstone Dust` sulla pozione di livello I = livello II.
+- `Redstone Dust` = versione prolungata dello stesso livello.
+- `Gunpowder` = versione splash lanciabile.
+- `Dragon’s Breath` su una splash potion = versione lingering, con area persistente.
+- Le trasformazioni mantengono effetto, livello e durata corretti.
+- Le pozioni saranno bevibili, lanciabili come splash e trasformabili in lingering; le frecce a punta non sono incluse nella prima versione.
+
+#### Durate
+
+| Pozione | Livello | Bevibile | Prolungata | Splash | Splash prolungata | Lingering | Lingering prolungata |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Tutte | I | 3:00 | 8:00 | 2:15 | 6:00 | 0:45 | 2:00 |
+| Tutte | II | 1:30 | 4:00 | 1:07 | 3:00 | 0:22 | 1:00 |
+
+Le durate splash e lingering seguono il rapporto vanilla, con arrotondamento ai tick interi.
+
+#### Ricette e comportamento
+
+| Pozione | Ingrediente base | Livello I | Livello II |
+|---|---|---|---|
+| Fretta | `Sugar` | `Haste I` | `Haste II` |
+| Isolamento | `Obsidian` | impedisce ai mob ostili entro 8 blocchi di scegliere il giocatore come nuovo bersaglio | stesso effetto entro 16 blocchi; all’applicazione rimuove anche il bersaglio già agganciato |
+| Silenzio | `Echo Shard` | blocca le vibrazioni sculk originate dal giocatore entro 8 blocchi | blocca le vibrazioni sculk originate dal giocatore entro 16 blocchi |
+| Fortuna migliorata | `Rabbit’s Foot` | `Luck I` | `Luck II` |
+
+Isolamento e Silenzio sono effetti server-side: Isolamento non rende invulnerabili e non annulla danni indiretti, mentre Silenzio riguarda rilevamento e vibrazioni di gioco, non il volume degli effetti audio che il client Bedrock o Java riproduce localmente.
 
 ### Vanilla Plus — Ricette e blocchi
 
@@ -405,7 +431,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Leash Persistence.
 - [x] Universal Better Towing.
-- [ ] Definire e verificare le pozioni custom.
+- [x] Definire la scheda tecnica delle pozioni custom.\n- [ ] Implementare e verificare le pozioni custom.
 - [ ] Gestire casi limite e conflitti tra plugin.
 
 ### Fase 4 — Sincronizzazione e veicoli
@@ -446,7 +472,7 @@ Un plugin è pronto per la fase di test quando:
 
 - La build precisa di Paper/Spigot usata sul server reale.
 - L’eventuale presenza di Floodgate.
-- Gli effetti e il bilanciamento delle pozioni.
+- Verificare in gioco gli effetti e il bilanciamento delle pozioni custom già definiti nella scheda tecnica.
 - La separazione futura in più progetti o plugin JAR.
 - La strategia finale di distribuzione, release e rollback.
 
@@ -497,5 +523,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Portal Convoy.
 - 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione 0.14.0 compilata con successo nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f` pubblicato.
 - 2026-12-26 — Portal Convoy completato; Real Wagon resta rimandato.
-- 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus; effetti da confermare prima dello sviluppo.
+- 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus. Definita la scheda tecnica: due livelli, ricette, durate, versioni bevibili/splash/lingering e comportamento server-side di Isolamento e Silenzio.
 
