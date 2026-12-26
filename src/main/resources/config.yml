@@ -190,3 +190,8 @@ fletching-table:
     amplifier: 0
     display-name: "Freccia tracciante"
     description: "Rende luminoso il bersaglio"
+
+# Leash Persistence
+# Conserva i legami dopo logout, riavvii e caricamento dei chunk.
+leash-persistence:
+  enabled: true
