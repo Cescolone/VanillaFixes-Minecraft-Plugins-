@@ -18,11 +18,14 @@ public final class VanillaFixesPlugin extends JavaPlugin {
 
     private final Set<NamespacedKey> registeredRecipeKeys = new HashSet<>();
     private BukkitTask campfireRestTask;
+    private GoatHornGroupListener goatHornGroupListener;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         registerVanillaFixesCommand();
+        goatHornGroupListener = new GoatHornGroupListener(this);
+        getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -38,6 +41,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         unregisterRecipes();
         registerConfiguredRecipes();
         restartCampfireRest();
+        if (goatHornGroupListener != null) {
+            goatHornGroupListener.reload();
+        }
     }
 
     private void registerVanillaFixesCommand() {
