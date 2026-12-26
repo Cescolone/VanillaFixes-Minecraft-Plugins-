@@ -292,3 +292,13 @@ alpha-wolf:
   pack-radius: 12.0
   show-name: true
   custom-name: "Lupo Alfa"
+
+
+# Real Wagon - prototipo crossplay
+# Rimane disattivato finché il prototipo Java/Geyser/PlayStation non viene validato.
+# Il registro UUID viene letto anche dall'estensione Geyser:
+# plugins/VanillaFixes/real-wagon-entities.txt
+real-wagon-prototype:
+  enabled: false
+  max-passengers: 2
+  require-empty-hand: true

@@ -35,7 +35,34 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
             return true;
         }
 
-        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload");
+        if (args.length >= 2 && args[0].equalsIgnoreCase("wagon-prototype")) {
+            if (!(sender instanceof org.bukkit.entity.Player player)) {
+                sender.sendMessage(ChatColor.RED + "Questo comando richiede un giocatore.");
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("spawn")) {
+                if (!plugin.getRealWagonPrototypeManager().isEnabled()) {
+                    sender.sendMessage(ChatColor.RED + "Il prototipo Real Wagon è disattivato in config.yml.");
+                    return true;
+                }
+
+                if (plugin.getRealWagonPrototypeManager().spawnPrototype(player) == null) {
+                    sender.sendMessage(ChatColor.RED + "Non è stato possibile creare il prototipo.");
+                } else {
+                    sender.sendMessage(ChatColor.GREEN + "Prototipo Real Wagon creato.");
+                }
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("remove")) {
+                int removed = plugin.getRealWagonPrototypeManager().removeAllPrototypes();
+                sender.sendMessage(ChatColor.GREEN + "Prototipi Real Wagon rimossi: " + removed);
+                return true;
+            }
+        }
+
+        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload oppure /vanillafixes wagon-prototype spawn|remove");
         return true;
     }
 
@@ -46,8 +73,16 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
             String alias,
             String[] args
     ) {
-        if (args.length == 1 && sender.hasPermission("vanillafixes.admin")) {
-            return Collections.singletonList("reload");
+        if (!sender.hasPermission("vanillafixes.admin")) {
+            return Collections.emptyList();
+        }
+
+        if (args.length == 1) {
+            return List.of("reload", "wagon-prototype");
+        }
+
+        if (args.length == 2 && args[0].equalsIgnoreCase("wagon-prototype")) {
+            return List.of("spawn", "remove");
         }
 
         return Collections.emptyList();

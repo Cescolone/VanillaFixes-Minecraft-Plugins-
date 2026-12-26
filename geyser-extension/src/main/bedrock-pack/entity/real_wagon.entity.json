@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "vanillafixes:real_wagon",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/real_wagon"
+      },
+      "geometry": {
+        "default": "geometry.real_wagon"
+      },
+      "render_controllers": [
+        "controller.render.real_wagon"
+      ]
+    }
+  }
+}

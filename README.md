@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.18.0
+- Versione del plugin in sviluppo: 0.19.0
 - Ultima build del codice 0.18.0: riuscita nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d`; Mob Nests & Territories escluso
-- Stato: sedici MVP implementati e pronti per il test
+- Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon in sviluppo, non pronto al test finale
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da scegliere: Village Guards e sistemi collegati rimandati, Mob Nests & Territories rimandato, Real Wagon rimandato
+- Prossimo lavoro: prototipo crossplay Real Wagon; il carro completo resta rimandato finché il prototipo non supera Java e PlayStation tramite Geyser
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -470,6 +470,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Lupo Alfa | 5 | Implementata, pronta al test | Da testare | Da testare |
+| Real Wagon — prototipo crossplay | 4 | In sviluppo, non pronto al test finale | Da testare | Da testare |
 | Mob Nests & Territories | 5 | Prototipo tecnico in revisione, non pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
@@ -526,7 +527,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Minecart Coupling.
 - [x] Leash Chain Physics.
 - [x] Dual Mount.
-- [ ] Real Wagon (rimandato).
+- [ ] Real Wagon — prototipo crossplay (in sviluppo; carro completo rimandato).
 
 ### Fase 5 — Sistemi complessi
 
@@ -619,5 +620,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Registrati come moduli di un unico sistema, non come plugin separati. Player Villages escluso dal progetto. Tutti i sei moduli sono stati classificati come da vedere dopo.
 - 2026-12-26 — Real Wagon aggiornato su decisione dell’utente: il giocatore sceglie se usare uno o due trainanti davanti; il secondo, se presente, segue sincronizzato.
 - 2026-12-26 — Avviata la definizione tecnica crossplay di Real Wagon: prima del codice completo verrà validato un prototipo Java + Geyser/Bedrock su PlayStation, con pack Bedrock server-sent e adapter Geyser separato.
+- 2026-12-26 — Avviato il prototipo tecnico Real Wagon: JAR Paper con registro UUID, comando di spawn controllato e modulo Geyser separato con pack Bedrock incorporato. Il prototipo è disattivato di default e non è pronto al test finale.
 - 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 

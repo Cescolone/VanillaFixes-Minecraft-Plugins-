@@ -92,6 +92,25 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che una freccia disattivata in config non sia più disponibile.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
+## Real Wagon — prototipo crossplay
+
+Il prototipo è disattivato di default e non rappresenta ancora il carro completo. Prima del test bisogna:
+
+- [ ] Impostare `real-wagon-prototype.enabled: true` in `config.yml`.
+- [ ] Riavviare Paper dopo aver installato il JAR VanillaFixes.
+- [ ] Installare il JAR `VanillaFixesRealWagon` nella cartella `extensions` di Geyser.
+- [ ] Verificare che l’estensione registri il pack Bedrock senza errori.
+- [ ] Usare `/vanillafixes wagon-prototype spawn` da Java.
+- [ ] Verificare il minecart di fallback e il nome del prototipo da Java.
+- [ ] Verificare che il carro venga renderizzato dal pack Bedrock su PlayStation.
+- [ ] Far salire il primo giocatore e verificare il sedile del guidatore.
+- [ ] Far salire il secondo giocatore e verificare il sedile del passeggero.
+- [ ] Verificare il movimento su una ferrovia vanilla.
+- [ ] Scaricare e ricaricare il chunk.
+- [ ] Riconnettersi con Java e PlayStation.
+- [ ] Attraversare un portale e controllare che il prototipo resti presente.
+- [ ] Se il pack o il mapping falliscono su PlayStation, fermare lo sviluppo del carro completo e registrare il problema nel README.
+
 ## Mob Nests & Territories — rimandato
 
 Non testare questa funzione nella build attiva: il prototipo è stato escluso dal caricamento del plugin e verrà riscritto più avanti con tane visibili e composizioni miste.

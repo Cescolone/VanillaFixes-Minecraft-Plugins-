@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "VanillaFixes Real Wagon",
+    "description": "Crossplay visual prototype for VanillaFixes",
+    "uuid": "f2db3cb1-6c8c-44cc-9a7f-d9d2a4f23d20",
+    "version": [0, 1, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8b15cd72-5723-4f4a-9b48-4dd64d6d5f86",
+      "version": [0, 1, 0]
+    }
+  ]
+}

@@ -7,8 +7,8 @@ description: Vanilla quality-of-life fixes and improvements with Geyser/Bedrock 
 
 commands:
   vanillafixes:
-    description: Gestisce e ricarica VanillaFixes
-    usage: /vanillafixes reload
+    description: Gestisce VanillaFixes e il prototipo Real Wagon
+    usage: /vanillafixes reload | wagon-prototype spawn|remove
     permission: vanillafixes.admin
 
 permissions:

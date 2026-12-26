@@ -32,10 +32,15 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private FletchingTableListener fletchingTableListener;
     private VanillaPlusPotionListener vanillaPlusPotionListener;
     private AlphaWolfListener alphaWolfListener;
+    private RealWagonPrototypeManager realWagonPrototypeManager;
+    private RealWagonPrototypeListener realWagonPrototypeListener;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        realWagonPrototypeManager = new RealWagonPrototypeManager(this);
+        realWagonPrototypeListener = new RealWagonPrototypeListener(this, realWagonPrototypeManager);
+        getServer().getPluginManager().registerEvents(realWagonPrototypeListener, this);
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
@@ -85,6 +90,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (vanillaPlusPotionListener != null) {
             vanillaPlusPotionListener.shutdown();
+        }
+        if (realWagonPrototypeManager != null) {
+            realWagonPrototypeManager.shutdown();
         }
         stopCampfireRest();
         unregisterRecipes();
@@ -137,9 +145,13 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (alphaWolfListener != null) {
             alphaWolfListener.reload();
         }
+        if (realWagonPrototypeManager != null) {
+            realWagonPrototypeManager.reload();
+        }
     }
 
     public LeashPersistenceListener getLeashPersistenceListener() {
+
         return leashPersistenceListener;
     }
 
