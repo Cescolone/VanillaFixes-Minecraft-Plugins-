@@ -195,3 +195,8 @@ fletching-table:
 # Conserva i legami dopo logout, riavvii e caricamento dei chunk.
 leash-persistence:
   enabled: true
+# Universal Better Towing
+# Mentre il giocatore è in sella a un mob, un guinzaglio applicato a una barca
+# o chest boat viene trasferito al mob e la barca conserva i suoi passeggeri.
+universal-better-towing:
+  enabled: true
