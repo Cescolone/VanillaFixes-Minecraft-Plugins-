@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.11.0
-- Ultima build del codice 0.11.0: in attesa di verifica
+- Ultima build del codice 0.11.0: riuscita nella run 118, artifact `VanillaFixes-68546fc5d41a0f806d1007b7f9892ceee772df1f`
 - Stato: undici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Minecart Coupling
+- Prossimo plugin da sviluppare: Leash Chain Physics
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -371,7 +371,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.11.0 è in attesa di verifica. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync e Minecart Coupling, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.11.0 è la run 118; l’artifact pubblicato è `VanillaFixes-68546fc5d41a0f806d1007b7f9892ceee772df1f`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync e Minecart Coupling, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -425,5 +425,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Mount Sync.
 - 2026-12-26 — Implementato Mount Sync con persistenza dei rapporti cavalcatura/veicolo-passeggero su mounts.yml; versione 0.10.0 compilata con successo nella run 107, artifact `VanillaFixes-0d0cb301850080cb8e8bb49ba6023fc250d2e2a8` pubblicato.
 - 2026-12-26 — Prossimo plugin selezionato: Minecart Coupling.
-- 2026-12-26 — Implementato Minecart Coupling con collegamenti tramite chain e fisica server-side del convoglio; versione aggiornata a 0.11.0, build CI in attesa.
+- 2026-12-26 — Implementato Minecart Coupling con collegamenti tramite chain di ferro e fisica server-side del convoglio; versione 0.11.0 compilata con successo nella run 118, artifact `VanillaFixes-68546fc5d41a0f806d1007b7f9892ceee772df1f` pubblicato.
+- 2026-12-26 — Prossimo plugin selezionato: Leash Chain Physics.
 
