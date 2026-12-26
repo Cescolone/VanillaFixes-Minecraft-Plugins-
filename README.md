@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.6.1: riuscita, run 62
 - Stato: sei MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin dopo la fase codice: Whistle & Recall
+- Prossimo plugin da sviluppare: Pet Boarding
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -56,7 +56,7 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 8. Minecart Coupling — collegamento di più carrelli con una catena.
 9. Leash Chain Physics — più entità legate si muovono come una carovana.
 10. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
-11. Whistle & Recall — il fischio richiama animali addomesticati e l’ultima cavalcatura usata.
+11. Whistle & Recall — il fischio richiama animali addomesticati e l’ultima cavalcatura usata. Funzionalità attualmente in forse.
 12. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
 13. Real Wagon — cavalcature che trainano carri con casse, passeggeri e animali collegati. La base sarà una chest boat o un minecart per garantire il crossplay; il modello estetico potrà essere aggiunto dopo.
 
@@ -97,6 +97,10 @@ Gli effetti e i bilanciamenti saranno definiti nella scheda tecnica prima dell�
 - Doppie porte e cancelli sincronizzati.
 - Bundle intelligente — raccoglie solo oggetti dello stesso tipo già presenti nel bundle.
 - Goat Horn di gruppo — il segnale viene ricevuto solo dai giocatori entro un raggio configurabile.
+
+## Funzionalità in forse
+
+- Whistle & Recall — idea conservata nel backlog, ma non approvata per l’implementazione immediata. Verrà rivalutata più avanti.
 
 ## Elementi esclusi
 
@@ -229,11 +233,12 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Eseguire test Java aggregati.
 - [ ] Eseguire test Bedrock da PlayStation tramite Geyser.
 - [ ] Registrare e correggere eventuali problemi.
-- [ ] Implementare Whistle & Recall.
+- [ ] Implementare Pet Boarding.
+- [ ] Valutare Whistle & Recall in futuro (in forse).
 
 ### Fase 3 — Plugin medi
 
-- [ ] Pet Boarding.
+
 - [ ] Utilità completa per il fletching table.
 - [ ] Leash Persistence.
 - [ ] Universal Better Towing.
@@ -309,4 +314,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Rimossa la riparazione tramite smithing table dal backlog: l’incudine vanilla è già sufficiente.
 - 2026-12-26 — Implementato Leash Recovery con recupero nell’inventario del giocatore e drop sicuro per gli sganci automatici.
 - 2026-12-26 — Corretto Bundle intelligente: whitelist dinamica di più materiali, aggiunta volontaria di nuovi tipi con Shift + click o accovacciandosi; versione 0.6.1 compilata con successo nella run 62, artifact VanillaFixes-b358f15f38e32d808b863d04d5a08df9c8a742b1 pubblicato.
+- 2026-12-26 — Whistle & Recall spostato nello stato in forse; prossimo plugin selezionato per lo sviluppo: Pet Boarding.
 
