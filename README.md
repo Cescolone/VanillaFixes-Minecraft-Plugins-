@@ -55,7 +55,7 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 8. Leash Chain Physics — più entità legate si muovono come una carovana.
 9. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
-12. Real Wagon — carro vero separato da barche e chest boat: due mob trainanti affiancati opzionali, due posti davanti (guidatore + passeggero), quattro posti posteriori configurabili, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
+12. Real Wagon — carro vero separato da barche e chest boat: uno o due mob trainanti affiancati, scelti dal giocatore, due posti davanti (guidatore + passeggero), quattro posti posteriori configurabili, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
 
 ### Village Guards — sistema completo
 
@@ -142,12 +142,12 @@ Controllo collisioni con le ricette vanilla:
 
 Scheda tecnica approvata per Real Wagon:
 
-- due mob trainanti affiancati davanti, opzionali; con un solo trainante il carro resta utilizzabile;
+- uno o due mob trainanti affiancati davanti, a scelta del giocatore; con un solo trainante il carro resta utilizzabile e con due il secondo viene sincronizzato;
 - due posti anteriori: guidatore e passeggero;
 - quattro posti posteriori, per sei passeggeri totali nella configurazione standard;
 - due casse grandi accessibili con inventario vanilla;
 - animali aggiuntivi opzionali collegabili al gancio posteriore, formando una carovana dietro al carro;
-- il guidatore controlla il trainante principale, mentre il secondo trainante segue sincronizzato;
+- il guidatore sceglie se agganciare uno o due trainanti; controlla il trainante principale, mentre l’eventuale secondo trainante segue sincronizzato;
 - il sistema sarà separato da Universal Better Towing e non userà chest boat come carro;
 - il modello dovrà essere visibile sia da Java sia da Bedrock tramite pack e mappatura dedicati.
 
@@ -604,5 +604,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
 - 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener, sorgente e configurazione non vengono più inclusi nella build attiva, mentre il prototipo resta nella cronologia Git per una futura riscrittura. Versione 0.18.0 compilata con successo nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d` pubblicato. Prossimo plugin: Village Guards.
 - 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Registrati come moduli di un unico sistema, non come plugin separati. Player Villages escluso dal progetto. Tutti i sei moduli sono stati classificati come da vedere dopo.
+- 2026-12-26 — Real Wagon aggiornato su decisione dell’utente: il giocatore sceglie se usare uno o due trainanti davanti; il secondo, se presente, segue sincronizzato.
 - 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 
