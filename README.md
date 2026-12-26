@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.12.0
-- Ultima build del codice 0.12.0: in attesa di verifica
+- Ultima build del codice 0.12.0: riuscita nella run 125, artifact `VanillaFixes-ca35aabb22664c1f5df5bdb9b9c7369d99895a3b`
 - Stato: dodici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Leash Chain Physics
+- Prossimo plugin da sviluppare: Dual Mount
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -392,7 +392,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.12.0 è in attesa di verifica. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling e Leash Chain Physics, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.12.0 è la run 125; l’artifact pubblicato è `VanillaFixes-ca35aabb22664c1f5df5bdb9b9c7369d99895a3b`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling e Leash Chain Physics, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -448,5 +448,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Minecart Coupling.
 - 2026-12-26 — Implementato Minecart Coupling con collegamenti tramite chain di ferro e fisica server-side del convoglio; versione 0.11.0 compilata con successo nella run 118, artifact `VanillaFixes-68546fc5d41a0f806d1007b7f9892ceee772df1f` pubblicato.
 - 2026-12-26 — Prossimo plugin selezionato: Leash Chain Physics.
-- 2026-12-26 — Implementato Leash Chain Physics con carovane di entità legate e fisica server-side configurabile; versione aggiornata a 0.12.0, build CI in attesa.
+- 2026-12-26 — Implementato Leash Chain Physics con carovane di entità legate e fisica server-side configurabile; versione 0.12.0 compilata con successo nella run 125, artifact `VanillaFixes-ca35aabb22664c1f5df5bdb9b9c7369d99895a3b` pubblicato.
+- 2026-12-26 — Prossimo plugin selezionato: Dual Mount.
 
