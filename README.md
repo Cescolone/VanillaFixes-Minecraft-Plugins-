@@ -151,6 +151,19 @@ Scheda tecnica approvata per Real Wagon:
 - il sistema sarà separato da Universal Better Towing e non userà chest boat come carro;
 - il modello dovrà essere visibile sia da Java sia da Bedrock tramite pack e mappatura dedicati.
 
+### Piano tecnico proposto per Geyser e PlayStation
+
+Il Real Wagon non verrà implementato direttamente nel plugin Paper finché non sarà superato un prototipo di compatibilità crossplay. L’obiettivo è evitare di costruire la meccanica attorno a una soluzione visiva che poi non funzioni su Bedrock/PlayStation.
+
+- Il plugin Paper gestirà tutta la logica: creazione del carro, proprietario, uno o due trainanti scelti dal giocatore, sedili, guidatore, passeggeri, due inventari-cassa, animali collegati dietro, salvataggio e ripristino.
+- Il carro avrà un identificatore persistente e un tag server-side dedicato, così la sua rappresentazione speciale non potrà modificare barche, chest boat o altri veicoli vanilla.
+- La rappresentazione Java userà un modello/resource pack Java; la rappresentazione Bedrock userà un resource pack Bedrock inviato da Geyser nella cartella `packs`. Non sarà richiesta un’installazione manuale sulla PlayStation.
+- Per Bedrock verrà preparata una mappatura/estensione Geyser dedicata al carro. Il resource pack Java non verrà riutilizzato direttamente: Geyser non converte automaticamente i pack Java in Bedrock.
+- La soluzione visuale Bedrock verrà isolata in un adapter Geyser separato dal codice Paper. Questo è importante perché l’Entity API custom di Geyser è attualmente sperimentale; così un futuro aggiornamento di Geyser non obbligherà a riscrivere la logica del carro.
+- Geyser dovrà avere `gameplay.enable-custom-content: true`, e il pack verrà caricato solo al collegamento del giocatore. La compatibilità con il client PlayStation sarà considerata valida soltanto dopo un test reale di download, rendering, interazione e riconnessione.
+- Il prototipo obbligatorio verrà eseguito prima del plugin completo: spawn del carro, visualizzazione corretta su Java e PlayStation, sedile del guidatore, sedile del passeggero, movimento, chunk unload/reload e attraversamento del portale.
+- Se il prototipo non supera PlayStation, ci fermeremo e sceglieremo una rappresentazione vanilla di fallback prima di sviluppare le casse, la carovana e la persistenza. Non verrà costruito un sistema completo da correggere dopo.
+
 ## Elementi esclusi
 
 Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione esplicita:
@@ -605,5 +618,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener, sorgente e configurazione non vengono più inclusi nella build attiva, mentre il prototipo resta nella cronologia Git per una futura riscrittura. Versione 0.18.0 compilata con successo nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d` pubblicato. Prossimo plugin: Village Guards.
 - 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Registrati come moduli di un unico sistema, non come plugin separati. Player Villages escluso dal progetto. Tutti i sei moduli sono stati classificati come da vedere dopo.
 - 2026-12-26 — Real Wagon aggiornato su decisione dell’utente: il giocatore sceglie se usare uno o due trainanti davanti; il secondo, se presente, segue sincronizzato.
+- 2026-12-26 — Avviata la definizione tecnica crossplay di Real Wagon: prima del codice completo verrà validato un prototipo Java + Geyser/Bedrock su PlayStation, con pack Bedrock server-sent e adapter Geyser separato.
 - 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 
