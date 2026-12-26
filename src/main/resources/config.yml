@@ -117,8 +117,7 @@ recipes:
     ingredients:
       D: DIAMOND
 
-  
-  # Campfire Rest
+# Campfire Rest
   # Il task gira sul thread principale e rinnova l'effetto solo vicino a un falò acceso.
 campfire-rest:
   enabled: true
