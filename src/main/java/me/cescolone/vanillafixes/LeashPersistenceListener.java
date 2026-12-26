@@ -60,6 +60,15 @@ public final class LeashPersistenceListener implements Listener {
         saveData();
     }
 
+    public void captureCurrentLeash(Entity entity) {
+        if (!enabled) {
+            return;
+        }
+
+        captureLeashable(entity);
+        saveData();
+    }
+
     public boolean shouldPreserveAutomaticUnleash(EntityUnleashEvent event) {
         if (!enabled || event instanceof PlayerUnleashEntityEvent) {
             return false;
