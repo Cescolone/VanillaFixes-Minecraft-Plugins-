@@ -222,7 +222,7 @@ Le ricette sono disattivabili e modificabili in `src/main/resources/config.yml`.
 
 - **Codice:** implementato.
 - **Configurazione:** implementata.
-- **Build automatica:** configurazione corretta; nuovo run in corso.
+- **Build automatica:** primo run sul codice corretto riuscito; CI resa più stabile dopo un errore temporaneo 429.
 - **Test su server Paper 26.3:** da eseguire.
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
@@ -318,4 +318,5 @@ Quando si riprende il progetto:
 - **2026-12-26:** registrati Minecraft 26.3, server Paper/Spigot, Geyser installato e strategia di sviluppare prima i plugin più semplici dopo l'analisi della lista completa.
 - **2026-12-26:** inserito il backlog completo approvato di Vanilla Fixes, Village Guards, Natural Custom Mobs e Vanilla Plus; registrati gli elementi esclusi e il primo ordine tecnico consigliato.
 - **2026-12-26:** creato il primo MVP Vanilla Plus con ricette configurabili, progetto Gradle Paper 26.3/Java 25 e workflow automatico di build.
-- **2026-12-26:** corretto il primo errore CI causato dalla repository Paper dichiarata due volte in Gradle; nuovo controllo automatico avviato.
+- **2026-12-26:** corretto il primo errore CI causato dalla repository Paper dichiarata due volte in Gradle.
+- **2026-12-26:** il primo run sul commit corretto ha compilato con successo; sistemati ordine dei repository Gradle e setup Java per ridurre errori transitori.
