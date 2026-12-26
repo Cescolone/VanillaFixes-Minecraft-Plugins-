@@ -10,17 +10,16 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityUnleashEvent;
 import org.bukkit.event.player.PlayerUnleashEntityEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Map;
 
 public final class LeashRecoveryListener implements Listener {
 
-    private final JavaPlugin plugin;
+    private final VanillaFixesPlugin plugin;
     private boolean enabled;
     private boolean recoverAutomaticBreaks;
 
-    public LeashRecoveryListener(JavaPlugin plugin) {
+    public LeashRecoveryListener(VanillaFixesPlugin plugin) {
         this.plugin = plugin;
         reload();
     }
@@ -55,6 +54,11 @@ public final class LeashRecoveryListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onAutomaticUnleash(EntityUnleashEvent event) {
         if (!enabled || !recoverAutomaticBreaks || event instanceof PlayerUnleashEntityEvent) {
+            return;
+        }
+
+        if (plugin.getLeashPersistenceListener() != null
+                && plugin.getLeashPersistenceListener().shouldPreserveAutomaticUnleash(event)) {
             return;
         }
 
