@@ -227,6 +227,6 @@ leash-chain-physics:
 # Per attivarlo deve usare sneak e interagire a mano vuota.
 dual-mount:
   enabled: true
-  require-sneak: true
+  require-sneak: false
   max-passengers: 2
   max-distance: 4.0
