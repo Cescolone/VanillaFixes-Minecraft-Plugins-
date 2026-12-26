@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.13.0
-- Ultima build del codice 0.13.0: riuscita nella run 132, artifact `VanillaFixes-3b45f6b1d92accc7d646c0c4fc7c700ba1a2d671`
+- Ultima build del codice 0.13.0: in attesa di verifica della modifica Dual Mount
 - Stato: tredici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: Real Wagon
@@ -176,7 +176,7 @@ Dual Mount permette a due giocatori di condividere una cavalcatura.
 Comportamento attuale:
 
 - il primo giocatore sale normalmente sulla cavalcatura;
-- il secondo giocatore tiene premuto sneak e interagisce a mano vuota con la cavalcatura;
+- il secondo giocatore interagisce normalmente a mano vuota con la cavalcatura; lo sneak resta opzionale in configurazione;
 - il secondo giocatore viene aggiunto come passeggero senza rimuovere il controllore;
 - il limite predefinito è di due passeggeri ed è configurabile;
 - gli smontaggi restano normali e volontari;
@@ -471,5 +471,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Leash Chain Physics con carovane di entità legate e fisica server-side configurabile; versione 0.12.0 compilata con successo nella run 125, artifact `VanillaFixes-ca35aabb22664c1f5df5bdb9b9c7369d99895a3b` pubblicato.
 - 2026-12-26 — Prossimo plugin selezionato: Dual Mount.
 - 2026-12-26 — Implementato Dual Mount con secondo passeggero controllato e persistenza tramite Mount Sync; versione 0.13.0 compilata con successo nella run 132, artifact `VanillaFixes-3b45f6b1d92accc7d646c0c4fc7c700ba1a2d671` pubblicato.
+- 2026-12-26 — Corretto Dual Mount: il secondo giocatore può salire con la normale interazione a mano vuota; sneak non è più obbligatorio per default.
 - 2026-12-26 — Prossimo plugin selezionato: Real Wagon.
 
