@@ -93,6 +93,23 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
 ## Mount Sync
+## Dual Mount
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Far salire il primo giocatore su una cavalcatura compatibile.
+- [ ] Far avvicinare un secondo giocatore con sneak attivo e mano vuota.
+- [ ] Verificare che il secondo giocatore venga aggiunto senza espellere il primo.
+- [ ] Verificare che il primo giocatore continui a controllare la cavalcatura.
+- [ ] Verificare il movimento con entrambi i giocatori a bordo.
+- [ ] Smontare volontariamente il secondo giocatore.
+- [ ] Verificare che il primo giocatore resti a bordo.
+- [ ] Scaricare e ricaricare il chunk con due giocatori presenti.
+- [ ] Riavviare il server con due giocatori sulla cavalcatura e verificare Mount Sync.
+- [ ] Modificare require-sneak, max-passengers o max-distance.
+- [ ] Usare /vanillafixes reload e verificare l’applicazione della configurazione.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
 ## Leash Chain Physics
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
