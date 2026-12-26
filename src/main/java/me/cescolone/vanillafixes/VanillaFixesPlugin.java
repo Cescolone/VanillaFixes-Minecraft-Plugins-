@@ -19,6 +19,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private final Set<NamespacedKey> registeredRecipeKeys = new HashSet<>();
     private BukkitTask campfireRestTask;
     private GoatHornGroupListener goatHornGroupListener;
+    private DoubleDoorGateListener doubleDoorGateListener;
 
     @Override
     public void onEnable() {
@@ -26,6 +27,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
+        doubleDoorGateListener = new DoubleDoorGateListener(this);
+        getServer().getPluginManager().registerEvents(doubleDoorGateListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -43,6 +46,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         restartCampfireRest();
         if (goatHornGroupListener != null) {
             goatHornGroupListener.reload();
+        }
+        if (doubleDoorGateListener != null) {
+            doubleDoorGateListener.reload();
         }
     }
 
