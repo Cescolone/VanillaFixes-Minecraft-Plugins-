@@ -13,20 +13,17 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public final class CampfireRestTask extends BukkitRunnable {
 
-    private final VanillaFixesPlugin plugin;
     private final double radius;
     private final int effectDurationTicks;
     private final int regenerationAmplifier;
     private final boolean includeSoulCampfire;
 
     public CampfireRestTask(
-            VanillaFixesPlugin plugin,
             double radius,
             int effectDurationTicks,
             int regenerationAmplifier,
             boolean includeSoulCampfire
     ) {
-        this.plugin = plugin;
         this.radius = radius;
         this.effectDurationTicks = effectDurationTicks;
         this.regenerationAmplifier = regenerationAmplifier;
