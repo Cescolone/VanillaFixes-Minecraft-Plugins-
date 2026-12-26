@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.17.0
-- Ultima build del codice 0.17.0: riuscita nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e`
-- Stato: diciassette MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.18.0
+- Ultima build del codice 0.17.0: riuscita nella run 175; è in preparazione la 0.18.0 senza Mob Nests & Territories
+- Stato: sedici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: revisione di Mob Nests & Territories; Village Guards resta dopo la revisione, Real Wagon rimandato
+- Prossimo plugin da sviluppare: Village Guards; Mob Nests & Territories è rimandato per una revisione futura, Real Wagon rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -138,6 +138,11 @@ Controllo collisioni con le ricette vanilla:
 ## Funzionalità in forse
 
 - Whistle & Recall — idea conservata nel backlog, ma non approvata per l’implementazione immediata. Verrà rivalutata più avanti.
+
+## Funzionalità rimandate
+
+- Mob Nests & Territories — il prototipo tecnico è conservato nella cronologia del repository, ma non viene caricato dal plugin attivo. Verrà ripreso più avanti con tane visibili, feedback chiaro al giocatore e composizioni miste di mob.
+- Real Wagon — resta nel backlog approvato, ma è rimandato.
 
 ## Elementi esclusi
 
@@ -362,31 +367,6 @@ Le frecce speciali sono oggetti vanilla con metadati server-side e non richiedon
 
 Parametri principali: fletching-table.enabled, normal-arrows-enabled, fire-arrow, frost-arrow, tracking-arrow.
 
-### Mob Nests & Territories
-
-Mob Nests & Territories crea tane e territori naturali usando mob vanilla e un marker server-side invisibile.
-
-Comportamento attuale:
-
-- una tana nasce solo quando uno dei mob configurati genera naturalmente;
-- probabilità predefinita del 2%, configurabile;
-- il primo mob diventa membro della tana e vengono generati da 2 a 4 rinforzi dello stesso tipo;
-- il limite predefinito è di 8 membri per tana;
-- il centro è un Armor Stand vanilla invisibile, invulnerabile, persistente e senza marker visibile;
-- i mob configurati che generano naturalmente vicino a una tana esistente possono unirsi al territorio;
-- quando un membro aggancia un bersaglio, gli altri membri vicini condividono il bersaglio;
-- il territorio usa un raggio di difesa configurabile;
-- i marker e i legami dei membri restano dopo chunk unload e riavvio;
-- i tipi predefiniti sono Zombie, Skeleton e Spider;
-- non richiede mod o resource pack;
-- funziona tramite logica server-side per Java e Bedrock tramite Geyser;
-- si ricarica con il comando di reload.
-
-Parametri principali: mob-nests-territories.enabled, natural-nest-chance, territory-radius, defend-radius, reinforcement-minimum, reinforcement-maximum, max-members, mob-types.
-
-Stato della funzionalità: il prototipo tecnico attuale non è ancora approvato come versione finale. La revisione prevista dovrà rendere la tana riconoscibile nel mondo con una struttura o un nucleo formato da blocchi vanilla, mostrare un feedback quando il giocatore entra nel territorio e usare composizioni miste di mob invece di generare solo lo stesso tipo del membro iniziale.
-
-
 ### Lupo Alfa
 
 Lupo Alfa aggiunge una variante rara dei lupi vanilla senza creare una nuova entità client-side.
@@ -531,8 +511,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 ### Fase 5 — Sistemi complessi
 
 - [x] Lupo Alfa.
-- [~] Mob Nests & Territories (da ridisegnare).
-- [ ] Village Guards.
+- [ ] Mob Nests & Territories (rimandato).
+- [~] Village Guards (prossimo).
 - [ ] Village Alarm.
 - [ ] Guard Formations.
 - [ ] Weapon Handoff.
@@ -615,4 +595,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Lupo Alfa completato e pronto per il test; prossimo plugin selezionato: Mob Nests & Territories.
 - 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
 - 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
+- 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener e configurazione non vengono più caricati, mentre il prototipo resta nella cronologia del repository per una futura riscrittura. Prossimo plugin: Village Guards.
 
