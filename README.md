@@ -12,9 +12,9 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.9.0
-- Ultima build del codice 0.9.0: riuscita nella run 97, artifact `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f`
-- Stato: nove MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.10.0
+- Ultima build del codice 0.10.0: in attesa di verifica
+- Stato: dieci MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: Mount Sync
 
@@ -168,6 +168,26 @@ Parametro principale: delay-ticks.
 
 Parametri principali: enabled, notify-player, message.
 
+### Mount Sync
+
+Mount Sync conserva i rapporti tra cavalcature o veicoli e i loro passeggeri.
+
+Comportamento attuale:
+
+- registra ogni rapporto quando un’entità sale su una cavalcatura o un veicolo;
+- conserva i rapporti tra mob cavalcabili, barche, chest boat, carrelli e passeggeri;
+- salva i dati nel file mounts.yml;
+- ripristina i passeggeri dopo chunk unload e ricaricamento;
+- ripristina i rapporti dopo un riavvio quando le entità tornano disponibili;
+- gestisce anche più livelli di passeggeri;
+- rimuove il rapporto quando il giocatore o l’entità smonta volontariamente;
+- rimuove i rapporti quando muore la cavalcatura o il passeggero;
+- non impedisce gli smontaggi normali e non richiede mod o resource pack;
+- funziona tramite logica server-side per Java e Bedrock tramite Geyser;
+- si ricarica con il comando di reload.
+
+Parametro principale: mount-sync.enabled.
+
 ### Universal Better Towing
 
 Universal Better Towing permette a un mob cavalcabile controllato da un giocatore di trainare barche e chest boat tramite guinzaglio.
@@ -255,6 +275,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Leash Recovery | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Leash Persistence | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Universal Better Towing | 3 | Implementata, pronta al test | Da testare | Da testare |
+| Mount Sync | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
@@ -307,7 +328,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 ### Fase 4 — Sincronizzazione e veicoli
 
 - [~] Boat Stability (in forse: la vanilla gestisce già il normale trasporto; da rivalutare solo per desync riproducibili).
-- [ ] Mount Sync.
+- [x] Mount Sync.
 - [ ] Portal Convoy.
 - [ ] Minecart Coupling.
 - [ ] Leash Chain Physics.
@@ -328,7 +349,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.9.0 è la run 97; l’artifact pubblicato è `VanillaFixes-3aee0f1684fe38a7d6834c146eb149578a8c328f`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence e Universal Better Towing, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.10.0 è in attesa di verifica. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing e Mount Sync, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -380,4 +401,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Universal Better Towing confermato come completato e pronto per il test.
 - 2026-12-26 — Boat Stability messo in forse: non verrà implementato finché non emergono desync riproducibili oltre il comportamento vanilla.
 - 2026-12-26 — Prossimo plugin selezionato: Mount Sync.
+- 2026-12-26 — Implementato Mount Sync con persistenza dei rapporti cavalcatura/veicolo-passeggero su mounts.yml; versione aggiornata a 0.10.0, build CI in attesa.
 
