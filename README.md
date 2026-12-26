@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** primi due MVP implementati, build automatica verificata
+- **Stato del progetto:** primi due MVP implementati e rinforzati, build di verifica in corso
 - **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest
-- **Prossimo obiettivo:** compilare e testare Campfire Rest su Paper e da PlayStation Bedrock
+- **Prossimo obiettivo:** completare build e test reali Java/PlayStation prima di iniziare altre funzioni
 
 ## Obiettivo del progetto
 
@@ -256,11 +256,25 @@ Stato:
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
 
+## Stabilizzazione dei primi MVP
+
+Prima di passare a nuove funzionalità, i primi MVP sono stati rinforzati:
+
+- aggiunto il comando `/vanillafixes reload`;
+- aggiunto il permesso `vanillafixes.admin`;
+- le ricette registrate vengono rimosse e ricreate correttamente al reload;
+- shape, ingredienti, materiali e quantità vengono validati;
+- Campfire Rest evita di scansionare chunk non caricati;
+- il task Campfire Rest viene fermato e riavviato correttamente al reload;
+- aggiunta la checklist operativa in `TESTING.md`.
+
+Questa stabilizzazione non sostituisce il test sul server reale: il completamento richiede ancora la verifica Java e PlayStation Bedrock tramite Geyser.
+
 ## Registro di sviluppo
 
 | Funzionalità | Gruppo | Difficoltà iniziale | Java | Bedrock/PlayStation | Stato |
 |---|---|---:|---|---|---|
-| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
+| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |
 | Campfire Rest | 1 | Facile | Da testare | Da testare | Pianificata |
 | Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Pianificata |
 | Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Pianificata |
@@ -296,6 +310,7 @@ Stato:
 - [x] Aggiungere la configurazione delle ricette.
 - [x] Implementare il secondo MVP del primo gruppo: Campfire Rest.
 - [x] Aggiungere la configurazione di Campfire Rest.
+- [x] Aggiungere ricarica configurazione, validazioni e checklist di test.
 - [x] Verificare la build automatica.
 - [ ] Testare su Java.
 - [ ] Testare con Bedrock da PlayStation tramite Geyser.
@@ -356,3 +371,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** configurata e verificata la pubblicazione automatica del JAR come artifact per i test sul server Paper.
 - **2026-12-26:** implementato Campfire Rest come secondo MVP, con rilevamento configurabile dei falò accesi e rigenerazione lenta.
 - **2026-12-26:** build di Campfire Rest riuscita e nuovo JAR pubblicato come artifact.
+- **2026-12-26:** rinforzati i primi MVP con reload, validazioni, gestione pulita dei task e checklist di test Java/PlayStation.
