@@ -73,6 +73,25 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 - [ ] Verificare che /vanillafixes reload applichi il messaggio aggiornato.
 
+## Fletching Table potenziato
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Interagire con un fletching table e verificare che si apra la GUI con griglia 3x3 e slot risultato in stile crafting vanilla.
+- [ ] Inserire flint, stick e feather nella colonna centrale e creare frecce normali.
+- [ ] Chiudere la GUI con materiali inseriti e verificare che gli ingredienti tornino correttamente.
+- [ ] Creare frecce incendiarie con 8 frecce e 1 fire charge.
+- [ ] Verificare che una freccia incendiaria appicchi il fuoco al bersaglio.
+- [ ] Creare frecce congelanti con 8 frecce e 1 packed ice.
+- [ ] Verificare che una freccia congelante applichi Slowness al bersaglio.
+- [ ] Creare frecce traccianti con 8 frecce e 1 glow ink sac.
+- [ ] Verificare che una freccia tracciante applichi Glowing al bersaglio.
+- [ ] Usare Shift + click sul risultato e verificare la produzione rapida finché gli ingredienti bastano.
+- [ ] Verificare che un risultato non compatibile con il cursore non duplichi né perda oggetti.
+- [ ] Modificare ingredienti, quantità o durata in config.yml e usare /vanillafixes reload.
+- [ ] Verificare che una freccia disattivata in config non sia più disponibile.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
 ## Leash Recovery
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
