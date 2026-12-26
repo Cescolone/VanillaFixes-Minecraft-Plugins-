@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.14.0
-- Ultima build del codice 0.14.0: riuscita nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f`
-- Stato: quattordici MVP implementati e pronti per il test
+- Versione del plugin in sviluppo: 0.15.0
+- Ultima build del codice 0.15.0: riuscita nella run 155, artifact `VanillaFixes-f15f433247f8ea2de64691e3fc967154aeb3d1f9`
+- Stato: quindici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Pozioni Vanilla Plus; Real Wagon è rimandato
+- Prossimo plugin da sviluppare: da scegliere; Pozioni Vanilla Plus completate e Real Wagon rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -350,6 +350,28 @@ Le frecce speciali sono oggetti vanilla con metadati server-side e non richiedon
 
 Parametri principali: fletching-table.enabled, normal-arrows-enabled, fire-arrow, frost-arrow, tracking-arrow.
 
+### Pozioni Vanilla Plus
+
+Le quattro pozioni custom sono implementate e pronte per il test.
+
+Comportamento attuale:
+
+- Pozione della Fretta: Haste I e Haste II;
+- Pozione dell’Isolamento: impedisce ai mob ostili di scegliere il giocatore come nuovo bersaglio entro 8 blocchi al livello I e 16 al livello II; il livello II cancella anche i bersagli già agganciati all’applicazione;
+- Pozione del Silenzio: cancella gli eventi di gioco originati dal giocatore entro 8 blocchi al livello I e 16 al livello II, bloccando le vibrazioni sculk server-side;
+- Pozione della Fortuna migliorata: Luck I e Luck II;
+- due livelli per ogni pozione, senza livello III nella prima versione;
+- ricette da Awkward Potion con ingrediente dedicato: Sugar, Obsidian, Echo Shard o Rabbit’s Foot;
+- Glowstone Dust potenzia il livello, Redstone Dust prolunga la durata, Gunpowder crea la splash potion e Dragon’s Breath crea la lingering potion;
+- durata base: 3:00 al livello I e 1:30 al livello II;
+- durata prolungata: 8:00 al livello I e 4:00 al livello II;
+- splash e lingering applicano rispettivamente i rapporti vanilla 75% e 25%;
+- sono oggetti POTION, SPLASH_POTION e LINGERING_POTION standard, senza mod o resource pack;
+- tutte le ricette sono ricaricabili e configurabili in config.yml;
+- funziona tramite logica server-side per Java e Bedrock tramite Geyser.
+
+Parametri principali: vanilla-plus-potions.enabled, custom-effect-scan-period-ticks, potions.*, isolation.*, silence.*.
+
 ### Leash Recovery
 
 - quando un giocatore stacca manualmente un’entità o un guinzaglio da un recinto, il plugin impedisce il drop vanilla e restituisce esattamente un LEAD all’inventario;
@@ -385,7 +407,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Leash Chain Physics | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Dual Mount | 4 | Implementata, pronta al test | Da testare | Da testare |
 | Portal Convoy | 4 | Implementata, pronta al test | Da testare | Da testare |
-| Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
+| Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |\n| Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -431,7 +453,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Leash Persistence.
 - [x] Universal Better Towing.
-- [x] Definire la scheda tecnica delle pozioni custom.\n- [ ] Implementare e verificare le pozioni custom.
+- [x] Definire la scheda tecnica delle pozioni custom.\n- [x] Implementare e verificare le pozioni custom.
 - [ ] Gestire casi limite e conflitti tra plugin.
 
 ### Fase 4 — Sincronizzazione e veicoli
@@ -458,7 +480,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.13.0 è la run 132; l’artifact pubblicato è `VanillaFixes-3b45f6b1d92accc7d646c0c4fc7c700ba1a2d671`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics e Dual Mount, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.15.0 è la run 155; l’artifact pubblicato è `VanillaFixes-f15f433247f8ea2de64691e3fc967154aeb3d1f9`. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -523,5 +545,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Prossimo plugin selezionato: Portal Convoy.
 - 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione 0.14.0 compilata con successo nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f` pubblicato.
 - 2026-12-26 — Portal Convoy completato; Real Wagon resta rimandato.
-- 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus. Definita la scheda tecnica: due livelli, ricette, durate, versioni bevibili/splash/lingering e comportamento server-side di Isolamento e Silenzio.
+- 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus. Definita la scheda tecnica: due livelli, ricette, durate, versioni bevibili/splash/lingering e comportamento server-side di Isolamento e Silenzio.\n- 2026-12-26 — Implementate le Pozioni Vanilla Plus con ricette di brewing configurabili e compatibilità server-side Java/Geyser; versione 0.15.0 compilata con successo nella run 155, artifact `VanillaFixes-f15f433247f8ea2de64691e3fc967154aeb3d1f9` pubblicato.
 
