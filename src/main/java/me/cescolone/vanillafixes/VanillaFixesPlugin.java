@@ -22,6 +22,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private DoubleDoorGateListener doubleDoorGateListener;
     private SmartBundleListener smartBundleListener;
     private UniversalBetterTowingListener universalBetterTowingListener;
+    private MountSyncListener mountSyncListener;
     private LeashPersistenceListener leashPersistenceListener;
     private LeashRecoveryListener leashRecoveryListener;
     private FletchingTableListener fletchingTableListener;
@@ -38,6 +39,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(smartBundleListener, this);
         universalBetterTowingListener = new UniversalBetterTowingListener(this);
         getServer().getPluginManager().registerEvents(universalBetterTowingListener, this);
+        mountSyncListener = new MountSyncListener(this);
+        getServer().getPluginManager().registerEvents(mountSyncListener, this);
         leashPersistenceListener = new LeashPersistenceListener(this);
         getServer().getPluginManager().registerEvents(leashPersistenceListener, this);
         leashRecoveryListener = new LeashRecoveryListener(this);
@@ -50,6 +53,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (mountSyncListener != null) {
+            mountSyncListener.shutdown();
+        }
         if (leashPersistenceListener != null) {
             leashPersistenceListener.shutdown();
         }
@@ -73,6 +79,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (universalBetterTowingListener != null) {
             universalBetterTowingListener.reload();
+        }
+        if (mountSyncListener != null) {
+            mountSyncListener.reload();
         }
         if (leashPersistenceListener != null) {
             leashPersistenceListener.reload();
