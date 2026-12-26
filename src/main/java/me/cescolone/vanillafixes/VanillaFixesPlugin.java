@@ -9,29 +9,51 @@ import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 public final class VanillaFixesPlugin extends JavaPlugin {
 
+    private final Set<NamespacedKey> registeredRecipeKeys = new HashSet<>();
     private BukkitTask campfireRestTask;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
-        registerConfiguredRecipes();
-        startCampfireRest();
-        getLogger().info("VanillaFixes enabled: configured recipes and Campfire Rest loaded.");
+        registerVanillaFixesCommand();
+        reloadPluginConfiguration();
+        getLogger().info("VanillaFixes enabled.");
     }
 
     @Override
     public void onDisable() {
-        if (campfireRestTask != null) {
-            campfireRestTask.cancel();
-        }
+        stopCampfireRest();
+        unregisterRecipes();
     }
 
-    private void startCampfireRest() {
+    public void reloadPluginConfiguration() {
+        reloadConfig();
+        unregisterRecipes();
+        registerConfiguredRecipes();
+        restartCampfireRest();
+    }
+
+    private void registerVanillaFixesCommand() {
+        VanillaFixesCommand command = new VanillaFixesCommand(this);
+        if (getCommand("vanillafixes") == null) {
+            getLogger().severe("Command 'vanillafixes' is missing from plugin.yml.");
+            return;
+        }
+
+        getCommand("vanillafixes").setExecutor(command);
+        getCommand("vanillafixes").setTabCompleter(command);
+    }
+
+    private void restartCampfireRest() {
+        stopCampfireRest();
+
         ConfigurationSection section = getConfig().getConfigurationSection("campfire-rest");
         if (section == null || !section.getBoolean("enabled", true)) {
             getLogger().info("Campfire Rest is disabled in config.");
@@ -40,7 +62,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
 
         double radius = Math.max(1.0, section.getDouble("radius", 5.0));
         long period = Math.max(20L, section.getLong("scan-period-ticks", 40L));
-        int effectDuration = Math.max(20, section.getInt("effect-duration-ticks", 80));
+        int effectDuration = Math.max((int) Math.min(Integer.MAX_VALUE, period * 2L),
+                section.getInt("effect-duration-ticks", 80));
         int amplifier = Math.max(0, section.getInt("regeneration-amplifier", 0));
         boolean includeSoulCampfire = section.getBoolean("include-soul-campfire", true);
 
@@ -50,6 +73,20 @@ public final class VanillaFixesPlugin extends JavaPlugin {
                 amplifier,
                 includeSoulCampfire
         ).runTaskTimer(this, period, period);
+    }
+
+    private void stopCampfireRest() {
+        if (campfireRestTask != null) {
+            campfireRestTask.cancel();
+            campfireRestTask = null;
+        }
+    }
+
+    private void unregisterRecipes() {
+        for (NamespacedKey key : registeredRecipeKeys) {
+            Bukkit.removeRecipe(key);
+        }
+        registeredRecipeKeys.clear();
     }
 
     private void registerConfiguredRecipes() {
@@ -79,7 +116,10 @@ public final class VanillaFixesPlugin extends JavaPlugin {
             return;
         }
 
-        int amount = Math.max(1, section.getInt("amount", 1));
+        int amount = Math.max(1, Math.min(
+                section.getInt("amount", 1),
+                resultMaterial.getMaxStackSize()
+        ));
         String[] shape = section.getStringList("shape").toArray(String[]::new);
 
         if (shape.length == 0 || shape.length > 3 || !hasUniformShape(shape)) {
@@ -88,31 +128,19 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
 
         ConfigurationSection ingredients = section.getConfigurationSection("ingredients");
-        if (ingredients == null) {
-            getLogger().warning("Missing ingredients for recipe '" + id + "'.");
+        if (ingredients == null || !hasValidIngredients(id, shape, ingredients)) {
             return;
         }
 
-        ShapedRecipe recipe = new ShapedRecipe(
-                new NamespacedKey(this, normalizeKey(id)),
-                new ItemStack(resultMaterial, amount)
-        );
+        NamespacedKey key = new NamespacedKey(this, normalizeKey(id));
+        ShapedRecipe recipe = new ShapedRecipe(key, new ItemStack(resultMaterial, amount));
         recipe.shape(shape);
 
         for (Map.Entry<String, Object> entry : ingredients.getValues(false).entrySet()) {
-            String symbol = entry.getKey();
-            if (symbol.length() != 1) {
-                getLogger().warning("Ingredient key must be one character in recipe '" + id + "'.");
-                return;
-            }
-
             Material ingredient = materialFrom(String.valueOf(entry.getValue()));
-            if (ingredient == null || ingredient.isAir()) {
-                getLogger().warning("Invalid ingredient in recipe '" + id + "': " + entry.getValue());
-                return;
+            if (ingredient != null && !ingredient.isAir()) {
+                recipe.setIngredient(entry.getKey().charAt(0), ingredient);
             }
-
-            recipe.setIngredient(symbol.charAt(0), ingredient);
         }
 
         if (!Bukkit.addRecipe(recipe)) {
@@ -120,7 +148,45 @@ public final class VanillaFixesPlugin extends JavaPlugin {
             return;
         }
 
+        registeredRecipeKeys.add(key);
         getLogger().info("Registered recipe: " + id + " -> " + resultMaterial);
+    }
+
+    private boolean hasValidIngredients(
+            String id,
+            String[] shape,
+            ConfigurationSection ingredients
+    ) {
+        Set<Character> symbolsInShape = new HashSet<>();
+        for (String row : shape) {
+            for (char symbol : row.toCharArray()) {
+                if (symbol != ' ') {
+                    symbolsInShape.add(symbol);
+                }
+            }
+        }
+
+        for (String key : ingredients.getKeys(false)) {
+            if (key.length() != 1 || !symbolsInShape.contains(key.charAt(0))) {
+                getLogger().warning("Unused or invalid ingredient key in recipe '" + id + "': " + key);
+                return false;
+            }
+
+            Material ingredient = materialFrom(ingredients.getString(key));
+            if (ingredient == null || ingredient.isAir()) {
+                getLogger().warning("Invalid ingredient in recipe '" + id + "': " + ingredients.getString(key));
+                return false;
+            }
+        }
+
+        for (char symbol : symbolsInShape) {
+            if (!ingredients.contains(String.valueOf(symbol))) {
+                getLogger().warning("Missing ingredient for symbol '" + symbol + "' in recipe '" + id + "'.");
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private boolean hasUniformShape(String[] shape) {
@@ -147,6 +213,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     }
 
     private String normalizeKey(String id) {
-        return id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9._-]", "_");
+        String key = id.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9._-]", "_");
+        return key.isBlank() ? "recipe" : key;
     }
 }
