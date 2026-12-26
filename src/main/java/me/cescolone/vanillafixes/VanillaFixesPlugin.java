@@ -21,6 +21,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private GoatHornGroupListener goatHornGroupListener;
     private DoubleDoorGateListener doubleDoorGateListener;
     private SmartBundleListener smartBundleListener;
+    private LeashRecoveryListener leashRecoveryListener;
 
     @Override
     public void onEnable() {
@@ -32,6 +33,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(doubleDoorGateListener, this);
         smartBundleListener = new SmartBundleListener(this);
         getServer().getPluginManager().registerEvents(smartBundleListener, this);
+        leashRecoveryListener = new LeashRecoveryListener(this);
+        getServer().getPluginManager().registerEvents(leashRecoveryListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -55,6 +58,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (smartBundleListener != null) {
             smartBundleListener.reload();
+        }
+        if (leashRecoveryListener != null) {
+            leashRecoveryListener.reload();
         }
     }
 
