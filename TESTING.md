@@ -92,6 +92,25 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che una freccia disattivata in config non sia più disponibile.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
+## Universal Better Towing
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Addomesticare o predisporre un mob cavalcabile controllato dal giocatore.
+- [ ] Salire sul mob e applicare un guinzaglio a una barca vuota.
+- [ ] Verificare che il guinzaglio venga trasferito al mob e che la barca venga trainata.
+- [ ] Ripetere il test con una chest boat.
+- [ ] Inserire uno o più passeggeri nella barca e verificare che restino a bordo durante il traino.
+- [ ] Verificare il comportamento con più barche collegate allo stesso mob.
+- [ ] Verificare che una barca collegata senza essere in sella al mob resti invariata.
+- [ ] Verificare che il traino non avvenga quando il giocatore è a piedi.
+- [ ] Attraversare terreni diversi e verificare che la barca non perda i passeggeri.
+- [ ] Scaricare e ricaricare il chunk con mob e barca collegati.
+- [ ] Riavviare il server con il traino attivo e verificare il ripristino del legame.
+- [ ] Staccare manualmente il guinzaglio e verificare che non resti un collegamento fantasma.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+- [ ] Modificare universal-better-towing.enabled e usare /vanillafixes reload.
+
 ## Leash Persistence
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
