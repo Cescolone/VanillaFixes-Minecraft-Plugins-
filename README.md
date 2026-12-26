@@ -12,9 +12,9 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** tre MVP implementati, build verificata
-- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest + Goat Horn di gruppo
-- **Prossimo obiettivo:** implementare Doppie porte e cancelli sincronizzati, poi completare i test aggregati
+- **Stato del progetto:** quattro MVP implementati, build di verifica in corso
+- **Codice dei plugin:** base VanillaFixes + ricette Vanilla Plus + Campfire Rest + Goat Horn di gruppo + porte/cancelli sincronizzati
+- **Prossimo obiettivo:** completare la build e i test aggregati dei primi quattro MVP
 
 ## Obiettivo del progetto
 
@@ -298,11 +298,36 @@ Stato:
 - **Test Java:** da eseguire.
 - **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
 
+## Quarto MVP implementato — Doppie porte e cancelli sincronizzati
+
+È stato aggiunto un listener per sincronizzare porte e cancelli adiacenti dello stesso tipo.
+
+Comportamento attuale:
+
+- supporta tutte le porte e i fence gate presenti nei tag Paper;
+- sincronizza solo blocchi dello stesso materiale;
+- gestisce correttamente la parte superiore e inferiore delle porte;
+- esegue la sincronizzazione dopo l'interazione del giocatore;
+- non sincronizza trapdoor, come stabilito nelle esclusioni del progetto;
+- si ricarica con `/vanillafixes reload`.
+
+Parametro configurabile in `src/main/resources/config.yml`:
+
+- `delay-ticks: 1`.
+
+Stato:
+
+- **Codice:** implementato.
+- **Configurazione:** implementata.
+- **Build:** da verificare sul nuovo commit.
+- **Test Java:** da eseguire.
+- **Test Bedrock da PlayStation tramite Geyser:** da eseguire.
+
 ## Registro di sviluppo
 
 | Funzionalità | Gruppo | Difficoltà iniziale | Java | Bedrock/PlayStation | Stato |
 |---|---|---:|---|---|---|
-| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
+| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Campfire Rest | 1 | Facile | Da testare | Da testare | Implementata e rinforzata, test da fare |\n| Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Implementata, test da fare |\n| Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Implementata, test da fare |
 | Campfire Rest | 1 | Facile | Da testare | Da testare | Pianificata |
 | Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Pianificata |
 | Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Pianificata |
@@ -340,6 +365,7 @@ Stato:
 - [x] Aggiungere la configurazione di Campfire Rest.
 - [x] Aggiungere ricarica configurazione, validazioni e checklist di test.
 - [x] Implementare Goat Horn di gruppo con raggio e cooldown configurabili.
+- [x] Implementare Doppie porte e cancelli sincronizzati.
 - [x] Verificare la build automatica.
 - [ ] Testare su Java.
 - [ ] Testare con Bedrock da PlayStation tramite Geyser.
@@ -404,3 +430,4 @@ Quando si riprende il progetto:
 - **2026-12-26:** build finale della versione rinforzata riuscita e nuovo JAR verificato come artifact.
 - **2026-12-26:** implementato Goat Horn di gruppo con filtro per raggio, variante sonora e cooldown configurabili.
 - **2026-12-26:** build finale di Goat Horn di gruppo riuscita e nuovo JAR verificato come artifact.
+- **2026-12-26:** implementate Doppie porte e cancelli sincronizzati, con supporto alle porte a due metà.
