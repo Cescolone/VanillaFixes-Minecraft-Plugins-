@@ -55,7 +55,6 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 7. Minecart Coupling — collegamento di più carrelli con una catena.
 8. Leash Chain Physics — più entità legate si muovono come una carovana.
 9. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
-10. Whistle & Recall — il fischio richiama animali addomesticati e l’ultima cavalcatura usata. Funzionalità attualmente in forse.
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
 12. Real Wagon — cavalcature che trainano carri con casse, passeggeri e animali collegati. La base sarà una chest boat o un minecart per garantire il crossplay; il modello estetico potrà essere aggiunto dopo.
 
@@ -135,17 +134,12 @@ Controllo collisioni con le ricette vanilla:
 - Bundle intelligente — raccoglie solo oggetti dello stesso tipo già presenti nel bundle.
 - Goat Horn di gruppo — il segnale viene ricevuto solo dai giocatori entro un raggio configurabile.
 
-## Funzionalità in forse
-
-- Whistle & Recall — idea conservata nel backlog, ma non approvata per l’implementazione immediata. Verrà rivalutata più avanti.
-
-## Funzionalità rimandate
-
-- Village Guards e sistemi collegati — Village Guards, Village Alarm, Guard Formations, Weapon Handoff, Player Villages, Village Caravans e Guard Transformations sono rimandati per una fase dedicata.
-- Mob Nests & Territories — il prototipo tecnico è conservato nella cronologia del repository, ma non viene caricato dal plugin attivo. Verrà ripreso più avanti con tane visibili, feedback chiaro al giocatore e composizioni miste di mob.
-- Real Wagon — resta nel backlog approvato, ma è rimandato.
-
 ## Elementi esclusi
+
+Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione esplicita:
+
+- Whistle & Recall — rimosso dal progetto.
+- Boat Stability — rimosso dal progetto: la vanilla copre il trasporto normale e non sono stati rilevati desync riproducibili che giustifichino un plugin dedicato.
 
 Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione esplicita:
 
@@ -154,6 +148,7 @@ Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione 
 - Vanilla Encounters;
 - Pet Boarding, perché la meccanica vanilla permette già di far salire il mob spingendolo nella barca o nel carrello;
 - riparazione di oggetti incantati tramite smithing table, perché gli oggetti incantati si possono già riparare con l’incudine vanilla.
+
 
 ## Funzionalità implementate
 
@@ -488,7 +483,6 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Eseguire test Bedrock da PlayStation tramite Geyser.
 - [ ] Registrare e correggere eventuali problemi.
 - [x] Implementare Fletching Table potenziato.
-- [ ] Valutare Whistle & Recall in futuro (in forse).
 
 ### Fase 3 — Plugin medi
 
@@ -501,7 +495,6 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ### Fase 4 — Sincronizzazione e veicoli
 
-- [~] Boat Stability (in forse: la vanilla gestisce già il normale trasporto; da rivalutare solo per desync riproducibili).
 - [x] Mount Sync.
 - [x] Portal Convoy.
 - [x] Minecart Coupling.
@@ -597,5 +590,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
 - 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
 - 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener, sorgente e configurazione non vengono più inclusi nella build attiva, mentre il prototipo resta nella cronologia Git per una futura riscrittura. Versione 0.18.0 compilata con successo nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d` pubblicato. Prossimo plugin: Village Guards.
-- 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Whistle & Recall resta in forse.
+- 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere.
+- 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 
