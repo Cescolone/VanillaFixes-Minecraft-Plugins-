@@ -156,3 +156,37 @@ bundle-smart:
 leash-recovery:
   enabled: true
   recover-automatic-breaks: true
+
+# Fletching Table potenziato
+# Apre una GUI Workbench vanilla e aggiunge frecce configurabili.
+fletching-table:
+  enabled: true
+  title: "&8Fletching Table"
+  normal-arrows-enabled: true
+
+  fire-arrow:
+    enabled: true
+    ingredient: FIRE_CHARGE
+    amount: 8
+    duration-ticks: 100
+    amplifier: 0
+    display-name: "Freccia incendiaria"
+    description: "Incendia il bersaglio"
+
+  frost-arrow:
+    enabled: true
+    ingredient: PACKED_ICE
+    amount: 8
+    duration-ticks: 100
+    amplifier: 0
+    display-name: "Freccia congelante"
+    description: "Applica lentezza al bersaglio"
+
+  tracking-arrow:
+    enabled: true
+    ingredient: GLOW_INK_SAC
+    amount: 8
+    duration-ticks: 200
+    amplifier: 0
+    display-name: "Freccia tracciante"
+    description: "Rende luminoso il bersaglio"
