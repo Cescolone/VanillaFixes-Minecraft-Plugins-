@@ -98,7 +98,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 - [ ] Far salire il primo giocatore su una cavalcatura compatibile.
-- [ ] Far avvicinare un secondo giocatore con sneak attivo e mano vuota.
+- [ ] Far avvicinare un secondo giocatore e interagire normalmente a mano vuota.
 - [ ] Verificare che il secondo giocatore venga aggiunto senza espellere il primo.
 - [ ] Verificare che il primo giocatore continui a controllare la cavalcatura.
 - [ ] Verificare il movimento con entrambi i giocatori a bordo.
