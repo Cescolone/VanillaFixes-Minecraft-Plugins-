@@ -118,7 +118,7 @@ recipes:
       D: DIAMOND
 
 # Campfire Rest
-  # Il task gira sul thread principale e rinnova l'effetto solo vicino a un falò acceso.
+# Il task gira sul thread principale e rinnova l'effetto solo vicino a un falò acceso.
 campfire-rest:
   enabled: true
   radius: 5.0
@@ -127,7 +127,6 @@ campfire-rest:
   regeneration-amplifier: 0
   include-soul-campfire: true
 
-  
 # Goat Horn di gruppo
 # Il suono viene inviato solo ai giocatori entro il raggio configurato.
 goat-horn-group:
@@ -137,17 +136,22 @@ goat-horn-group:
   pitch: 1.0
   cooldown-ticks: 140
 
-  
 # Doppie porte e cancelli sincronizzati
 # Sincronizza blocchi dello stesso tipo adiacenti dopo l'interazione del giocatore.
 double-doors-gates:
   enabled: true
   delay-ticks: 1
 
-  
 # Bundle intelligente
 # Un bundle che contiene già un materiale rifiuta materiali diversi.
 bundle-smart:
   enabled: true
   notify-player: true
   message: "&cQuesto bundle contiene gia un altro tipo di oggetto."
+
+# Leash Recovery
+# Il guinzaglio torna al giocatore quando viene staccato manualmente.
+# Gli sganci automatici vengono convertiti in una caduta sicura invece di una perdita.
+leash-recovery:
+  enabled: true
+  recover-automatic-breaks: true
