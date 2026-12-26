@@ -214,3 +214,11 @@ minecart-coupling:
   pull-strength: 0.08
   max-pull-speed: 0.65
   tick-period: 1
+# Leash Chain Physics
+# Più entità legate allo stesso giocatore o recinto si muovono come una carovana.
+leash-chain-physics:
+  enabled: true
+  desired-distance: 2.5
+  pull-strength: 0.08
+  max-pull-speed: 0.75
+  tick-period: 1
