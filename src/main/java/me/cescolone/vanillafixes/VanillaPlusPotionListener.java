@@ -283,10 +283,7 @@ public final class VanillaPlusPotionListener implements Listener {
         ItemStack item = new ItemStack(material);
         PotionMeta meta = (PotionMeta) item.getItemMeta();
         meta.setBasePotionType(PotionType.WATER);
-        meta.setDisplayName(
-                Component.text(kind.displayName + " " + roman(level))
-                        .decoration(TextDecoration.ITALIC, false)
-        );
+        meta.setDisplayName(kind.displayName + " " + roman(level));
         meta.setColor(kind.color);
 
         PersistentDataContainer data = meta.getPersistentDataContainer();
