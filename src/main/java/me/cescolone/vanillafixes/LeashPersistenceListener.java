@@ -1,6 +1,7 @@
 package me.cescolone.vanillafixes;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
@@ -25,6 +26,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -154,9 +156,7 @@ public final class LeashPersistenceListener implements Listener {
             return;
         }
 
-        for (Entity entity : event.getChunk().getEntities()) {
-            restoreForEntity(entity);
-        }
+        restoreForLoadedChunk(event.getChunk());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -226,10 +226,40 @@ public final class LeashPersistenceListener implements Listener {
     }
 
     private void restoreForPlayer(Player player) {
-        for (Map.Entry<UUID, LinkRecord> entry : links.entrySet()) {
+        for (Map.Entry<UUID, LinkRecord> entry : new ArrayList<>(links.entrySet())) {
             LinkRecord record = entry.getValue();
             if (record.holderType() != HolderType.PLAYER
                     || !record.holderUuid().equals(player.getUniqueId())) {
+                continue;
+            }
+
+            Entity target = findLoadedEntity(entry.getKey());
+            if (target != null) {
+                restoreForEntity(target);
+            }
+        }
+    }
+
+    private void restoreForLoadedChunk(Chunk chunk) {
+        for (Entity entity : chunk.getEntities()) {
+            restoreForEntity(entity);
+        }
+
+        for (Map.Entry<UUID, LinkRecord> entry : new ArrayList<>(links.entrySet())) {
+            LinkRecord record = entry.getValue();
+            if (record.holderType() != HolderType.HITCH
+                    || !chunk.getWorld().getName().equals(record.worldName())) {
+                continue;
+            }
+
+            Location hitchLocation = new Location(
+                    chunk.getWorld(),
+                    record.x(),
+                    record.y(),
+                    record.z()
+            );
+            if (hitchLocation.getChunk().getX() != chunk.getX()
+                    || hitchLocation.getChunk().getZ() != chunk.getZ()) {
                 continue;
             }
 
@@ -259,6 +289,7 @@ public final class LeashPersistenceListener implements Listener {
 
             links.remove(target.getUniqueId());
             captureLivingEntity(target);
+            saveData();
             return;
         }
 
