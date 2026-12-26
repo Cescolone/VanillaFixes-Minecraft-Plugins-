@@ -143,11 +143,12 @@ double-doors-gates:
   delay-ticks: 1
 
 # Bundle intelligente
-# Un bundle che contiene già un materiale rifiuta materiali diversi.
+# Mantiene una whitelist dinamica dei materiali già presenti nel bundle.
+# Shift + click o un'interazione mentre si è accovacciati aggiunge volontariamente un nuovo tipo.
 bundle-smart:
   enabled: true
   notify-player: true
-  message: "&cQuesto bundle contiene gia un altro tipo di oggetto."
+  message: "&cQuesto bundle accetta solo i tipi gia presenti. Usa Shift + click per aggiungere un nuovo tipo."
 
 # Leash Recovery
 # Il guinzaglio torna al giocatore quando viene staccato manualmente.
