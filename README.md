@@ -6,29 +6,29 @@ Questo README è la **memoria operativa del progetto**: ogni nuova chat deve leg
 
 ## Stato attuale
 
-- **Repository:** `Cescolone/VanillaFixes-Minecraft-Plugins-`
-- **Branch principale:** `main`
+- **Repository:** Cescolone/VanillaFixes-Minecraft-Plugins-
+- **Branch principale:** main
 - **Versione Minecraft:** **26.3**
 - **Software server:** **Paper/Spigot**
 - **Compatibilità Bedrock:** plugin **Geyser** installato
 - **Client Bedrock prioritario:** giocatori da **PlayStation**
-- **Stato del progetto:** avvio / pianificazione dei primi plugin
+- **Stato del progetto:** backlog approvato, sviluppo non ancora iniziato
 - **Codice dei plugin:** non ancora implementato
-- **Ultimo passo completato:** repository creata e README impostato come documento di riferimento
-- **Prossimo obiettivo:** analizzare l'elenco completo dei plugin e iniziare da quelli più semplici e veloci da realizzare
+- **Prossimo obiettivo:** classificare il backlog e iniziare dal plugin più semplice e veloce
 
 ## Obiettivo del progetto
 
 Creare plugin e funzionalità che migliorino o correggano l'esperienza vanilla di Minecraft, mantenendo il comportamento semplice, stabile e compatibile con i giocatori Java e Bedrock.
 
-Le funzionalità devono essere aggiunte al registro del README quando vengono confermate, con:
+Ogni funzionalità deve essere documentata con:
 
 1. descrizione del problema;
 2. comportamento desiderato;
 3. piattaforma interessata;
 4. dipendenze;
 5. priorità;
-6. stato di sviluppo e test.
+6. stato di sviluppo;
+7. risultati dei test Java e Bedrock.
 
 ## Configurazione confermata
 
@@ -57,16 +57,14 @@ Punti da ricordare:
 
 ## Strategia di sviluppo approvata
 
-Non si parte necessariamente dal plugin più importante o più complesso.
+La lista completa è stata definita e approvata. Il progetto deve procedere così:
 
-Il metodo concordato è:
-
-1. recuperare e registrare la lista completa dei plugin desiderati;
-2. analizzarla tutta;
-3. stimare per ogni plugin difficoltà, dipendenze, rischi e compatibilità Bedrock;
-4. ordinare i plugin dal più semplice e veloce al più complesso;
-5. sviluppare prima i primi MVP a basso rischio;
-6. usare ciò che impariamo dai primi plugin per affrontare quelli più grandi.
+1. mantenere tutto il backlog nel README;
+2. analizzare ogni funzione per difficoltà, dipendenze, rischi e compatibilità Bedrock;
+3. ordinare i lavori dal più semplice e veloce al più complesso;
+4. sviluppare prima i primi MVP a basso rischio;
+5. testare ogni funzione su Java e, quando applicabile, da PlayStation Bedrock tramite Geyser;
+6. aggiornare README e documentazione dopo ogni aggiunta, modifica o decisione.
 
 ### Criteri per scegliere i primi plugin
 
@@ -80,44 +78,147 @@ Vanno favoriti i plugin che:
 - sono compatibili con Geyser e con Bedrock da PlayStation;
 - possono essere completati e testati rapidamente.
 
-## Elenco completo dei plugin
+## Backlog approvato
 
-La lista completa deve essere riportata qui prima di stabilire l'ordine definitivo di sviluppo.
+Tutte le funzioni elencate qui sotto fanno parte del progetto.
 
-| Ordine | Plugin / funzione | Descrizione | Difficoltà | Dipendenze | Compatibilità Bedrock | Stato |
-|---|---|---|---|---|---|---|
-| - | Da inserire | Elenco completo ancora da registrare nella repository | - | - | Da valutare | In attesa |
+### Vanilla Fixes
 
-Quando la lista sarà disponibile, ogni voce dovrà essere classificata come:
+1. **Universal Better Towing** – qualsiasi mob cavalcabile controllato da un giocatore può trainare barche e chest boat con passeggeri.
+2. **Pet Boarding** – animali addomesticati che salgono automaticamente su barche e carrelli.
+3. **Leash Persistence** – i guinzagli restano collegati dopo logout, riavvii e caricamento dei chunk.
+4. **Leash Recovery** – se un guinzaglio si spezza, torna nell'inventario.
+5. **Boat Stability** – riduzione di desync, blocchi ed espulsioni casuali dalle barche.
+6. **Mount Sync** – cavalcature, veicoli e passeggeri restano sincronizzati.
+7. **Portal Convoy** – veicoli, passeggeri, cavalcature e mob legati attraversano insieme i portali.
+8. **Minecart Coupling** – collegamento di più carrelli con una catena.
+9. **Leash Chain Physics** – più entità legate si muovono come una carovana.
+10. **Dual Mount** – due giocatori possono stare sulla stessa cavalcatura.
+11. **Whistle & Recall** – il fischio richiama animali addomesticati e l'ultima cavalcatura usata.
+12. **Campfire Rest** – vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
+13. **Real Wagon** – cavalcature che trainano carri con casse, passeggeri e animali collegati. La base sarà una chest boat o un minecart per garantire il crossplay; il modello estetico potrà essere aggiunto dopo.
 
-- **Facile:** API standard, poche dipendenze, test rapido;
-- **Media:** più configurazione, persistenza o interazioni;
-- **Difficile:** NMS, protocolli, mondi complessi, performance o forte dipendenza da altri plugin.
+### Village Guards
 
-## Decisioni confermate
+- **Village Guards** – villager armati che difendono il villaggio, mantenendo professione e commerci.
+- **Village Alarm** – la campana raduna le guardie e attiva la difesa.
+- **Guard Formations** – le guardie assumono posizioni, pattugliano e proteggono gli ingressi.
+- **Weapon Handoff** – i giocatori possono consegnare alle guardie qualsiasi arma supportata, modificandone il ruolo.
+- **Player Villages** – campana e stendardo permettono di creare un insediamento riconosciuto dal sistema.
+- **Village Caravans** – villager, guardie, animali e carri viaggiano tra villaggi.
+- **Guard Transformations** – una guardia zombificata e poi curata mantiene ruolo, equipaggiamento e appartenenza.
 
-- La repository GitHub del progetto è stata creata.
-- Il README deve funzionare come memoria del progetto per le chat future.
-- La versione di Minecraft di riferimento è **26.3**.
-- Il server di riferimento è **Paper/Spigot**.
-- **Geyser** è installato per la compatibilità con i giocatori Bedrock.
-- I giocatori Bedrock da **PlayStation** devono essere considerati nei test e nelle decisioni tecniche.
-- Prima di sviluppare bisogna guardare l'intera lista dei plugin.
-- Si parte dai plugin più semplici e veloci da realizzare.
-- La roadmap deve restare visibile e aggiornata.
-- Le decisioni non confermate devono essere indicate come tali, senza inventare dettagli mancanti.
+### Natural Custom Mobs
+
+- **Lupo Alfa** – lupo raro, circa il 20% più grande, più resistente e capobranco.
+- **Mob Nests & Territories** – tane e nidi naturali con mob che difendono il territorio e reagiscono insieme.
+
+### Vanilla Plus — Pozioni
+
+- **Pozione della Fretta**
+- **Pozione dell'Isolamento**
+- **Pozione del Silenzio**
+- **Pozione della Fortuna migliorata**
+
+Gli effetti precisi e i bilanciamenti delle pozioni saranno definiti nella scheda tecnica di ciascuna funzione prima dell'implementazione.
+
+### Vanilla Plus — Ricette e blocchi
+
+- Ricetta per le **selle**.
+- Ricetta per le **name tag**.
+- Ricetta per le armature in **chainmail**.
+- Ricetta per le **armature dei cavalli**.
+- Utilità completa per il **fletching table**.
+
+### Vanilla Plus — Piccole migliorie
+
+- **Doppie porte e cancelli sincronizzati**.
+- **Smithing table per riparare** mantenendo gli incantesimi.
+- **Bundle intelligente** – raccoglie solo oggetti dello stesso tipo già presenti nel bundle.
+- **Goat Horn di gruppo** – il segnale viene ricevuto solo dai giocatori entro un raggio configurabile.
+
+## Elementi esclusi
+
+Restano esplicitamente esclusi dal progetto:
+
+- **Pozione del Magnetismo**;
+- **trapdoor sincronizzate**;
+- **Vanilla Encounters**.
+
+Non vanno reintrodotti nel backlog senza una nuova decisione esplicita.
+
+## Primo ordine tecnico consigliato
+
+Questo è un ordine iniziale basato sulla semplicità tecnica, non sostituisce le decisioni funzionali ancora da definire.
+
+### Primo gruppo — MVP rapidi
+
+1. Ricetta per le selle.
+2. Ricetta per le name tag.
+3. Ricetta per le armature in chainmail.
+4. Ricetta per le armature dei cavalli.
+5. Campfire Rest.
+6. Goat Horn di gruppo.
+7. Doppie porte e cancelli sincronizzati.
+8. Pozioni custom, dopo aver definito gli effetti.
+9. Bundle intelligente.
+
+### Secondo gruppo — Logica intermedia
+
+1. Smithing table per riparare mantenendo gli incantesimi.
+2. Leash Recovery.
+3. Whistle & Recall.
+4. Pet Boarding.
+5. Utilità completa per il fletching table.
+6. Leash Persistence.
+7. Universal Better Towing.
+
+### Terzo gruppo — Sistemi di sincronizzazione
+
+1. Boat Stability.
+2. Mount Sync.
+3. Portal Convoy.
+4. Minecart Coupling.
+5. Leash Chain Physics.
+6. Dual Mount.
+7. Real Wagon.
+
+### Quarto gruppo — Sistemi complessi
+
+1. Lupo Alfa.
+2. Mob Nests & Territories.
+3. Village Guards.
+4. Village Alarm.
+5. Guard Formations.
+6. Weapon Handoff.
+7. Player Villages.
+8. Village Caravans.
+9. Guard Transformations.
+
+L'ordine potrà cambiare dopo i primi test, soprattutto per le funzioni che interagiscono con Geyser, passeggeri, veicoli e portali.
+
+## Registro di sviluppo
+
+| Funzionalità | Gruppo | Difficoltà iniziale | Java | Bedrock/PlayStation | Stato |
+|---|---|---:|---|---|---|
+| Ricette Vanilla Plus | 1 | Facile | Da testare | Da testare | Pianificata |
+| Campfire Rest | 1 | Facile | Da testare | Da testare | Pianificata |
+| Goat Horn di gruppo | 1 | Facile | Da testare | Da testare | Pianificata |
+| Doppie porte e cancelli | 1 | Facile | Da testare | Da testare | Pianificata |
+| Resto del backlog approvato | 2–4 | Da classificare | Da testare | Da testare | Pianificato |
 
 ## Roadmap di lavoro
 
-### Fase 0 — Configurazione e inventario
+### Fase 0 — Configurazione e backlog
 
 - [x] Confermare versione di Minecraft: 26.3.
 - [x] Confermare software server: Paper/Spigot.
 - [x] Confermare presenza di Geyser.
 - [x] Confermare il requisito Bedrock da PlayStation.
-- [ ] Registrare nella repository la lista completa dei plugin.
-- [ ] Classificare ogni plugin per difficoltà, dipendenze e rischio.
-- [ ] Stabilire i criteri di completamento e test.
+- [x] Registrare la lista completa approvata.
+- [x] Escludere esplicitamente Pozione del Magnetismo, trapdoor sincronizzate e Vanilla Encounters.
+- [x] Creare un primo ordine tecnico basato sulla semplicità.
+- [ ] Definire i criteri dettagliati di completamento e test per ogni funzione.
 
 ### Fase 1 — Struttura del progetto
 
@@ -129,7 +230,7 @@ Quando la lista sarà disponibile, ogni voce dovrà essere classificata come:
 
 ### Fase 2 — Plugin facili / primi MVP
 
-- [ ] Selezionare il primo plugin dalla classifica di semplicità.
+- [ ] Selezionare il primo MVP dal primo gruppo.
 - [ ] Implementare una prima versione minima.
 - [ ] Aggiungere configurazione e permessi, se necessari.
 - [ ] Testare su Java.
@@ -155,25 +256,16 @@ Quando la lista sarà disponibile, ogni voce dovrà essere classificata come:
 - [ ] Verificare che non siano presenti segreti o credenziali nella repository.
 - [ ] Registrare nel README la versione rilasciata e i test superati.
 
-## Registro delle funzionalità approvate
-
-Questa tabella va aggiornata ogni volta che viene approvata una nuova funzione.
-
-| Funzionalità | Descrizione | Piattaforma | Priorità | Stato |
-|---|---|---|---|---|
-| Da definire | Le funzionalità della lista completa devono ancora essere riportate qui | Paper/Spigot + Geyser | Da stabilire | In attesa |
-
 ## Decisioni ancora aperte
 
-- Qual è l'elenco completo dei plugin da realizzare?
-- Quale plugin deve essere il primo dopo la classificazione?
-- Qual è la build precisa di Paper/Spigot usata sul server?
-- Geyser è configurato e già verificato con una PlayStation?
-- È installato anche Floodgate?
-- Quali comandi, permessi e convenzioni devono essere standard per tutti i plugin?
-- Si preferisce un progetto separato per plugin o un unico progetto multi-plugin?
-- La repository deve rimanere pubblica?
-- Come devono essere gestiti build, test e distribuzione?
+- Quale sarà il primo MVP da implementare.
+- La build precisa di Paper/Spigot usata sul server.
+- Se è installato anche Floodgate.
+- Gli effetti precisi e il bilanciamento delle nuove pozioni.
+- Le specifiche dettagliate dell'utilità completa per il fletching table.
+- I comandi, permessi e messaggi standard per tutti i plugin.
+- Se usare un progetto separato per plugin o un unico progetto multi-plugin.
+- Come devono essere gestiti build, test e distribuzione.
 
 ## Regole per le chat future
 
@@ -183,11 +275,13 @@ Quando si riprende il progetto:
 2. non ripetere decisioni già registrate;
 3. distinguere sempre tra **confermato**, **in corso** e **da decidere**;
 4. aggiornare questo README dopo ogni aggiunta, modifica o decisione;
-5. prima di iniziare un plugin, controllare la sua posizione nella classifica di semplicità;
+5. prima di iniziare un plugin, controllare la sua posizione nell'ordine tecnico;
 6. considerare esplicitamente il comportamento di un giocatore Bedrock da PlayStation;
-7. non inserire credenziali, token, IP privati o dati sensibili nella repository.
+7. testare le funzioni di veicoli, passeggeri, guinzagli e portali su entrambe le edizioni quando applicabile;
+8. non inserire credenziali, token, IP privati o dati sensibili nella repository.
 
 ## Cronologia
 
 - **2026-12-26:** repository verificata; README trasformato in memoria operativa con stato iniziale, vincoli Bedrock/PlayStation, roadmap e registro delle decisioni.
 - **2026-12-26:** registrati Minecraft 26.3, server Paper/Spigot, Geyser installato e strategia di sviluppare prima i plugin più semplici dopo l'analisi della lista completa.
+- **2026-12-26:** inserito il backlog completo approvato di Vanilla Fixes, Village Guards, Natural Custom Mobs e Vanilla Plus; registrati gli elementi esclusi e il primo ordine tecnico consigliato.
