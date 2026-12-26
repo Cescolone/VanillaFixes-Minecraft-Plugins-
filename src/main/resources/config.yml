@@ -206,8 +206,8 @@ universal-better-towing:
 mount-sync:
   enabled: true
 # Minecart Coupling
-# Usa una chain sul primo e sul secondo carrello per creare un convoglio.
-# Shift + click con una chain scollega tutti i collegamenti del carrello cliccato.
+# Usa l'oggetto vanilla IRON_CHAIN (chain di ferro) sul primo e sul secondo carrello.
+# Shift + click con una chain di ferro scollega tutti i collegamenti del carrello cliccato.
 minecart-coupling:
   enabled: true
   desired-distance: 1.6
