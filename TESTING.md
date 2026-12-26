@@ -43,6 +43,17 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere il test da PlayStation Bedrock tramite Geyser.
 - [ ] Verificare che /vanillafixes reload applichi un nuovo raggio e cooldown.
 
+## Doppie porte e cancelli sincronizzati
+
+- [ ] Posizionare due porte dello stesso materiale una accanto all'altra.
+- [ ] Aprire una porta e verificare che si apra anche l'altra.
+- [ ] Chiudere una porta e verificare che si chiuda anche l'altra.
+- [ ] Ripetere il test con fence gate dello stesso materiale.
+- [ ] Verificare che porte o cancelli di materiale diverso non vengano sincronizzati.
+- [ ] Verificare che le porte funzionino cliccando sulla parte superiore e inferiore.
+- [ ] Ripetere il test da PlayStation Bedrock tramite Geyser.
+- [ ] Verificare che /vanillafixes reload applichi il nuovo delay.
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
