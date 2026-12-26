@@ -54,6 +54,17 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere il test da PlayStation Bedrock tramite Geyser.
 - [ ] Verificare che /vanillafixes reload applichi il nuovo delay.
 
+## Bundle intelligente
+
+- [ ] Inserire un oggetto in un bundle vuoto.
+- [ ] Inserire un secondo oggetto dello stesso materiale.
+- [ ] Verificare che un materiale diverso venga rifiutato.
+- [ ] Verificare che l'oggetto rifiutato resti integro.
+- [ ] Verificare il messaggio configurabile.
+- [ ] Estrarre oggetti e verificare che il bundle continui a funzionare.
+- [ ] Ripetere il test da PlayStation Bedrock tramite Geyser.
+- [ ] Verificare che /vanillafixes reload applichi il messaggio aggiornato.
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
