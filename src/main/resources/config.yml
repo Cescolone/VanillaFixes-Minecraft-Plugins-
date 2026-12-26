@@ -1,0 +1,118 @@
+# VanillaFixes - ricette Vanilla Plus
+# Le ricette possono essere disattivate senza ricompilare il plugin.
+# Ogni riga shape deve avere la stessa lunghezza e usare al massimo 3 caratteri
+# diversi dalle parentesi quadre e dagli spazi.
+
+recipes:
+  saddle:
+    enabled: true
+    result: SADDLE
+    amount: 1
+    shape:
+      - "LLL"
+      - "LIL"
+      - " S "
+    ingredients:
+      L: LEATHER
+      I: IRON_INGOT
+      S: STRING
+
+  name_tag:
+    enabled: true
+    result: NAME_TAG
+    amount: 1
+    shape:
+      - " S "
+      - " P "
+      - "   "
+    ingredients:
+      S: STRING
+      P: PAPER
+
+  chainmail_helmet:
+    enabled: true
+    result: CHAINMAIL_HELMET
+    amount: 1
+    shape:
+      - "NNN"
+      - "N N"
+      - "   "
+    ingredients:
+      N: IRON_NUGGET
+
+  chainmail_chestplate:
+    enabled: true
+    result: CHAINMAIL_CHESTPLATE
+    amount: 1
+    shape:
+      - "N N"
+      - "NNN"
+      - "NNN"
+    ingredients:
+      N: IRON_NUGGET
+
+  chainmail_leggings:
+    enabled: true
+    result: CHAINMAIL_LEGGINGS
+    amount: 1
+    shape:
+      - "NNN"
+      - "N N"
+      - "N N"
+    ingredients:
+      N: IRON_NUGGET
+
+  chainmail_boots:
+    enabled: true
+    result: CHAINMAIL_BOOTS
+    amount: 1
+    shape:
+      - "   "
+      - "N N"
+      - "N N"
+    ingredients:
+      N: IRON_NUGGET
+
+  leather_horse_armor:
+    enabled: true
+    result: LEATHER_HORSE_ARMOR
+    amount: 1
+    shape:
+      - "L L"
+      - "LLL"
+      - " L "
+    ingredients:
+      L: LEATHER
+
+  iron_horse_armor:
+    enabled: true
+    result: IRON_HORSE_ARMOR
+    amount: 1
+    shape:
+      - "I I"
+      - "III"
+      - " I "
+    ingredients:
+      I: IRON_INGOT
+
+  gold_horse_armor:
+    enabled: true
+    result: GOLDEN_HORSE_ARMOR
+    amount: 1
+    shape:
+      - "G G"
+      - "GGG"
+      - " G "
+    ingredients:
+      G: GOLD_INGOT
+
+  diamond_horse_armor:
+    enabled: true
+    result: DIAMOND_HORSE_ARMOR
+    amount: 1
+    shape:
+      - "D D"
+      - "DDD"
+      - " D "
+    ingredients:
+      D: DIAMOND
