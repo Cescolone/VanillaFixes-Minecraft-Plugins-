@@ -14,9 +14,9 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.19.0
 - Ultima build del codice 0.19.0: riuscita nella run 201, artifact `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077`; include il prototipo Real Wagon, mentre Mob Nests & Territories resta escluso
-- Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon in sviluppo, non pronto al test finale
+- Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: prototipo crossplay Real Wagon; il carro completo resta rimandato finché il prototipo non supera Java e PlayStation tramite Geyser
+- Prossimo lavoro: testare il prototipo crossplay Real Wagon; il carro completo resta rimandato finché il prototipo non supera Java e PlayStation tramite Geyser
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -55,7 +55,7 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 8. Leash Chain Physics — più entità legate si muovono come una carovana.
 9. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
-12. Real Wagon — carro vero separato da barche e chest boat: uno o due mob trainanti affiancati, scelti dal giocatore, due posti davanti (guidatore + passeggero), quattro posti posteriori configurabili, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
+12. Real Wagon — carro vero separato da barche e chest boat: uno o due mob trainanti affiancati, scelti dal giocatore, due posti davanti (guidatore + passeggero), due posti posteriori su panche contrapposte (uno di fronte all’altro), quattro posti totali, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
 
 ### Village Guards — sistema completo
 
@@ -136,15 +136,17 @@ Controllo collisioni con le ricette vanilla:
 
 ## Funzionalità rimandate
 
-- Real Wagon — resta rimandato finché non sarà definita e testata la soluzione visiva crossplay.
+- Real Wagon completo — resta rimandato; il prototipo tecnico crossplay è pronto per il primo test, ma il carro definitivo non è ancora implementato.
 - Mob Nests & Territories — il prototipo tecnico è conservato nella cronologia Git, ma verrà ripreso più avanti con tane visibili, feedback chiaro al giocatore e composizioni miste di mob.
 - Village Guards e sistemi collegati — Village Guards, Village Alarm, Guard Formations, Weapon Handoff, Village Caravans e Guard Transformations sono da vedere dopo.
+
+Il pacchetto 0.19.0 contiene solo un prototipo tecnico: spawn controllato, supporto a due passeggeri e adapter Geyser con pack Bedrock incorporato. Non contiene ancora il carro definitivo, le casse funzionanti, i trainanti, i quattro posti o la carovana posteriore.
 
 Scheda tecnica approvata per Real Wagon:
 
 - uno o due mob trainanti affiancati davanti, a scelta del giocatore; con un solo trainante il carro resta utilizzabile e con due il secondo viene sincronizzato;
 - due posti anteriori: guidatore e passeggero;
-- quattro posti posteriori, per sei passeggeri totali nella configurazione standard;
+- due posti posteriori su panche contrapposte, uno di fronte all’altro; quattro giocatori totali nella configurazione standard;
 - due casse grandi accessibili con inventario vanilla;
 - animali aggiuntivi opzionali collegabili al gancio posteriore, formando una carovana dietro al carro;
 - il guidatore sceglie se agganciare uno o due trainanti; controlla il trainante principale, mentre l’eventuale secondo trainante segue sincronizzato;
@@ -470,7 +472,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Lupo Alfa | 5 | Implementata, pronta al test | Da testare | Da testare |
-| Real Wagon — prototipo crossplay | 4 | In sviluppo, non pronto al test finale | Da testare | Da testare |
+| Real Wagon — prototipo crossplay | 4 | Prototipo tecnico pronto al primo test; carro completo rimandato | Da testare | Da testare |
 | Mob Nests & Territories | 5 | Prototipo tecnico in revisione, non pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
@@ -527,7 +529,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Minecart Coupling.
 - [x] Leash Chain Physics.
 - [x] Dual Mount.
-- [ ] Real Wagon — prototipo crossplay (in sviluppo; carro completo rimandato).
+- [x] Real Wagon — prototipo crossplay pronto per il primo test (carro completo rimandato).
 
 ### Fase 5 — Sistemi complessi
 
@@ -543,7 +545,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.0 è la run 198; l’artifact pubblicato è `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17935450423/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.0 è la run 201; l’artifact pubblicato è `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17935450423/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -625,3 +627,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Corretto il primo spawn del prototipo: il mapping Geyser usa il tipo vanilla riservato `command_block_minecart`, evitando che il registro UUID venga letto dopo il pacchetto di spawn.
 - 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 
+
+- 2026-12-26 — Definito il layout del carro completo: due posti anteriori per guidatore e passeggero, due posti posteriori su panche contrapposte (uno di fronte all’altro), quattro giocatori totali; il mockup visivo è solo riferimento estetico e non rappresenta l’implementazione attuale.
