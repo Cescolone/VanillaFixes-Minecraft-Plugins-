@@ -92,6 +92,21 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che una freccia disattivata in config non sia più disponibile.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
+## Lupo Alfa
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Impostare temporaneamente `alpha-wolf.natural-spawn-chance: 1.0` su un server di test e usare `/vanillafixes reload`.
+- [ ] Far generare naturalmente un nuovo lupo e verificare che diventi Lupo Alfa.
+- [ ] Verificare che un lupo ottenuto con uovo, comando o allevamento non diventi alpha automaticamente.
+- [ ] Verificare scala circa 1,20 volte quella di un lupo normale.
+- [ ] Verificare nome visibile, 20 punti vita massimi e danno aumentato.
+- [ ] Far attaccare l’alpha a un bersaglio e verificare che i lupi selvatici vicini entro il raggio condividano il bersaglio.
+- [ ] Verificare che lupi addomesticati o seduti non vengano trascinati nel branco.
+- [ ] Riavviare il server o scaricare il chunk e verificare che l’alpha conservi ruolo e attributi.
+- [ ] Ripetere i casi principali da PlayStation Bedrock tramite Geyser.
+- [ ] Ripristinare la probabilità configurata e usare `/vanillafixes reload`.
+
 ## Pozioni Vanilla Plus
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
