@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.15.1
-- Ultima build del codice 0.15.0: riuscita nella run 155, artifact `VanillaFixes-f15f433247f8ea2de64691e3fc967154aeb3d1f9`
+- Ultima build del codice 0.15.1: riuscita nella run 163, artifact `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`
 - Stato: quindici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin da sviluppare: da scegliere; Pozioni Vanilla Plus completate e Real Wagon rimandato
@@ -494,7 +494,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.15.0 resta la run 155; la nuova build 0.15.1 è in corso dopo la correzione delle ricette in conflitto. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.15.1 è la run 163; l’artifact pubblicato è `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`. Include anche l’audit delle ricette delle Pozioni Vanilla Plus. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -560,5 +560,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione 0.14.0 compilata con successo nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f` pubblicato.
 - 2026-12-26 — Portal Convoy completato; Real Wagon resta rimandato.
 - 2026-12-26 — Prossimo plugin selezionato: Pozioni Vanilla Plus. Definita la scheda tecnica: due livelli, ricette, durate, versioni bevibili/splash/lingering e comportamento server-side di Isolamento e Silenzio.
-- 2026-12-26 — Implementate le Pozioni Vanilla Plus con ricette di brewing configurabili e compatibilità server-side Java/Geyser; versione 0.15.0 compilata con successo nella run 155.\n- 2026-12-26 — Rilevati i conflitti di Sugar e Rabbit’s Foot con ricette vanilla; sostituiti con Amethyst Shard ed Emerald e aggiornata la versione a 0.15.1.
+- 2026-12-26 — Implementate le Pozioni Vanilla Plus con ricette di brewing configurabili e compatibilità server-side Java/Geyser; versione 0.15.0 compilata con successo nella run 155.
+- 2026-12-26 — Rilevati i conflitti di Sugar e Rabbit’s Foot con ricette vanilla; sostituiti con Amethyst Shard ed Emerald e aggiornata la versione a 0.15.1. Build riuscita nella run 163, artifact `VanillaFixes-4359f0243cd0c0905b4c3a71f1adcca8a3cd5e61`.
 
