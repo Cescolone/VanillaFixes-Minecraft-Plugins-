@@ -93,6 +93,23 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
 ## Mount Sync
+## Leash Chain Physics
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Legare tre o più animali allo stesso giocatore.
+- [ ] Muoversi con il giocatore e verificare che gli animali seguano come carovana.
+- [ ] Verificare che gli animali mantengano una distanza ordinata senza teletrasporti.
+- [ ] Legare più entità a un recinto e verificare il comportamento della carovana.
+- [ ] Ripetere il test con una barca o chest boat collegata a un mob tramite Universal Better Towing.
+- [ ] Verificare che i passeggeri delle barche restino a bordo.
+- [ ] Provare collegamenti diretti tra entità e verificare che il follower segua il detentore.
+- [ ] Modificare desired-distance, pull-strength e max-pull-speed.
+- [ ] Usare /vanillafixes reload e verificare l’applicazione dei parametri.
+- [ ] Staccare manualmente un’entità e verificare che non venga più trascinata.
+- [ ] Scaricare e ricaricare il chunk con la carovana presente.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
 ## Minecart Coupling
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
