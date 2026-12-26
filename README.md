@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.18.0: riuscita nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d`; Mob Nests & Territories escluso
 - Stato: sedici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Village Guards; Mob Nests & Territories è rimandato per una revisione futura, Real Wagon rimandato
+- Prossimo plugin da scegliere: Village Guards e sistemi collegati rimandati, Mob Nests & Territories rimandato, Real Wagon rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -141,6 +141,7 @@ Controllo collisioni con le ricette vanilla:
 
 ## Funzionalità rimandate
 
+- Village Guards e sistemi collegati — Village Guards, Village Alarm, Guard Formations, Weapon Handoff, Player Villages, Village Caravans e Guard Transformations sono rimandati per una fase dedicata.
 - Mob Nests & Territories — il prototipo tecnico è conservato nella cronologia del repository, ma non viene caricato dal plugin attivo. Verrà ripreso più avanti con tane visibili, feedback chiaro al giocatore e composizioni miste di mob.
 - Real Wagon — resta nel backlog approvato, ma è rimandato.
 
@@ -512,7 +513,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Lupo Alfa.
 - [ ] Mob Nests & Territories (rimandato).
-- [~] Village Guards (prossimo).
+- [ ] Village Guards (rimandato).
 - [ ] Village Alarm.
 - [ ] Guard Formations.
 - [ ] Weapon Handoff.
@@ -596,4 +597,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
 - 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
 - 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener, sorgente e configurazione non vengono più inclusi nella build attiva, mentre il prototipo resta nella cronologia Git per una futura riscrittura. Versione 0.18.0 compilata con successo nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d` pubblicato. Prossimo plugin: Village Guards.
+- 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Whistle & Recall resta in forse.
 
