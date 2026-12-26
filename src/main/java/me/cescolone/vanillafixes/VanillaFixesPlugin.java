@@ -26,6 +26,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private MinecartCouplingListener minecartCouplingListener;
     private LeashChainPhysicsListener leashChainPhysicsListener;
     private DualMountListener dualMountListener;
+    private PortalConvoyListener portalConvoyListener;
     private LeashPersistenceListener leashPersistenceListener;
     private LeashRecoveryListener leashRecoveryListener;
     private FletchingTableListener fletchingTableListener;
@@ -50,6 +51,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(leashChainPhysicsListener, this);
         dualMountListener = new DualMountListener(this);
         getServer().getPluginManager().registerEvents(dualMountListener, this);
+        portalConvoyListener = new PortalConvoyListener(this);
+        getServer().getPluginManager().registerEvents(portalConvoyListener, this);
         leashPersistenceListener = new LeashPersistenceListener(this);
         getServer().getPluginManager().registerEvents(leashPersistenceListener, this);
         leashRecoveryListener = new LeashRecoveryListener(this);
@@ -106,6 +109,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (dualMountListener != null) {
             dualMountListener.reload();
+        }
+        if (portalConvoyListener != null) {
+            portalConvoyListener.reload();
         }
         if (leashPersistenceListener != null) {
             leashPersistenceListener.reload();
