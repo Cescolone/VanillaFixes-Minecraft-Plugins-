@@ -242,12 +242,12 @@ public final class MinecartCouplingListener implements Listener {
 
     private boolean isHoldingChain(Player player) {
         ItemStack item = player.getInventory().getItemInMainHand();
-        return item.getType() == Material.CHAIN && item.getAmount() > 0;
+        return item.getType() == Material.IRON_CHAIN && item.getAmount() > 0;
     }
 
     private boolean consumeChain(Player player) {
         ItemStack item = player.getInventory().getItemInMainHand();
-        if (item.getType() != Material.CHAIN || item.getAmount() <= 0) {
+        if (item.getType() != Material.IRON_CHAIN || item.getAmount() <= 0) {
             return false;
         }
 
@@ -261,7 +261,7 @@ public final class MinecartCouplingListener implements Listener {
 
     private void giveChains(Player player, int amount) {
         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(
-                new ItemStack(Material.CHAIN, amount)
+                new ItemStack(Material.IRON_CHAIN, amount)
         );
         for (ItemStack leftover : leftovers.values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), leftover);
