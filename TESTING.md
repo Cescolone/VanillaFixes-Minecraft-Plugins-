@@ -65,6 +65,21 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere il test da PlayStation Bedrock tramite Geyser.
 - [ ] Verificare che /vanillafixes reload applichi il messaggio aggiornato.
 
+## Leash Recovery
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Legare un animale a un recinto e staccarlo manualmente.
+- [ ] Verificare che venga restituito esattamente un guinzaglio nell'inventario.
+- [ ] Ripetere il test su un animale addomesticato.
+- [ ] Ripetere il test su una carovana con più animali legati, uno alla volta.
+- [ ] Riempire l'inventario e verificare che il guinzaglio cada ai piedi del giocatore senza sparire.
+- [ ] Provocare uno sgancio automatico per distanza e verificare che il guinzaglio cada a terra.
+- [ ] Verificare lo sgancio dopo logout del detentore e controllare che il guinzaglio non vada perso.
+- [ ] Verificare che un evento annullato da un altro plugin non generi un guinzaglio extra.
+- [ ] Modificare leash-recovery.enabled e usare /vanillafixes reload.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
