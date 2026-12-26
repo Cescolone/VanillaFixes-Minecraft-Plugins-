@@ -13,6 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.6.0
+- Ultima build CI: riuscita, run 56
 - Stato: sei MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo plugin dopo la fase codice: Whistle & Recall
@@ -260,7 +261,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente e Leash Recovery, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build riuscita è la run 56; l’artifact pubblicato è VanillaFixes-0261d7b21f0a32c3ec15709e0103d5a67a29e0d8. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente e Leash Recovery, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -304,5 +305,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Bundle intelligente.
 - 2026-12-26 — Rimossa la riparazione tramite smithing table dal backlog: l’incudine vanilla è già sufficiente.
 - 2026-12-26 — Implementato Leash Recovery con recupero nell’inventario del giocatore e drop sicuro per gli sganci automatici.
-- 2026-12-26 — Versione aggiornata a 0.6.0; build CI in attesa di verifica.
+- 2026-12-26 — Versione aggiornata a 0.6.0; build CI riuscita nella run 56 e artifact VanillaFixes-0261d7b21f0a32c3ec15709e0103d5a67a29e0d8 pubblicato.
 
