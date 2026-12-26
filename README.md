@@ -57,7 +57,9 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
 12. Real Wagon — cavalcature che trainano carri con casse, passeggeri e animali collegati. La base sarà una chest boat o un minecart per garantire il crossplay; il modello estetico potrà essere aggiunto dopo.
 
-### Village Guards
+### Village Guards — sistema completo
+
+Queste sette voci fanno parte di un unico sistema Village Guards e verranno sviluppate come moduli collegati, non come plugin separati.
 
 - Village Guards — villager armati che difendono il villaggio, mantenendo professione e commerci.
 - Village Alarm — la campana raduna le guardie e attiva la difesa.
@@ -505,13 +507,14 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Lupo Alfa.
 - [ ] Mob Nests & Territories (rimandato).
-- [ ] Village Guards (rimandato).
-- [ ] Village Alarm.
-- [ ] Guard Formations.
-- [ ] Weapon Handoff.
-- [ ] Player Villages.
-- [ ] Village Caravans.
-- [ ] Guard Transformations.
+- [ ] Village Guards — sistema completo (rimandato).
+  - [ ] Village Guards — guardie base.
+  - [ ] Village Alarm.
+  - [ ] Guard Formations.
+  - [ ] Weapon Handoff.
+  - [ ] Player Villages.
+  - [ ] Village Caravans.
+  - [ ] Guard Transformations.
 
 ## Documentazione di test
 
@@ -589,6 +592,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
 - 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
 - 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener, sorgente e configurazione non vengono più inclusi nella build attiva, mentre il prototipo resta nella cronologia Git per una futura riscrittura. Versione 0.18.0 compilata con successo nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d` pubblicato. Prossimo plugin: Village Guards.
-- 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere.
+- 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Registrati come moduli di un unico sistema, non come plugin separati.
 - 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 
