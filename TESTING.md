@@ -92,6 +92,25 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che una freccia disattivata in config non sia più disponibile.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
+## Leash Persistence
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Legare un animale a un giocatore o a un recinto.
+- [ ] Uscire dal server e rientrare.
+- [ ] Verificare che il legame venga ripristinato senza perdere il guinzaglio.
+- [ ] Riavviare il server con l’animale legato.
+- [ ] Verificare che il legame venga ripristinato dopo il riavvio.
+- [ ] Scaricare il chunk allontanandosi e ricaricarlo tornando indietro.
+- [ ] Verificare che il legame resti presente dopo il caricamento del chunk.
+- [ ] Ripetere il test con più animali legati allo stesso giocatore.
+- [ ] Ripetere il test con un guinzaglio collegato a un recinto.
+- [ ] Staccare manualmente un animale e verificare che la persistenza venga rimossa.
+- [ ] Verificare che Leash Recovery restituisca un solo guinzaglio dopo lo sgancio manuale.
+- [ ] Uccidere un animale legato e verificare che il record venga rimosso senza errori.
+- [ ] Modificare leash-persistence.enabled e usare /vanillafixes reload.
+- [ ] Ripetere i casi principali da PlayStation Bedrock tramite Geyser.
+
 ## Leash Recovery
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
