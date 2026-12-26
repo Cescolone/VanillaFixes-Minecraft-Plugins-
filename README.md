@@ -55,7 +55,7 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 8. Leash Chain Physics — più entità legate si muovono come una carovana.
 9. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
-12. Real Wagon — cavalcature che trainano carri con casse, passeggeri e animali collegati. La base sarà una chest boat o un minecart per garantire il crossplay; il modello estetico potrà essere aggiunto dopo.
+12. Real Wagon — carro vero separato da barche e chest boat: due mob trainanti affiancati opzionali, due posti davanti (guidatore + passeggero), quattro posti posteriori configurabili, due casse grandi e animali aggiuntivi collegabili. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
 
 ### Village Guards — sistema completo
 
@@ -134,21 +134,34 @@ Controllo collisioni con le ricette vanilla:
 - Bundle intelligente — raccoglie solo oggetti dello stesso tipo già presenti nel bundle.
 - Goat Horn di gruppo — il segnale viene ricevuto solo dai giocatori entro un raggio configurabile.
 
+## Funzionalità rimandate
+
+- Real Wagon — resta rimandato finché non sarà definita e testata la soluzione visiva crossplay.
+- Mob Nests & Territories — il prototipo tecnico è conservato nella cronologia Git, ma verrà ripreso più avanti con tane visibili, feedback chiaro al giocatore e composizioni miste di mob.
+- Village Guards e sistemi collegati — Village Guards, Village Alarm, Guard Formations, Weapon Handoff, Village Caravans e Guard Transformations sono da vedere dopo.
+
+Scheda tecnica approvata per Real Wagon:
+
+- due mob trainanti affiancati davanti, opzionali; con un solo trainante il carro resta utilizzabile;
+- due posti anteriori: guidatore e passeggero;
+- quattro posti posteriori, per sei passeggeri totali nella configurazione standard;
+- due casse grandi accessibili con inventario vanilla;
+- animali aggiuntivi collegabili alla carovana;
+- il guidatore controlla il trainante principale, mentre il secondo trainante segue sincronizzato;
+- il sistema sarà separato da Universal Better Towing e non userà chest boat come carro;
+- il modello dovrà essere visibile sia da Java sia da Bedrock tramite pack e mappatura dedicati.
+
 ## Elementi esclusi
 
 Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione esplicita:
 
 - Whistle & Recall — rimosso dal progetto.
 - Boat Stability — rimosso dal progetto: la vanilla copre il trasporto normale e non sono stati rilevati desync riproducibili che giustifichino un plugin dedicato.
-
-Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione esplicita:
-
-- Pozione del Magnetismo;
-- trapdoor sincronizzate;
-- Vanilla Encounters;
-- Pet Boarding, perché la meccanica vanilla permette già di far salire il mob spingendolo nella barca o nel carrello;
+- Pozione del Magnetismo.
+- trapdoor sincronizzate.
+- Vanilla Encounters.
+- Pet Boarding, perché la meccanica vanilla permette già di far salire il mob spingendolo nella barca o nel carrello.
 - riparazione di oggetti incantati tramite smithing table, perché gli oggetti incantati si possono già riparare con l’incudine vanilla.
-
 
 ## Funzionalità implementate
 
@@ -577,7 +590,7 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Dual Mount con secondo passeggero controllato e persistenza tramite Mount Sync; versione 0.13.0 compilata con successo nella run 132, artifact `VanillaFixes-3b45f6b1d92accc7d646c0c4fc7c700ba1a2d671` pubblicato.
 - 2026-12-26 — Corretto Dual Mount: il secondo giocatore può salire con la normale interazione a mano vuota; sneak non è più obbligatorio per default.
 - 2026-12-26 — Modifica Dual Mount compilata con successo nella run 138, artifact `VanillaFixes-019783de5ed0a095a3f9468e490cdc2c9d5272e6` pubblicato.
-- 2026-12-26 — Real Wagon rimandato: resta nel backlog approvato, ma verrà affrontato più avanti.
+- 2026-12-26 — Real Wagon rimandato: resta nel backlog approvato, ma verrà affrontato più avanti. Definita la scheda tecnica: due trainanti, due posti anteriori, quattro posteriori e due casse.
 - 2026-12-26 — Prossimo plugin selezionato: Portal Convoy.
 - 2026-12-26 — Implementato Portal Convoy con sincronizzazione di veicoli, passeggeri e mob legati attraverso i portali; versione 0.14.0 compilata con successo nella run 147, artifact `VanillaFixes-ae2028861ffa6131fd01907ac16be15e2ac7596f` pubblicato.
 - 2026-12-26 — Portal Convoy completato; Real Wagon resta rimandato.
