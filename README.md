@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.17.0: riuscita nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e`
 - Stato: diciassette MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Village Guards; Mob Nests & Territories, Lupo Alfa e Pozioni Vanilla Plus completati, Real Wagon rimandato
+- Prossimo plugin da sviluppare: revisione di Mob Nests & Territories; Village Guards resta dopo la revisione, Real Wagon rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -384,6 +384,9 @@ Comportamento attuale:
 
 Parametri principali: mob-nests-territories.enabled, natural-nest-chance, territory-radius, defend-radius, reinforcement-minimum, reinforcement-maximum, max-members, mob-types.
 
+Stato della funzionalità: il prototipo tecnico attuale non è ancora approvato come versione finale. La revisione prevista dovrà rendere la tana riconoscibile nel mondo con una struttura o un nucleo formato da blocchi vanilla, mostrare un feedback quando il giocatore entra nel territorio e usare composizioni miste di mob invece di generare solo lo stesso tipo del membro iniziale.
+
+
 ### Lupo Alfa
 
 Lupo Alfa aggiunge una variante rara dei lupi vanilla senza creare una nuova entità client-side.
@@ -465,7 +468,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Lupo Alfa | 5 | Implementata, pronta al test | Da testare | Da testare |
-| Mob Nests & Territories | 5 | Implementata, pronta al test | Da testare | Da testare |
+| Mob Nests & Territories | 5 | Prototipo tecnico in revisione, non pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -528,8 +531,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 ### Fase 5 — Sistemi complessi
 
 - [x] Lupo Alfa.
-- [x] Mob Nests & Territories.
-- [~] Village Guards (prossimo).
+- [~] Mob Nests & Territories (da ridisegnare).
+- [ ] Village Guards.
 - [ ] Village Alarm.
 - [ ] Guard Formations.
 - [ ] Weapon Handoff.
@@ -611,5 +614,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Lupo Alfa: variante naturale rara con scala 1.20, 20 HP, 6 danni e condivisione del bersaglio tra lupi selvatici vicini; versione 0.16.0 compilata con successo nella run 169, artifact `VanillaFixes-a4aa00a47361f420f8a120aba58e8cbbd94d02b1` pubblicato.
 - 2026-12-26 — Lupo Alfa completato e pronto per il test; prossimo plugin selezionato: Mob Nests & Territories.
 - 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
-- 2026-12-26 — Mob Nests & Territories completato e pronto per il test; prossimo plugin selezionato: Village Guards.
+- 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
 
