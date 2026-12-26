@@ -93,6 +93,23 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
 ## Mount Sync
+## Portal Convoy
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Legare uno o più animali al giocatore.
+- [ ] Mettere un giocatore in una barca o chest boat con passeggeri.
+- [ ] Attraversare un portale Nether con veicolo, passeggeri e mob legati.
+- [ ] Verificare che il veicolo e i passeggeri già trasferiti non vengano duplicati.
+- [ ] Verificare che i mob legati rimasti nel mondo di origine vengano trasferiti.
+- [ ] Ripetere il test con una cavalcatura e un secondo giocatore tramite Dual Mount.
+- [ ] Verificare che i legami dei guinzagli restino attivi dopo il passaggio.
+- [ ] Ripetere il test con un portale End.
+- [ ] Provare più entità legate nello stesso convoglio.
+- [ ] Verificare il comportamento quando un plugin o un evento annulla il passaggio.
+- [ ] Modificare portal-convoy.enabled o max-companions e usare /vanillafixes reload.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
 ## Dual Mount
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
