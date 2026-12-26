@@ -256,7 +256,7 @@ vanilla-plus-potions:
   potions:
     haste:
       enabled: true
-      ingredient: SUGAR
+      ingredient: AMETHYST_SHARD
       level-1-duration-ticks: 3600
       level-2-duration-ticks: 1800
 
@@ -274,6 +274,6 @@ vanilla-plus-potions:
 
     luck:
       enabled: true
-      ingredient: RABBIT_FOOT
+      ingredient: EMERALD
       level-1-duration-ticks: 3600
       level-2-duration-ticks: 1800
