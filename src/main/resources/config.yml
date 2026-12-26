@@ -205,3 +205,12 @@ universal-better-towing:
 # Gli smontaggi volontari rimuovono il rapporto salvato.
 mount-sync:
   enabled: true
+# Minecart Coupling
+# Usa una chain sul primo e sul secondo carrello per creare un convoglio.
+# Shift + click con una chain scollega tutti i collegamenti del carrello cliccato.
+minecart-coupling:
+  enabled: true
+  desired-distance: 1.6
+  pull-strength: 0.08
+  max-pull-speed: 0.65
+  tick-period: 1
