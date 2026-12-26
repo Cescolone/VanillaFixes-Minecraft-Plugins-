@@ -16,7 +16,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Ultima build del codice 0.13.0: riuscita nella run 138, artifact `VanillaFixes-019783de5ed0a095a3f9468e490cdc2c9d5272e6`
 - Stato: tredici MVP implementati e pronti per il test
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo plugin da sviluppare: Real Wagon
+- Prossimo plugin da sviluppare: da confermare; Real Wagon è rimandato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -396,7 +396,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Minecart Coupling.
 - [x] Leash Chain Physics.
 - [x] Dual Mount.
-- [ ] Real Wagon.
+- [ ] Real Wagon (rimandato).
 
 ### Fase 5 — Sistemi complessi
 
@@ -473,5 +473,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Dual Mount con secondo passeggero controllato e persistenza tramite Mount Sync; versione 0.13.0 compilata con successo nella run 132, artifact `VanillaFixes-3b45f6b1d92accc7d646c0c4fc7c700ba1a2d671` pubblicato.
 - 2026-12-26 — Corretto Dual Mount: il secondo giocatore può salire con la normale interazione a mano vuota; sneak non è più obbligatorio per default.
 - 2026-12-26 — Modifica Dual Mount compilata con successo nella run 138, artifact `VanillaFixes-019783de5ed0a095a3f9468e490cdc2c9d5272e6` pubblicato.
-- 2026-12-26 — Prossimo plugin selezionato: Real Wagon.
+- 2026-12-26 — Real Wagon rimandato: resta nel backlog approvato, ma verrà affrontato più avanti.
 
