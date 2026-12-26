@@ -136,3 +136,10 @@ goat-horn-group:
   volume: 2.0
   pitch: 1.0
   cooldown-ticks: 140
+
+  
+# Doppie porte e cancelli sincronizzati
+# Sincronizza blocchi dello stesso tipo adiacenti dopo l'interazione del giocatore.
+double-doors-gates:
+  enabled: true
+  delay-ticks: 1
