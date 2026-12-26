@@ -617,7 +617,7 @@ public final class VanillaPlusPotionListener implements Listener {
         HASTE(
                 "haste",
                 "Pozione della Fretta",
-                Material.SUGAR,
+                Material.AMETHYST_SHARD,
                 PotionEffectType.HASTE,
                 Color.fromRGB(255, 220, 80),
                 3600,
@@ -644,7 +644,7 @@ public final class VanillaPlusPotionListener implements Listener {
         LUCK(
                 "luck",
                 "Pozione della Fortuna migliorata",
-                Material.RABBIT_FOOT,
+                Material.EMERALD,
                 PotionEffectType.LUCK,
                 Color.fromRGB(100, 220, 100),
                 3600,
