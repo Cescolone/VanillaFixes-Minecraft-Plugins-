@@ -506,13 +506,13 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Lupo Alfa.
 - [ ] Mob Nests & Territories (rimandato).
-- [ ] Village Guards — sistema completo (rimandato).
-  - [ ] Village Guards — guardie base.
-  - [ ] Village Alarm.
-  - [ ] Guard Formations.
-  - [ ] Weapon Handoff.
-  - [ ] Village Caravans.
-  - [ ] Guard Transformations.
+- [ ] Village Guards — sistema completo (da vedere dopo).
+  - [ ] Village Guards — guardie base (da vedere dopo).
+  - [ ] Village Alarm (da vedere dopo).
+  - [ ] Guard Formations (da vedere dopo).
+  - [ ] Weapon Handoff (da vedere dopo).
+  - [ ] Village Caravans (da vedere dopo).
+  - [ ] Guard Transformations (da vedere dopo).
 
 ## Documentazione di test
 
@@ -590,6 +590,6 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Implementato Mob Nests & Territories con marker invisibili persistenti, rinforzi configurabili e condivisione dei bersagli; versione 0.17.0 compilata con successo nella run 175, artifact `VanillaFixes-d750ef98c2776704468676ed33bd18daf494322e` pubblicato.
 - 2026-12-26 — Revisione richiesta per Mob Nests & Territories: il marker invisibile non rende la tana riconoscibile e i rinforzi dello stesso tipo non danno una composizione di branco soddisfacente. Il prototipo non è considerato pronto al test e Village Guards viene rimandato.
 - 2026-12-26 — Mob Nests & Territories rimosso dal plugin attivo e rimandato: listener, sorgente e configurazione non vengono più inclusi nella build attiva, mentre il prototipo resta nella cronologia Git per una futura riscrittura. Versione 0.18.0 compilata con successo nella run 184, artifact `VanillaFixes-b730e7f3be1e3383fd797820383c5882e1307f5d` pubblicato. Prossimo plugin: Village Guards.
-- 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Registrati come moduli di un unico sistema, non come plugin separati. Player Villages escluso dal progetto.
+- 2026-12-26 — Village Guards e i sistemi collegati rimandati per una fase futura più calma; prossimo plugin da scegliere. Registrati come moduli di un unico sistema, non come plugin separati. Player Villages escluso dal progetto. Tutti i sei moduli sono stati classificati come da vedere dopo.
 - 2026-12-26 — Whistle & Recall e Boat Stability rimossi definitivamente dal progetto e aggiunti agli elementi esclusi.
 
