@@ -92,20 +92,9 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che una freccia disattivata in config non sia più disponibile.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
-## Mob Nests & Territories
+## Mob Nests & Territories — rimandato
 
-Da Java Edition e da Bedrock tramite PlayStation/Geyser:
-
-- [ ] Impostare temporaneamente `mob-nests-territories.natural-nest-chance: 1.0` su un server di test e usare `/vanillafixes reload`.
-- [ ] Far generare naturalmente uno Zombie, Skeleton o Spider e verificare la creazione della tana.
-- [ ] Verificare la presenza del gruppo iniziale con rinforzi e il limite configurato di membri.
-- [ ] Verificare che il centro della tana non sia visibile come blocco o modello custom.
-- [ ] Far agganciare un giocatore o un bersaglio a un membro e verificare che gli altri membri condividano il bersaglio.
-- [ ] Verificare che un mob configurato generato naturalmente vicino a una tana possa unirsi al territorio.
-- [ ] Modificare raggio, rinforzi, limite o tipi di mob in config.yml e usare `/vanillafixes reload`.
-- [ ] Scaricare e ricaricare il chunk o riavviare il server; verificare che marker e membri conservino il legame.
-- [ ] Ripetere i casi principali da PlayStation Bedrock tramite Geyser.
-- [ ] Ripristinare la probabilità configurata e usare `/vanillafixes reload`.
+Non testare questa funzione nella build attiva: il prototipo è stato escluso dal caricamento del plugin e verrà riscritto più avanti con tane visibili e composizioni miste.
 
 ## Lupo Alfa
 
