@@ -4,3 +4,14 @@ main: me.cescolone.vanillafixes.VanillaFixesPlugin
 api-version: '26.3'
 author: Cescolone
 description: Vanilla quality-of-life fixes and improvements with Geyser/Bedrock compatibility in mind.
+
+commands:
+  vanillafixes:
+    description: Gestisce e ricarica VanillaFixes
+    usage: /vanillafixes reload
+    permission: vanillafixes.admin
+
+permissions:
+  vanillafixes.admin:
+    description: Permette di ricaricare la configurazione di VanillaFixes
+    default: op
