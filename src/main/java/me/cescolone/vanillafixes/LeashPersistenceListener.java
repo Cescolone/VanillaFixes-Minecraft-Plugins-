@@ -7,7 +7,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LeashHitch;
-import org.bukkit.entity.Leashable;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -177,7 +177,7 @@ public final class LeashPersistenceListener implements Listener {
     private void captureForPlayer(UUID playerUuid) {
         for (World world : Bukkit.getWorlds()) {
             for (Entity entity : world.getEntities()) {
-                if (!(entity instanceof Leashable leashable) || !leashable.isLeashed()) {
+                if (!(entity instanceof LivingEntity leashable) || !leashable.isLeashed()) {
                     continue;
                 }
 
