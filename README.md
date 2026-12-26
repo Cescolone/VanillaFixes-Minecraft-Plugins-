@@ -55,7 +55,7 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 8. Leash Chain Physics — più entità legate si muovono come una carovana.
 9. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
-12. Real Wagon — carro vero separato da barche e chest boat: due mob trainanti affiancati opzionali, due posti davanti (guidatore + passeggero), quattro posti posteriori configurabili, due casse grandi e animali aggiuntivi collegabili. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
+12. Real Wagon — carro vero separato da barche e chest boat: due mob trainanti affiancati opzionali, due posti davanti (guidatore + passeggero), quattro posti posteriori configurabili, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
 
 ### Village Guards — sistema completo
 
@@ -146,7 +146,7 @@ Scheda tecnica approvata per Real Wagon:
 - due posti anteriori: guidatore e passeggero;
 - quattro posti posteriori, per sei passeggeri totali nella configurazione standard;
 - due casse grandi accessibili con inventario vanilla;
-- animali aggiuntivi collegabili alla carovana;
+- animali aggiuntivi opzionali collegabili al gancio posteriore, formando una carovana dietro al carro;
 - il guidatore controlla il trainante principale, mentre il secondo trainante segue sincronizzato;
 - il sistema sarà separato da Universal Better Towing e non userà chest boat come carro;
 - il modello dovrà essere visibile sia da Java sia da Bedrock tramite pack e mappatura dedicati.
