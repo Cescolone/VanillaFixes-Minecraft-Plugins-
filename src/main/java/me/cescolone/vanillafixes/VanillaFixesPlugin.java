@@ -24,6 +24,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private UniversalBetterTowingListener universalBetterTowingListener;
     private MountSyncListener mountSyncListener;
     private MinecartCouplingListener minecartCouplingListener;
+    private LeashChainPhysicsListener leashChainPhysicsListener;
     private LeashPersistenceListener leashPersistenceListener;
     private LeashRecoveryListener leashRecoveryListener;
     private FletchingTableListener fletchingTableListener;
@@ -44,6 +45,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(mountSyncListener, this);
         minecartCouplingListener = new MinecartCouplingListener(this);
         getServer().getPluginManager().registerEvents(minecartCouplingListener, this);
+        leashChainPhysicsListener = new LeashChainPhysicsListener(this);
+        getServer().getPluginManager().registerEvents(leashChainPhysicsListener, this);
         leashPersistenceListener = new LeashPersistenceListener(this);
         getServer().getPluginManager().registerEvents(leashPersistenceListener, this);
         leashRecoveryListener = new LeashRecoveryListener(this);
@@ -56,6 +59,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (leashChainPhysicsListener != null) {
+            leashChainPhysicsListener.shutdown();
+        }
         if (minecartCouplingListener != null) {
             minecartCouplingListener.shutdown();
         }
@@ -91,6 +97,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (minecartCouplingListener != null) {
             minecartCouplingListener.reload();
+        }
+        if (leashChainPhysicsListener != null) {
+            leashChainPhysicsListener.reload();
         }
         if (leashPersistenceListener != null) {
             leashPersistenceListener.reload();
