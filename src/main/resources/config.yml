@@ -230,3 +230,8 @@ dual-mount:
   require-sneak: false
   max-passengers: 2
   max-distance: 4.0
+# Portal Convoy
+# Veicoli, passeggeri e mob legati seguono insieme il passaggio attraverso i portali.
+portal-convoy:
+  enabled: true
+  max-companions: 64
