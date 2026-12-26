@@ -235,3 +235,45 @@ dual-mount:
 portal-convoy:
   enabled: true
   max-companions: 64
+
+
+# Vanilla Plus - Pozioni custom
+# Tutte le durate sono in tick: 20 tick = 1 secondo.
+# Le ricette usano Awkward Potion, glowstone, redstone, gunpowder e dragon's breath
+# come descritto nel README.
+vanilla-plus-potions:
+  enabled: true
+  custom-effect-scan-period-ticks: 10
+
+  isolation:
+    radius-level-1: 8.0
+    radius-level-2: 16.0
+
+  silence:
+    radius-level-1: 8.0
+    radius-level-2: 16.0
+
+  potions:
+    haste:
+      enabled: true
+      ingredient: SUGAR
+      level-1-duration-ticks: 3600
+      level-2-duration-ticks: 1800
+
+    isolation:
+      enabled: true
+      ingredient: OBSIDIAN
+      level-1-duration-ticks: 3600
+      level-2-duration-ticks: 1800
+
+    silence:
+      enabled: true
+      ingredient: ECHO_SHARD
+      level-1-duration-ticks: 3600
+      level-2-duration-ticks: 1800
+
+    luck:
+      enabled: true
+      ingredient: RABBIT_FOOT
+      level-1-duration-ticks: 3600
+      level-2-duration-ticks: 1800
