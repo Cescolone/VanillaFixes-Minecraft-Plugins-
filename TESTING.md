@@ -33,6 +33,16 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Verificare che un effetto di rigenerazione più forte non venga sostituito.
 - [ ] Verificare il comportamento da PlayStation Bedrock tramite Geyser.
 
+## Goat Horn di gruppo
+
+- [ ] Usare un Goat Horn da Java.
+- [ ] Verificare che il suono arrivi al giocatore che lo usa.
+- [ ] Verificare che un giocatore entro il raggio configurato senta il suono.
+- [ ] Verificare che un giocatore oltre il raggio non senta il suono.
+- [ ] Verificare il cooldown del corno.
+- [ ] Ripetere il test da PlayStation Bedrock tramite Geyser.
+- [ ] Verificare che /vanillafixes reload applichi un nuovo raggio e cooldown.
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
