@@ -413,7 +413,8 @@ La parte base dell’Allay resta vanilla. Il plugin aggiunge il trasporto esplic
 - [ ] Verificare che l’Allay trasferisca progressivamente tutti gli stack, uno per viaggio, senza saltare i materiali diversi.
 - [ ] Verificare che l’Allay segua il pathfinding senza teleport e che la sorgente venga svuotata progressivamente.
 - [ ] Verificare che il contenuto venga inserito nella chest di destinazione e che l’Allay torni alla sorgente.
-- [ ] Usare una Copper Chest doppia come B e verificare che il Copper Golem possa poi smistare gli oggetti nelle chest del magazzino.
+- [ ] Usare come B una chest normale, doppia, Trapped Chest, Barrel o Copper Chest e verificare che il trasferimento funzioni in tutti i casi.
+- [ ] Se B è una Copper Chest, verificare che il Copper Golem possa poi smistare gli oggetti nelle chest del magazzino.
 - [ ] Verificare che una sorgente vuota faccia restare l’Allay in attesa.
 - [ ] Aggiungere nuovi oggetti alla sorgente e verificare che l’Allay riparta automaticamente.
 - [ ] Riempire la destinazione e verificare che l’Allay si fermi senza perdere o duplicare il carico, poi riparta liberando spazio.
