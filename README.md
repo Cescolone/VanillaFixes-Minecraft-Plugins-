@@ -104,6 +104,19 @@ Questi moduli migliorano mob vanilla già presenti senza creare nuove entità, n
 
 Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e interazioni vanilla, così da restare compatibili con Java e Bedrock su PlayStation tramite Geyser.
 
+#### Altri mob sottoutilizzati — approvati
+
+Questi moduli sono stati approvati come seconda serie di miglioramenti ai mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
+
+- **Bat Echolocation** — i pipistrelli emettono impulsi sonori e particelle che aiutano a trovare grotte, uscite naturali o strutture sotterranee, senza mostrare minerali attraverso i muri.
+- **Pufferfish Sentinels** — un pufferfish in un acquario o canale si gonfia quando rileva giocatori o mob ostili e può attivare un segnale d’allarme vanilla.
+- **Polar Bear Families e cavalcatura adulta** — gli orsi polari cacciano salmoni, si spostano in famiglia e difendono i cuccioli; un orso adulto può essere addomesticato con pesce crudo, montato con una sella e guidato server-side. La guida WASD dovrà superare un prototipo Java + PlayStation prima di essere dichiarata completata.
+- **Rabbit Burrows** — i conigli usano piccole tane naturali, scappano verso di esse e possono creare colonie visibili nei biomi adatti.
+- **Guardian Ecosystem** — guardian ed elder guardian pattugliano davvero monumenti e aree marine, invece di restare legati quasi esclusivamente allo spawn casuale.
+- **Stray Hunter Behavior** — gli stray sfruttano neve e distanza, rallentano le prede e difendono i biomi ghiacciati come veri predatori.
+
+Per il Polar Bear non verrà creato un sistema generico di mob cavalcabili: la funzione sarà specifica dell’orso, integrata con famiglia, difesa, persistenza, sella e compatibilità Geyser.
+
 #### Crossplay PlayStation
 
 - **Bedrock Action Layer** — controlli nativi Bedrock solo quando servono per le nostre meccaniche: scelta del sedile, trainante, aggancio, cassa o orientamento della slab. Non sarà un menu generico per tutto il server.
@@ -589,6 +602,12 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Strider Convoy | 8 | Approvata, da definire | Da testare | Da testare |
 | Bee Pollination | 8 | Approvata, da definire | Da testare | Da testare |
 | Armadillo Alarm | 8 | Approvata, da definire | Da testare | Da testare |
+| Bat Echolocation | 8 | Approvata, da definire | Da testare | Da testare |
+| Pufferfish Sentinels | 8 | Approvata, da definire | Da testare | Da testare |
+| Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
+| Rabbit Burrows | 8 | Approvata, da definire | Da testare | Da testare |
+| Guardian Ecosystem | 8 | Approvata, da definire | Da testare | Da testare |
+| Stray Hunter Behavior | 8 | Approvata, da definire | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -695,6 +714,13 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
 
 ### Fase 8 — Miglioramenti mob vanilla
+
+- [x] Approvare Bat Echolocation.
+- [x] Approvare Pufferfish Sentinels.
+- [x] Approvare Polar Bear Families e cavalcatura adulta.
+- [x] Approvare Rabbit Burrows.
+- [x] Approvare Guardian Ecosystem.
+- [x] Approvare Stray Hunter Behavior.
 
 - [x] Approvare Dolphin Navigator.
 - [x] Approvare Strider Convoy.
@@ -803,3 +829,4 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Aggiunta una sezione sperimentale per studiare la possibilità di rendere Nether, End o dimensioni custom oltre Y=256 realmente giocabili da Bedrock su PlayStation; non è una funzione implementata e richiederà un prototipo/fork Geyser separato.
 - 2026-12-27 — Approvate nuove direzioni per costruzione, veicoli e crossplay: Canali e chiuse navigabili, Ormeggi e ancore, Stazioni di carico Real Wagon, Build Suite completa, Bedrock Action Layer, Crossplay Compatibility Probe e Fallback automatico Bedrock. Tutte restano da definire e implementare.
 - 2026-12-27 — Approvati quattro miglioramenti per mob vanilla esistenti: Dolphin Navigator, Strider Convoy, Bee Pollination e Armadillo Alarm. Restano da definire e implementare, senza nuove entità o modelli.
+- 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Bat Echolocation, Pufferfish Sentinels, Polar Bear Families con cavalcatura adulta, Rabbit Burrows, Guardian Ecosystem e Stray Hunter Behavior. La cavalcatura dell’orso richiederà un prototipo di guida Java + PlayStation.
