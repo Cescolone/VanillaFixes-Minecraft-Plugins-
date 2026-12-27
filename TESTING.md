@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Dolphin Navigator, Bee Pollination e Bat Echolocation sono pronti per il test pratico. La build 0.22.0 è riuscita nella run 235; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear Families sono pronti per il test pratico. La build 0.23.0 è riuscita nella run 244; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -335,6 +335,25 @@ Dolphin Navigator, Bee Pollination e Bat Echolocation sono pronti per il test pr
 - [ ] Verificare che suono e actionbar corrispondano al colore del segnale.
 - [ ] Verificare che nessun segnale mostri minerali attraverso i muri.
 
+
+
+### Polar Bear Families
+
+- [ ] Preparare un orso polare adulto e un cucciolo in un ambiente di test.
+- [ ] Verificare che il cucciolo non possa essere addomesticato o cavalcato.
+- [ ] Dare tre pesci crudi configurati all'orso adulto e verificare il progresso dell'addomesticamento.
+- [ ] Verificare che l'orso addomesticato conservi proprietario e nome dopo chunk unload e riavvio.
+- [ ] Equipaggiare una sella e verificare che venga consumata una sola volta.
+- [ ] Salire con la mano vuota e verificare il messaggio quando manca la sella.
+- [ ] Guidare l'orso con WASD e salto da Java Edition.
+- [ ] Verificare movimento, rotazione e salto da Bedrock/PlayStation tramite Geyser.
+- [ ] Verificare che un giocatore non proprietario non possa montare l'orso.
+- [ ] Verificare che il proprietario possa scendere con il comando di discesa vanilla.
+- [ ] Posizionare un cucciolo vicino ad adulti selvatici e verificare che gli adulti restino nella famiglia.
+- [ ] Attaccare un cucciolo e verificare la reazione difensiva degli adulti vicini.
+- [ ] Verificare che gli orsi selvatici possano inseguire salmoni entro il raggio configurato.
+- [ ] Verificare che un orso addomesticato non attacchi giocatori come un orso selvatico.
+- [ ] Verificare che il sistema non richieda mod o resource pack e ripetere i casi principali su PlayStation.
 
 ## Criterio di completamento
 
