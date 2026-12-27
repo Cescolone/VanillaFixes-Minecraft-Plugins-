@@ -93,6 +93,17 @@ Queste idee sono approvate come nuove direzioni del progetto. Non sono ancora im
 - **Build Suite completa** — estensione della ricerca sulle vertical slabs con quarter-block, angoli, colonne, travi e mezze pareti orientabili.
 - La suite dovrà usare forme e materiali coerenti con la vanilla, mantenere collisioni e selezione corrette e prevedere una rappresentazione Java e Bedrock separata quando necessaria.
 
+#### Miglioramenti mob esistenti
+
+Questi moduli migliorano mob vanilla già presenti senza creare nuove entità, nuovi modelli o statistiche artificiali. Sono approvati come backlog, ma non ancora implementati né pronti al test.
+
+- **Dolphin Navigator** — estende il comportamento vanilla del delfino: quando accompagna un giocatore su una barca o un convoglio, guida verso relitti, rovine oceaniche o tesori, segnala la direzione con salti e può riportare il gruppo al punto di partenza.
+- **Strider Convoy** — crea carovane di strider nel Nether: uno strider principale viene guidato dal giocatore, gli altri mantengono la formazione sui laghi di lava e il sistema si integra con Portal Convoy e Leash Chain Physics.
+- **Bee Pollination** — le api riconoscono campi e giardini costruiti dai giocatori, distribuiscono il polline tra fiori e coltivazioni e migliorano la produzione degli alveari in base alla varietà e alla distanza dei fiori.
+- **Armadillo Alarm** — gli armadilli rilevano minacce e mob undead vicini, si arrotolano e propagano una reazione tra gli esemplari vicini, diventando un allarme naturale per recinti, campi e ingressi senza essere trasformati in guardie artificiali.
+
+Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e interazioni vanilla, così da restare compatibili con Java e Bedrock su PlayStation tramite Geyser.
+
 #### Crossplay PlayStation
 
 - **Bedrock Action Layer** — controlli nativi Bedrock solo quando servono per le nostre meccaniche: scelta del sedile, trainante, aggancio, cassa o orientamento della slab. Non sarà un menu generico per tutto il server.
@@ -574,6 +585,10 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bedrock Action Layer | 7 | Approvata, da definire | Da testare | Da testare |
 | Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
+| Dolphin Navigator | 8 | Approvata, da definire | Da testare | Da testare |
+| Strider Convoy | 8 | Approvata, da definire | Da testare | Da testare |
+| Bee Pollination | 8 | Approvata, da definire | Da testare | Da testare |
+| Armadillo Alarm | 8 | Approvata, da definire | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -679,6 +694,18 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Implementare un modulo alla volta con build riuscita.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
 
+### Fase 8 — Miglioramenti mob vanilla
+
+- [x] Approvare Dolphin Navigator.
+- [x] Approvare Strider Convoy.
+- [x] Approvare Bee Pollination.
+- [x] Approvare Armadillo Alarm.
+- [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
+- [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
+- [ ] Implementare un modulo alla volta senza creare nuove entità.
+- [ ] Verificare chunk unload, riavvio, portali, veicoli e convogli.
+- [ ] Eseguire test Java e PlayStation tramite Geyser.
+
 ## Documentazione di test
 
 La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.1 è la run 206; l’artifact pubblicato è `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17947259397/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
@@ -775,3 +802,4 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Approvata la nuova area Attività Vanilla Profonde: tiro con l’arco, addestramento delle guardie, gare con cavalli e carri, percorsi di esplorazione con mappe, fiere e mercati temporanei nei villaggi. Tutti i moduli restano da definire e implementare.
 - 2026-12-27 — Aggiunta una sezione sperimentale per studiare la possibilità di rendere Nether, End o dimensioni custom oltre Y=256 realmente giocabili da Bedrock su PlayStation; non è una funzione implementata e richiederà un prototipo/fork Geyser separato.
 - 2026-12-27 — Approvate nuove direzioni per costruzione, veicoli e crossplay: Canali e chiuse navigabili, Ormeggi e ancore, Stazioni di carico Real Wagon, Build Suite completa, Bedrock Action Layer, Crossplay Compatibility Probe e Fallback automatico Bedrock. Tutte restano da definire e implementare.
+- 2026-12-27 — Approvati quattro miglioramenti per mob vanilla esistenti: Dolphin Navigator, Strider Convoy, Bee Pollination e Armadillo Alarm. Restano da definire e implementare, senza nuove entità o modelli.
