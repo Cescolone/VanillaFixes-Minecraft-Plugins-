@@ -271,6 +271,20 @@ alpha-wolf:
 
 
 
+# Bat Echolocation
+# I segnali sono particelle vanilla colorate, visibili senza resource pack.
+bat-echolocation:
+  enabled: true
+  activation-radius: 24.0
+  scan-period-ticks: 20
+  signal-cooldown-ticks: 100
+  structure-search-radius-chunks: 8
+  cave-search-radius: 12.0
+  detect-caves: true
+  detect-exits: true
+  detect-structures: true
+
+
 # Bee Pollination
 # Un impulso viene applicato quando un'ape torna con polline e trova coltivazioni o sapling vicini.
 bee-pollination:

@@ -35,6 +35,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private AlphaWolfListener alphaWolfListener;
     private DolphinNavigatorListener dolphinNavigatorListener;
     private BeePollinationListener beePollinationListener;
+    private BatEcholocationListener batEcholocationListener;
     private RealWagonPrototypeManager realWagonPrototypeManager;
     private RealWagonPrototypeListener realWagonPrototypeListener;
 
@@ -77,6 +78,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(dolphinNavigatorListener, this);
         beePollinationListener = new BeePollinationListener(this);
         getServer().getPluginManager().registerEvents(beePollinationListener, this);
+        batEcholocationListener = new BatEcholocationListener(this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -103,6 +105,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (beePollinationListener != null) {
             beePollinationListener.shutdown();
+        }
+        if (batEcholocationListener != null) {
+            batEcholocationListener.shutdown();
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.shutdown();
@@ -163,6 +168,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (beePollinationListener != null) {
             beePollinationListener.reload();
+        }
+        if (batEcholocationListener != null) {
+            batEcholocationListener.reload();
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.reload();

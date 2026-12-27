@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Bat Echolocation è ancora da implementare. Dolphin Navigator è pronto per il test; Bee Pollination è in verifica CI.
+Dolphin Navigator e Bee Pollination sono pronti per il test. Bat Echolocation è in verifica CI.
 
 ### Dolphin Navigator
 
@@ -328,10 +328,12 @@ Bat Echolocation è ancora da implementare. Dolphin Navigator è pronto per il t
 
 ### Bat Echolocation
 
+- [ ] Installare la build con bat-echolocation.enabled attivo e verificare che il plugin si avvii senza errori.
 - [ ] Verificare il segnale blu per grotta o grande cavità.
 - [ ] Verificare il segnale verde per uscita naturale o superficie raggiungibile.
 - [ ] Verificare il segnale viola per struttura o punto d’interesse sotterraneo.
-- [ ] Controllare che i segnali siano visibili anche su PlayStation tramite Geyser.
+- [ ] Controllare che i segnali DUST colorati siano visibili anche su PlayStation tramite Geyser.
+- [ ] Verificare che suono e actionbar corrispondano al colore del segnale.
 - [ ] Verificare che nessun segnale mostri minerali attraverso i muri.
 
 
