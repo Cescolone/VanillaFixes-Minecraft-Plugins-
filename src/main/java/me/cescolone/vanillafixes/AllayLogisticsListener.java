@@ -766,6 +766,7 @@ public final class AllayLogisticsListener implements Listener {
     private void removeStation(String key) {
         stations.remove(key);
         routes.remove(key);
+        portalCache.remove(key);
 
         Iterator<Map.Entry<String, Route>> iterator = routes.entrySet().iterator();
         while (iterator.hasNext()) {
@@ -808,6 +809,7 @@ public final class AllayLogisticsListener implements Listener {
     private void loadState() {
         stations.clear();
         routes.clear();
+        portalCache.clear();
 
         File file = new File(plugin.getDataFolder(), FILE_NAME);
         if (!file.isFile()) {
