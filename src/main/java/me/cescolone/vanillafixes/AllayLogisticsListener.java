@@ -579,14 +579,96 @@ public final class AllayLogisticsListener implements Listener {
     }
 
     private boolean canLink(Station source, Station destination) {
-        if (source.location() == null || destination.location() == null) {
+        Location sourceLocation = source.location();
+        Location destinationLocation = destination.location();
+        if (sourceLocation == null || destinationLocation == null) {
             return false;
         }
-        if (source.location().getWorld() != destination.location().getWorld()) {
+
+        if (sourceLocation.getWorld() == destinationLocation.getWorld()) {
+            double distance = sourceLocation.distance(destinationLocation);
+            return distance <= maxRouteDistance && distance <= absoluteRouteDistanceLimit;
+        }
+
+        if (!isNetherPair(sourceLocation.getWorld(), destinationLocation.getWorld())) {
             return false;
         }
-        double distance = source.location().distance(destination.location());
-        return distance <= maxRouteDistance && distance <= absoluteRouteDistanceLimit;
+
+        return nearbyNetherPortal(source) != null
+                && nearbyNetherPortal(destination) != null;
+    }
+
+    private boolean isCrossWorldRoute(Route route) {
+        Station source = stations.get(route.source());
+        Station destination = stations.get(route.destination());
+        return source != null
+                && destination != null
+                && source.location() != null
+                && destination.location() != null
+                && source.location().getWorld() != destination.location().getWorld();
+    }
+
+    private boolean isNetherPair(World first, World second) {
+        return (first.getEnvironment() == World.Environment.NETHER
+                && second.getEnvironment() == World.Environment.NORMAL)
+                || (first.getEnvironment() == World.Environment.NORMAL
+                && second.getEnvironment() == World.Environment.NETHER);
+    }
+
+    private Location nearbyNetherPortal(Station station) {
+        if (station == null || station.location() == null) {
+            return null;
+        }
+
+        Location cached = portalCache.get(station.key());
+        if (isNetherPortal(cached)) {
+            return cached;
+        }
+
+        Location base = station.location();
+        World world = base.getWorld();
+        int radius = (int) Math.ceil(portalSearchRadius);
+        int centerX = base.getBlockX();
+        int centerY = base.getBlockY();
+        int centerZ = base.getBlockZ();
+
+        for (int x = centerX - radius; x <= centerX + radius; x++) {
+            for (int y = Math.max(world.getMinHeight(), centerY - radius);
+                 y <= Math.min(world.getMaxHeight() - 1, centerY + radius);
+                 y++) {
+                for (int z = centerZ - radius; z <= centerZ + radius; z++) {
+                    if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+                        continue;
+                    }
+
+                    Block block = world.getBlockAt(x, y, z);
+                    if (block.getType() != Material.NETHER_PORTAL) {
+                        continue;
+                    }
+
+                    Location portal = new Location(world, x + 0.5, y + 0.5, z + 0.5);
+                    portalCache.put(station.key(), portal);
+                    return portal;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private boolean isNetherPortal(Location location) {
+        return location != null
+                && location.getWorld() != null
+                && location.getBlock().getType() == Material.NETHER_PORTAL;
+    }
+
+    private boolean teleportThroughPortal(Allay allay, Location targetPortal) {
+        if (!isNetherPortal(targetPortal)) {
+            return false;
+        }
+
+        Location exit = targetPortal.clone().add(0.0, 0.5, 0.0);
+        return allay.teleport(exit);
     }
 
     private boolean isValidRoute(Route route) {
