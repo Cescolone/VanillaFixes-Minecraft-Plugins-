@@ -137,7 +137,7 @@ public final class PolarBearFamiliesListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        ItemStack item = event.getItem();
+        ItemStack item = player.getInventory().getItem(event.getHand());
         if (item == null) {
             return;
         }
