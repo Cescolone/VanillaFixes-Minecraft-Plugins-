@@ -137,7 +137,7 @@ public final class PolarBearFamiliesListener implements Listener {
         }
 
         Player player = event.getPlayer();
-        ItemStack item = event.get手();
+        ItemStack item = event.getItem();
         if (item == null) {
             return;
         }
@@ -341,7 +341,8 @@ public final class PolarBearFamiliesListener implements Listener {
     private void keepFamilyTogether(PolarBear cub) {
         PolarBear adult = null;
         double nearestDistance = Double.MAX_VALUE;
-        for (Entity entity : cub.getNearbyEntities(familyRadius, familyRadius, familyRadius)) {
+        double searchRadius = familyRadius * 2.0;
+        for (Entity entity : cub.getNearbyEntities(searchRadius, searchRadius, searchRadius)) {
             if (!(entity instanceof PolarBear candidate)
                     || !candidate.isAdult()
                     || isTamed(candidate)
