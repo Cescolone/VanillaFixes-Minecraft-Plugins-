@@ -98,7 +98,7 @@ Il prototipo è disattivato di default e non rappresenta ancora il carro complet
 
 - [ ] Impostare `real-wagon-prototype.enabled: true` in `config.yml`.
 - [ ] Riavviare Paper dopo aver installato il JAR VanillaFixes.
-- [ ] Installare il JAR `geyser-extension-0.19.0.jar` nella cartella `extensions` di Geyser.
+- [ ] Installare il JAR `geyser-extension-0.19.1.jar` nella cartella `extensions` di Geyser.
 - [ ] Verificare che l’estensione registri il pack Bedrock senza errori.
 - [ ] Usare `/vanillafixes wagon-prototype spawn` da Java.
 - [ ] Verificare il command block minecart di fallback e il nome del prototipo da Java.
