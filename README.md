@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.19.2
-- Ultima build del codice 0.19.2: riuscita nella run 220, artifact `VanillaFixes-5855b8e9f474563063a346d30febf91db3578058`; le ricette duplicate di sella e Name Tag sono state rimosse
-- Stato: diciassette MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.19.3
+- Ultima build stabile: run 206, artifact `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1`; la versione 0.19.3 è in verifica CI dopo la rimozione di Pufferfish Sentinels
+- Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: testare Pufferfish Sentinels; poi si passerà al prossimo mob approvato
+- Prossimo lavoro: scegliere e sviluppare il prossimo mob approvato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -109,7 +109,6 @@ Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e int
 Questi moduli sono stati approvati come seconda serie di miglioramenti ai mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
 
 - **Bat Echolocation** — i pipistrelli emettono impulsi sonori e particelle che aiutano a trovare grotte, uscite naturali o strutture sotterranee, senza mostrare minerali attraverso i muri.
-- **Pufferfish Sentinels** — un pufferfish in un acquario o canale si gonfia quando rileva giocatori o mob ostili e può attivare un segnale d’allarme vanilla.
 - **Polar Bear Families e cavalcatura adulta** — gli orsi polari cacciano salmoni, si spostano in famiglia e difendono i cuccioli; un orso adulto può essere addomesticato con pesce crudo, montato con una sella e guidato server-side. La guida WASD dovrà superare un prototipo Java + PlayStation prima di essere dichiarata completata.
 - **Rabbit Burrows** — i conigli usano piccole tane naturali, scappano verso di esse e possono creare colonie visibili nei biomi adatti.
 - **Guardian Ecosystem** — guardian ed elder guardian pattugliano davvero monumenti e aree marine, invece di restare legati quasi esclusivamente allo spawn casuale.
@@ -133,16 +132,6 @@ Questi cinque moduli sono stati approvati e si aggiungono alla serie di migliora
 - **Hoglin Herds** — le mandrie di hoglin hanno un esemplare guida, difendono il territorio delle Crimson Forest e fuggono insieme davanti a warped fungus, portali o respawn anchor.
 - **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
 
-
-#### Pufferfish Sentinels — implementazione pronta al test
-
-- Un pufferfish normale diventa sentinella quando un giocatore interagisce con lui a mano vuota.
-- La sentinella deve trovarsi in acqua, salvo disattivazione di require-water.
-- Rileva giocatori non spettatori e mob ostili entro il raggio configurato.
-- Quando rileva una minaccia, si gonfia, emette particelle e suono di campana vanilla e avvisa i giocatori vicini con un messaggio server-side.
-- Il cooldown evita allarmi continui; il marker della sentinella viene salvato nell’entità e sopravvive a chunk unload e riavvio.
-- Configurazione: enabled, activation-radius, alarm-radius, scan-period-ticks, cooldown-ticks, detect-players, detect-hostile-mobs e require-water.
-- Non usa nuovi oggetti, modelli o resource pack; la logica è quindi compatibile con Java e Bedrock tramite Geyser, da verificare in gioco.
 
 
 #### Crossplay PlayStation
@@ -631,7 +620,6 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bee Pollination | 8 | Approvata, da definire | Da testare | Da testare |
 | Armadillo Alarm | 8 | Approvata, da definire | Da testare | Da testare |
 | Bat Echolocation | 8 | Approvata, da definire | Da testare | Da testare |
-| Pufferfish Sentinels | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
 | Rabbit Burrows | 8 | Approvata, da definire | Da testare | Da testare |
 | Guardian Ecosystem | 8 | Approvata, da definire | Da testare | Da testare |
@@ -755,8 +743,6 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 ### Fase 8 — Miglioramenti mob vanilla
 
 - [x] Approvare Bat Echolocation.
-- [x] Approvare Pufferfish Sentinels.
-- [x] Implementare Pufferfish Sentinels (pronta al test).
 - [x] Approvare Polar Bear Families e cavalcatura adulta.
 - [x] Approvare Rabbit Burrows.
 - [x] Approvare Guardian Ecosystem.
@@ -785,7 +771,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.2 è la run 220; l’artifact pubblicato è `VanillaFixes-5855b8e9f474563063a346d30febf91db3578058` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17981031246/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e Pufferfish Sentinels, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build stabile è la run 206; l’artifact pubblicato è `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17947259397/zip)). La nuova build 0.19.3 è in verifica CI dopo la rimozione di Pufferfish Sentinels. Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -884,4 +870,4 @@ Un plugin è pronto per la fase di test quando:
 
 - 2026-12-27 — Approvati altri undici miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol. Tutti restano da definire, implementare e testare.
 
-- 2026-12-27 — Avviata l’implementazione di Pufferfish Sentinels: interazione a mano vuota per attivare la sentinella, rilevamento configurabile di giocatori e mob ostili, allarme vanilla con persistenza PDC e checklist Java/PlayStation. Build 0.19.2 riuscita nella run 220, artifact VanillaFixes-5855b8e9f474563063a346d30febf91db3578058.
+- 2026-12-27 — Pufferfish Sentinels rimosso dal codice, dalla configurazione, dalla checklist e dal backlog attivo dopo revisione: non aggiungeva abbastanza valore al gameplay. La versione di sviluppo passa a 0.19.3 e il modulo non verrà testato.

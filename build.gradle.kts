@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "me.cescolone"
-version = "0.19.2"
+version = "0.19.3"
 
 
 dependencies {

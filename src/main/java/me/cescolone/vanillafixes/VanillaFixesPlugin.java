@@ -33,7 +33,6 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private FletchingTableListener fletchingTableListener;
     private VanillaPlusPotionListener vanillaPlusPotionListener;
     private AlphaWolfListener alphaWolfListener;
-    private PufferfishSentinelListener pufferfishSentinelListener;
     private RealWagonPrototypeManager realWagonPrototypeManager;
     private RealWagonPrototypeListener realWagonPrototypeListener;
 
@@ -72,8 +71,6 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(vanillaPlusPotionListener, this);
         alphaWolfListener = new AlphaWolfListener(this);
         getServer().getPluginManager().registerEvents(alphaWolfListener, this);
-        pufferfishSentinelListener = new PufferfishSentinelListener(this);
-        getServer().getPluginManager().registerEvents(pufferfishSentinelListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -94,9 +91,6 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (vanillaPlusPotionListener != null) {
             vanillaPlusPotionListener.shutdown();
-        }
-        if (pufferfishSentinelListener != null) {
-            pufferfishSentinelListener.shutdown();
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.shutdown();
@@ -151,9 +145,6 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (alphaWolfListener != null) {
             alphaWolfListener.reload();
-        }
-        if (pufferfishSentinelListener != null) {
-            pufferfishSentinelListener.reload();
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.reload();
