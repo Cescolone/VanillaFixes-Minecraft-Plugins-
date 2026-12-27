@@ -50,7 +50,6 @@ public final class AllayLogisticsListener implements Listener {
     private final NamespacedKey managedKey;
     private final NamespacedKey sourceKey;
     private final NamespacedKey destinationKey;
-    private final NamespacedKey filterKey;
     private final NamespacedKey ownerKey;
     private final NamespacedKey stateKey;
 
@@ -73,7 +72,6 @@ public final class AllayLogisticsListener implements Listener {
         this.managedKey = new NamespacedKey(plugin, "allay_logistics_managed");
         this.sourceKey = new NamespacedKey(plugin, "allay_logistics_source");
         this.destinationKey = new NamespacedKey(plugin, "allay_logistics_destination");
-        this.filterKey = new NamespacedKey(plugin, "allay_logistics_filter");
         this.ownerKey = new NamespacedKey(plugin, "allay_logistics_owner");
         this.stateKey = new NamespacedKey(plugin, "allay_logistics_state");
     }
@@ -228,6 +226,7 @@ public final class AllayLogisticsListener implements Listener {
         if (!enabled
                 || event.getHand() != EquipmentSlot.HAND
                 || !event.getPlayer().isSneaking()
+                || !isEmptyHand(event.getPlayer())
                 || !(event.getRightClicked() instanceof Allay allay)) {
             return;
         }
@@ -240,18 +239,10 @@ public final class AllayLogisticsListener implements Listener {
         event.setCancelled(true);
         Route route = routes.get(sourceId);
         Station source = stations.get(sourceId);
-        ItemStack held = event.getPlayer().getInventory().getItemInMainHand();
 
         if (route == null || source == null || !isValidRoute(route)) {
             event.getPlayer().sendMessage(
                     ChatColor.RED + "Prima collega una stazione sorgente a una destinazione valida."
-            );
-            return;
-        }
-
-        if (held == null || held.getType().isAir()) {
-            event.getPlayer().sendMessage(
-                    ChatColor.YELLOW + "Tieni in mano un oggetto: sarà il filtro del corriere."
             );
             return;
         }
@@ -281,12 +272,8 @@ public final class AllayLogisticsListener implements Listener {
             return;
         }
 
-        ItemStack sample = held.clone();
-        sample.setAmount(1);
-        consumeOne(event.getPlayer(), held);
-
         Inventory inventory = allay.getInventory();
-        inventory.setItem(0, sample);
+        inventory.clear();
         allay.setPersistent(true);
         allay.setCanDuplicate(false);
         allay.setDuplicationCooldown(-1L);
@@ -295,15 +282,12 @@ public final class AllayLogisticsListener implements Listener {
         data.set(managedKey, PersistentDataType.BYTE, (byte) 1);
         data.set(sourceKey, PersistentDataType.STRING, route.source());
         data.set(destinationKey, PersistentDataType.STRING, route.destination());
-        data.set(filterKey, PersistentDataType.STRING, sample.getType().name());
         data.set(ownerKey, PersistentDataType.STRING, event.getPlayer().getUniqueId().toString());
         data.set(stateKey, PersistentDataType.STRING, STATE_WAIT_SOURCE);
 
         event.getPlayer().sendMessage(
                 ChatColor.GREEN + "Allay assegnato alla rete logistica. "
-                        + "Il primo viaggio spedirà "
-                        + sample.getType().name()
-                        + "."
+                        + "Trasferirà tutto il contenuto della sorgente verso la destinazione."
         );
     }
 
@@ -359,21 +343,18 @@ public final class AllayLogisticsListener implements Listener {
         PersistentDataContainer data = allay.getPersistentDataContainer();
         String sourceId = data.get(sourceKey, PersistentDataType.STRING);
         String destinationId = data.get(destinationKey, PersistentDataType.STRING);
-        String filterName = data.get(filterKey, PersistentDataType.STRING);
         String state = data.get(stateKey, PersistentDataType.STRING);
 
-        if (sourceId == null || destinationId == null || filterName == null) {
+        if (sourceId == null || destinationId == null) {
             return;
         }
 
         Station source = stations.get(sourceId);
         Station destination = stations.get(destinationId);
-        Material filter = Material.matchMaterial(filterName);
         Route route = new Route(sourceId, destinationId);
 
         if (source == null
                 || destination == null
-                || filter == null
                 || !isValidRoute(route)
                 || !isStationChunkLoaded(source)
                 || !isStationChunkLoaded(destination)) {
@@ -404,7 +385,7 @@ public final class AllayLogisticsListener implements Listener {
             target = source.location();
             if (arrivedAt(allay, target)) {
                 data.set(stateKey, PersistentDataType.STRING, STATE_WAIT_SOURCE);
-                if (loadCargo(allay, source, filter)) {
+                if (loadCargo(allay, source)) {
                     data.set(stateKey, PersistentDataType.STRING, STATE_TO_DESTINATION);
                 }
                 return;
@@ -423,40 +404,25 @@ public final class AllayLogisticsListener implements Listener {
         allay.getPathfinder().moveTo(target, movementSpeed);
     }
 
-    private boolean loadCargo(Allay allay, Station source, Material filter) {
+    private boolean loadCargo(Allay allay, Station source) {
         Inventory courier = allay.getInventory();
         ItemStack carried = courier.getItem(0);
-        if (carried != null && !carried.getType().isAir() && carried.getType() != filter) {
-            return false;
-        }
-
-        int carriedAmount = carried == null || carried.getType().isAir()
-                ? 0
-                : carried.getAmount();
-        int maxAmount = Math.min(maxStackPerTrip, filter.getMaxStackSize());
-        if (carriedAmount >= maxAmount) {
+        if (carried != null && !carried.getType().isAir()) {
             return true;
         }
 
         Inventory sourceInventory = stationInventory(source);
         if (sourceInventory == null) {
-            return carriedAmount > 0;
+            return false;
         }
 
         for (int slot = 0; slot < sourceInventory.getSize(); slot++) {
             ItemStack item = sourceInventory.getItem(slot);
-            if (item == null || item.getType().isAir() || item.getType() != filter) {
+            if (item == null || item.getType().isAir()) {
                 continue;
             }
 
-            if (carried != null
-                    && !carried.getType().isAir()
-                    && !carried.isSimilar(item)) {
-                continue;
-            }
-
-            int free = maxAmount - carriedAmount;
-            int amount = Math.min(free, item.getAmount());
+            int amount = Math.min(maxStackPerTrip, item.getAmount());
             ItemStack moved = item.clone();
             moved.setAmount(amount);
 
@@ -465,22 +431,11 @@ public final class AllayLogisticsListener implements Listener {
                     slot,
                     remaining <= 0 ? null : quantity(item, remaining)
             );
-
-            if (carriedAmount == 0) {
-                courier.setItem(0, moved);
-                carried = moved;
-            } else {
-                carried.setAmount(carriedAmount + amount);
-                courier.setItem(0, carried);
-            }
-            carriedAmount += amount;
-
-            if (carriedAmount >= maxAmount) {
-                break;
-            }
+            courier.setItem(0, moved);
+            return true;
         }
 
-        return carriedAmount > 0;
+        return false;
     }
 
     private boolean deliverCargo(Allay allay, Station destination) {
@@ -632,15 +587,6 @@ public final class AllayLogisticsListener implements Listener {
     private boolean isEmptyHand(Player player) {
         ItemStack item = player.getInventory().getItemInMainHand();
         return item == null || item.getType().isAir();
-    }
-
-    private void consumeOne(Player player, ItemStack held) {
-        if (held.getAmount() <= 1) {
-            player.getInventory().setItemInMainHand(null);
-            return;
-        }
-        held.setAmount(held.getAmount() - 1);
-        player.getInventory().setItemInMainHand(held);
     }
 
     private void stopTask() {
