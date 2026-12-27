@@ -393,7 +393,7 @@ public final class AllayLogisticsListener implements Listener {
         } else {
             data.set(stateKey, PersistentDataType.STRING, STATE_WAIT_SOURCE);
             if (arrivedAt(allay, source.location())) {
-                if (loadCargo(allay, source, filter)) {
+                if (loadCargo(allay, source)) {
                     data.set(stateKey, PersistentDataType.STRING, STATE_TO_DESTINATION);
                 }
                 return;
