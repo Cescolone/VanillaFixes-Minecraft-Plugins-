@@ -128,7 +128,6 @@ Questi tre moduli restano approvati e si aggiungono alla serie di miglioramenti 
 - **Sniffer Garden** — gli sniffers riconoscono un giardino archeobotanico costruito dal giocatore, scavano solo nell’area autorizzata, fanno emergere i semi vanilla e tornano al giardino invece di vagare senza scopo. Non sarà un sistema di loot custom.
 - **Phantom Roosts** — i phantom hanno roost visibili in torri o rovine abbandonate; il giocatore può esplorarli e neutralizzarli per ridurre la pressione notturna, trasformando il mob da fastidio casuale in obiettivo di esplorazione.
 - **Hoglin Herds** — le mandrie di hoglin hanno un esemplare guida, difendono il territorio delle Crimson Forest e fuggono insieme davanti a warped fungus, portali o respawn anchor.
-- **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
 
 
 
@@ -631,7 +630,6 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Sniffer Garden | 8 | Da rivedere, non approvata | Non testato | Non testato |
 | Phantom Roosts | 8 | Approvata, da definire | Da testare | Da testare |
 | Hoglin Herds | 8 | Approvata, da definire | Da testare | Da testare |
-| Drowned Coastal Patrol | 8 | Approvata, da definire | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -752,7 +750,6 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Rivedere Sniffer Garden (non approvata).
 - [x] Approvare Phantom Roosts.
 - [x] Approvare Hoglin Herds.
-- [x] Approvare Drowned Coastal Patrol.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
 - [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
 - [ ] Implementare un modulo alla volta senza creare nuove entità.
@@ -861,7 +858,7 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Approvati quattro miglioramenti per mob vanilla esistenti: Dolphin Navigator, Strider Convoy, Bee Pollination e Armadillo Alarm. Restano da definire e implementare, senza nuove entità o modelli.
 - 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Bat Echolocation, Pufferfish Sentinels, Polar Bear Families con cavalcatura adulta, Rabbit Burrows, Guardian Ecosystem e Stray Hunter Behavior. La cavalcatura dell’orso richiederà un prototipo di guida Java + PlayStation.
 
-- 2026-12-27 — Approvati altri undici miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol. Tutti restano da definire, implementare e testare.
+ - 2026-12-27 — Approvati undici miglioramenti ai mob vanilla in una fase precedente: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol.
 
 - 2026-12-27 — Pufferfish Sentinels rimosso dal codice, dalla configurazione, dalla checklist e dal backlog attivo dopo revisione: non aggiungeva abbastanza valore al gameplay. La versione di sviluppo passa a 0.19.3 e il modulo non verrà testato.
 
