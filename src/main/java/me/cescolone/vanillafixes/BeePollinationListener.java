@@ -13,6 +13,7 @@ import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.Sapling;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Bee;
+import org.bukkit.event.Listener;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public final class BeePollinationListener {
+public final class BeePollinationListener implements Listener {
 
     private static final List<Material> SUPPORTED_CROPS = List.of(
             Material.WHEAT,
