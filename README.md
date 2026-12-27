@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.19.1
-- Ultima build del codice 0.19.1: riuscita nella run 206, artifact `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1`; le ricette duplicate di sella e Name Tag sono state rimosse
-- Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.19.2
+- Ultima build del codice 0.19.2: in verifica CI; le ricette duplicate di sella e Name Tag sono state rimosse
+- Stato: sedici MVP già pronti per il test; Pufferfish Sentinels implementato e in verifica CI; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: testare il prototipo crossplay Real Wagon; il carro completo resta rimandato finché il prototipo non supera Java e PlayStation tramite Geyser
+- Prossimo lavoro: completare la verifica CI e preparare il test di Pufferfish Sentinels; il prototipo crossplay Real Wagon resta il lavoro successivo
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -132,6 +132,17 @@ Questi cinque moduli sono stati approvati e si aggiungono alla serie di migliora
 - **Frog Wetlands** — rane e girini riconoscono una zona umida costruita dal giocatore, si concentrano lì, depongono il frogspawn nell’acqua adatta e reagiscono alle minacce senza diventare pet.
 - **Hoglin Herds** — le mandrie di hoglin hanno un esemplare guida, difendono il territorio delle Crimson Forest e fuggono insieme davanti a warped fungus, portali o respawn anchor.
 - **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
+
+
+#### Pufferfish Sentinels — implementazione in verifica CI
+
+- Un pufferfish normale diventa sentinella quando un giocatore interagisce con lui a mano vuota.
+- La sentinella deve trovarsi in acqua, salvo disattivazione di require-water.
+- Rileva giocatori non spettatori e mob ostili entro il raggio configurato.
+- Quando rileva una minaccia, si gonfia, emette particelle e suono di campana vanilla e avvisa i giocatori vicini con un messaggio server-side.
+- Il cooldown evita allarmi continui; il marker della sentinella viene salvato nell’entità e sopravvive a chunk unload e riavvio.
+- Configurazione: enabled, activation-radius, alarm-radius, scan-period-ticks, cooldown-ticks, detect-players, detect-hostile-mobs e require-water.
+- Non usa nuovi oggetti, modelli o resource pack; la logica è quindi compatibile con Java e Bedrock tramite Geyser, da verificare in gioco.
 
 
 #### Crossplay PlayStation
@@ -620,7 +631,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bee Pollination | 8 | Approvata, da definire | Da testare | Da testare |
 | Armadillo Alarm | 8 | Approvata, da definire | Da testare | Da testare |
 | Bat Echolocation | 8 | Approvata, da definire | Da testare | Da testare |
-| Pufferfish Sentinels | 8 | Approvata, da definire | Da testare | Da testare |
+| Pufferfish Sentinels | 8 | Implementata, build in verifica | Da testare | Da testare |
 | Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
 | Rabbit Burrows | 8 | Approvata, da definire | Da testare | Da testare |
 | Guardian Ecosystem | 8 | Approvata, da definire | Da testare | Da testare |
@@ -745,6 +756,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Approvare Bat Echolocation.
 - [x] Approvare Pufferfish Sentinels.
+- [x] Implementare Pufferfish Sentinels (build in verifica).
 - [x] Approvare Polar Bear Families e cavalcatura adulta.
 - [x] Approvare Rabbit Burrows.
 - [x] Approvare Guardian Ecosystem.
@@ -871,3 +883,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Bat Echolocation, Pufferfish Sentinels, Polar Bear Families con cavalcatura adulta, Rabbit Burrows, Guardian Ecosystem e Stray Hunter Behavior. La cavalcatura dell’orso richiederà un prototipo di guida Java + PlayStation.
 
 - 2026-12-27 — Approvati altri undici miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol. Tutti restano da definire, implementare e testare.
+
+- 2026-12-27 — Avviata l’implementazione di Pufferfish Sentinels: interazione a mano vuota per attivare la sentinella, rilevamento configurabile di giocatori e mob ostili, allarme vanilla con persistenza PDC e checklist Java/PlayStation. Build 0.19.2 in verifica CI.

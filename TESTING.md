@@ -297,6 +297,25 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Modificare leash-recovery.enabled e usare /vanillafixes reload.
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
+## Pufferfish Sentinels
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Posizionare un pufferfish in una vasca o canale con acqua.
+- [ ] Interagire con il pufferfish a mano vuota e verificare il messaggio di sentinella attivata.
+- [ ] Entrare entro il raggio configurato e verificare puff, particelle, campana e messaggio di allarme.
+- [ ] Allontanarsi oltre il raggio e verificare che non parta alcun allarme.
+- [ ] Far entrare un secondo giocatore nel raggio e verificare il rilevamento.
+- [ ] Far entrare un mob ostile nel raggio e verificare il rilevamento.
+- [ ] Verificare che il cooldown impedisca allarmi ripetuti continui.
+- [ ] Disattivare la sentinella interagendo di nuovo a mano vuota.
+- [ ] Verificare che un pufferfish non attivato non generi allarmi.
+- [ ] Scaricare e ricaricare il chunk e verificare che la sentinella resti attiva.
+- [ ] Riavviare il server e verificare che il marker della sentinella resti presente.
+- [ ] Modificare i parametri pufferfish-sentinels e usare /vanillafixes reload.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
+
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:

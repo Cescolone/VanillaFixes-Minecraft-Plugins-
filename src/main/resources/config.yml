@@ -270,6 +270,20 @@ alpha-wolf:
   custom-name: "Lupo Alfa"
 
 
+# Pufferfish Sentinels
+# Un pufferfish diventa sentinella interagendo con lui a mano vuota.
+# Il marker resta salvato nell'entità dopo chunk unload e riavvio.
+pufferfish-sentinels:
+  enabled: true
+  activation-radius: 8.0
+  alarm-radius: 16.0
+  scan-period-ticks: 10
+  cooldown-ticks: 100
+  detect-players: true
+  detect-hostile-mobs: true
+  require-water: true
+
+
 # Real Wagon - prototipo crossplay
 # Rimane disattivato finché il prototipo Java/Geyser/PlayStation non viene validato.
 # Il registro UUID viene letto anche dall'estensione Geyser:
