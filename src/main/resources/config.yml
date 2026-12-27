@@ -380,7 +380,8 @@ hoglin-herds:
 
 
 # Allay Logistics Network
-# Una stazione è un Note Block con Chest, Trapped Chest o Barrel direttamente sotto.
+# Una stazione è un Note Block con Chest, Trapped Chest, Copper Chest (anche ossidata/waxed) o Barrel direttamente sotto.
+# Le chest doppie vengono trattate come un unico inventario da 54 slot.
 # Shift + click sulla sorgente, poi Shift + click sulla destinazione per creare il collegamento.
 # Il collegamento è server-side: nessun cartello, oggetto custom o resource pack.
 # La distanza predefinita è 256 blocchi; può essere aumentata fino al limite assoluto di 512.
