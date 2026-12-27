@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.23.0
-- Ultima build del codice 0.23.0: riuscita nella run 244, artifact `VanillaFixes-18d0fd002a9c5326444b485019f96bd575cf9f7d`; Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear sono pronti per il test pratico
-- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear Families pronti per il test pratico; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.24.0
+- Ultima build del codice 0.24.0: riuscita nella run 251, artifact `VanillaFixes-bbf3a1a9132a874813d4ed1aa7cc8ca412da934f`; Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear e Stray sono pronti per il test pratico
+- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families e Stray Hunter Behavior pronti per il test pratico; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser sui quattro mob pronti; poi sviluppare Stray Hunter Behavior
+- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser sui cinque mob pronti; poi sviluppare Phantom Roosts
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -102,13 +102,14 @@ Questi moduli migliorano mob vanilla già presenti senza creare nuove entità, n
 
 Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e interazioni vanilla, così da restare compatibili con Java e Bedrock su PlayStation tramite Geyser.
 
-#### Specifiche approvate — Dolphin, Bee, Bat e Polar Bear
+#### Specifiche approvate — Dolphin, Bee, Bat, Polar Bear e Stray
 
 
 - **Dolphin Navigator:** implementazione pronta al test. Il comando `/vanillafixes dolphin-destination set <nome>` registra una zona-obiettivo nella posizione dell’admin. Quando un giocatore interagisce con un delfino usando merluzzo o salmone crudo, il sistema raccoglie il gruppo vicino, sceglie il giocatore più vicino al delfino come leader, gli gira attorno e poi guida il delfino verso la destinazione configurata più vicina nello stesso mondo. Il gruppo riceve segnali direzionali server-side.
 - **Bee Pollination:** implementazione pronta al test. Quando un’ape torna con polline, cerca coltivazioni e sapling vicini e applica un impulso di crescita limitato. Il bonus usa cooldown e numero massimo di bersagli per viaggio, non crea bonemeal e non forza la crescita istantanea degli alberi.
 - **Bat Echolocation:** implementazione pronta al test. Il pipistrello attivo segnala con particelle vanilla DUST colorate: blu = grotta o grande cavità, verde = uscita naturale o superficie raggiungibile, viola = mineshaft o stronghold sotterraneo. Il segnale appare vicino al pipistrello e sul punto rilevato, con suono e actionbar; non mostra minerali, non usa resource pack ed è pensato per essere visibile anche su Bedrock/PlayStation.
 - **Polar Bear Families:** implementazione pronta al test. Gli adulti possono essere addomesticati con tre pesci crudi configurabili, ricevono una sella server-side e il proprietario può montarli e guidarli con WASD/salto. Gli orsi selvatici cacciano salmoni, mantengono vicini gli adulti ai cuccioli e reagiscono agli attacchi alla famiglia; non usa resource pack.
+- **Stray Hunter Behavior:** implementazione pronta al test. Nei biomi freddi gli Stray scelgono bersagli a distanza configurabile, condividono il bersaglio con il branco e ricevono un bonus di movimento; il comportamento non sostituisce né duplica le frecce di lentezza vanilla.
 
 
 #### Altri mob sottoutilizzati — approvati
@@ -626,7 +627,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bee Pollination | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bat Echolocation | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Polar Bear Families e cavalcatura adulta | 8 | Implementata, pronta al test | Da testare | Da testare |
-| Stray Hunter Behavior | 8 | Approvata, da definire | Da testare | Da testare |
+| Stray Hunter Behavior | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Axolotl Reef Guardian | 8 | Da rivedere, non approvata | Non testato | Non testato |
 | Sniffer Garden | 8 | Da rivedere, non approvata | Non testato | Non testato |
 | Phantom Roosts | 8 | Approvata, da definire | Da testare | Da testare |
@@ -743,6 +744,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare Polar Bear Families e cavalcatura adulta.
 - [x] Implementare Polar Bear Families e cavalcatura adulta (pronta al test).
 - [x] Approvare Stray Hunter Behavior.
+- [x] Implementare Stray Hunter Behavior (pronta al test).
 
 - [x] Approvare Dolphin Navigator.
 - [x] Implementare Dolphin Navigator (pronta al test).
@@ -760,7 +762,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.23.0 è la run 244; l’artifact pubblicato è `VanillaFixes-18d0fd002a9c5326444b485019f96bd575cf9f7d` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17997476768/zip)). Include Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear Families pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e i quattro mob, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.24.0 è la run 251; l’artifact pubblicato è `VanillaFixes-bbf3a1a9132a874813d4ed1aa7cc8ca412da934f` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17997657589/zip)). Include Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families e Stray Hunter Behavior pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e i cinque mob, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -874,3 +876,4 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Avviata l’implementazione di Bee Pollination: le api con polline accelerano in modo limitato coltivazioni e sapling vicini, con cooldown e massimo bersagli per viaggio. Versione 0.21.0 compilata con successo nella run 231, artifact VanillaFixes-1a5e60b7fa63b403af399874b0c8aa5c90de0935.
 
 - 2026-12-27 — Implementata Bat Echolocation: segnali DUST blu/verde/viola per grotte, uscite e strutture sotterranee, con suono/actionbar server-side e compatibilità senza resource pack. Versione 0.22.0 compilata con successo nella run 235, artifact `VanillaFixes-fcd2c4e5107fd66a4cdcd2a6ff0ab27bbf5cc88a`.
+- 2026-12-27 — Implementati Polar Bear Families e Stray Hunter Behavior: versione 0.24.0 compilata con successo nella run 251, artifact `VanillaFixes-bbf3a1a9132a874813d4ed1aa7cc8ca412da934f`.
