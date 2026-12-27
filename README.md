@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.22.0
-- Ultima build del codice 0.22.0: riuscita nella run 235, artifact `VanillaFixes-fcd2c4e5107fd66a4cdcd2a6ff0ab27bbf5cc88a`; Dolphin Navigator, Bee Pollination e Bat Echolocation sono pronti per il test pratico
-- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator, Bee Pollination e Bat Echolocation pronti per il test pratico; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.23.0
+- Ultima build del codice 0.23.0: riuscita nella run 244, artifact `VanillaFixes-18d0fd002a9c5326444b485019f96bd575cf9f7d`; Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear sono pronti per il test pratico
+- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear Families pronti per il test pratico; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Dolphin Navigator, Bee Pollination e Bat Echolocation; poi passare al prossimo mob approvato
+- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser sui quattro mob pronti; poi sviluppare Stray Hunter Behavior
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -102,12 +102,13 @@ Questi moduli migliorano mob vanilla già presenti senza creare nuove entità, n
 
 Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e interazioni vanilla, così da restare compatibili con Java e Bedrock su PlayStation tramite Geyser.
 
-#### Specifiche approvate — Dolphin, Bee e Bat
+#### Specifiche approvate — Dolphin, Bee, Bat e Polar Bear
 
 
 - **Dolphin Navigator:** implementazione pronta al test. Il comando `/vanillafixes dolphin-destination set <nome>` registra una zona-obiettivo nella posizione dell’admin. Quando un giocatore interagisce con un delfino usando merluzzo o salmone crudo, il sistema raccoglie il gruppo vicino, sceglie il giocatore più vicino al delfino come leader, gli gira attorno e poi guida il delfino verso la destinazione configurata più vicina nello stesso mondo. Il gruppo riceve segnali direzionali server-side.
 - **Bee Pollination:** implementazione pronta al test. Quando un’ape torna con polline, cerca coltivazioni e sapling vicini e applica un impulso di crescita limitato. Il bonus usa cooldown e numero massimo di bersagli per viaggio, non crea bonemeal e non forza la crescita istantanea degli alberi.
 - **Bat Echolocation:** implementazione pronta al test. Il pipistrello attivo segnala con particelle vanilla DUST colorate: blu = grotta o grande cavità, verde = uscita naturale o superficie raggiungibile, viola = mineshaft o stronghold sotterraneo. Il segnale appare vicino al pipistrello e sul punto rilevato, con suono e actionbar; non mostra minerali, non usa resource pack ed è pensato per essere visibile anche su Bedrock/PlayStation.
+- **Polar Bear Families:** implementazione pronta al test. Gli adulti possono essere addomesticati con tre pesci crudi configurabili, ricevono una sella server-side e il proprietario può montarli e guidarli con WASD/salto. Gli orsi selvatici cacciano salmoni, mantengono vicini gli adulti ai cuccioli e reagiscono agli attacchi alla famiglia; non usa resource pack.
 
 
 #### Altri mob sottoutilizzati — approvati
@@ -624,7 +625,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Dolphin Navigator | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bee Pollination | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bat Echolocation | 8 | Implementata, pronta al test | Da testare | Da testare |
-| Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
+| Polar Bear Families e cavalcatura adulta | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Stray Hunter Behavior | 8 | Approvata, da definire | Da testare | Da testare |
 | Axolotl Reef Guardian | 8 | Da rivedere, non approvata | Non testato | Non testato |
 | Sniffer Garden | 8 | Da rivedere, non approvata | Non testato | Non testato |
@@ -740,6 +741,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare Bat Echolocation.
 - [x] Implementare Bat Echolocation (pronta al test).
 - [x] Approvare Polar Bear Families e cavalcatura adulta.
+- [x] Implementare Polar Bear Families e cavalcatura adulta (pronta al test).
 - [x] Approvare Stray Hunter Behavior.
 
 - [x] Approvare Dolphin Navigator.
@@ -758,7 +760,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.22.0 è la run 235; l’artifact pubblicato è `VanillaFixes-fcd2c4e5107fd66a4cdcd2a6ff0ab27bbf5cc88a` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17981708843/zip)). Include Dolphin Navigator, Bee Pollination e Bat Echolocation pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories e Pufferfish Sentinels restano esclusi dal codice attivo. La checklist copre installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e i tre mob, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.23.0 è la run 244; l’artifact pubblicato è `VanillaFixes-18d0fd002a9c5326444b485019f96bd575cf9f7d` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17997476768/zip)). Include Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear Families pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e i quattro mob, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -858,7 +860,8 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Approvati quattro miglioramenti per mob vanilla esistenti: Dolphin Navigator, Strider Convoy, Bee Pollination e Armadillo Alarm. Restano da definire e implementare, senza nuove entità o modelli.
 - 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Bat Echolocation, Pufferfish Sentinels, Polar Bear Families con cavalcatura adulta, Rabbit Burrows, Guardian Ecosystem e Stray Hunter Behavior. La cavalcatura dell’orso richiederà un prototipo di guida Java + PlayStation.
 
- - 2026-12-27 — Approvati undici miglioramenti ai mob vanilla in una fase precedente: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol.
+- 2026-12-27 — Approvati undici miglioramenti ai mob vanilla in una fase precedente: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol.
+- 2026-12-27 — Drowned Coastal Patrol rimosso dal progetto su richiesta: non entra più nella roadmap, nella tabella attiva o nei test.
 
 - 2026-12-27 — Pufferfish Sentinels rimosso dal codice, dalla configurazione, dalla checklist e dal backlog attivo dopo revisione: non aggiungeva abbastanza valore al gameplay. La versione di sviluppo passa a 0.19.3 e il modulo non verrà testato.
 
