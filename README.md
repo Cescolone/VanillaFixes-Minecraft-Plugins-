@@ -163,6 +163,8 @@ La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere ogget
 - Quando la sorgente torna ad avere oggetti, l’Allay riprende automaticamente; il collegamento resta a senso unico sorgente → destinazione.
 - Nella versione attuale le stazioni restano nello stesso mondo; è stata approvata l’estensione **Allay Logistics Interdimensionale** per collegare Overworld, Nether ed eventualmente End tramite portali vanilla.
 - L’Allay assegnato mantiene la stazione A come casa: quando non trasporta nulla resta nei pressi della sorgente, entro un massimo configurabile di **5 blocchi** (punto preferito circa 4 blocchi).
+- La tratta resta unidirezionale **A → B**: più Allay possono condividere la stessa linea, ognuno prende stack diversi, consegna a B, torna vuoto ad A e aspetta vicino alla sorgente.
+- La stazione B non invia oggetti indietro; una futura tratta B → A sarà un collegamento separato.
 - L’Allay non viene legato al giocatore e non segue il giocatore quando è inattivo; torna alla casa A dopo ogni consegna.
 - La persistenza impedisce che sparisca per distanza o chunk unload, ma non lo rende immortale: può ancora morire normalmente.
 - Per la tratta interdimensionale, l’Allay partirà solo quando la sorgente contiene carico e userà portali vanilla collegati; se il portale o la destinazione non sono disponibili, resterà in pausa senza perdere l’inventario.
@@ -829,6 +831,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-27 — Confermata la tratta Allay unidirezionale A → B con supporto a più Allay sulla stessa linea: carichi separati, consegna a B, ritorno vuoto ad A e nessun trasferimento inverso.
 
 - 2026-12-27 — Approvata solo l’estensione Allay Logistics Interdimensionale; Vanilla Production Line esclusa. Definito che ogni Allay ha la sorgente A come casa, resta inattivo entro 5 blocchi senza guinzaglio e torna alla sorgente dopo la consegna. L’estensione userà portali vanilla e resterà in pausa in caso di destinazione non disponibile.
 
