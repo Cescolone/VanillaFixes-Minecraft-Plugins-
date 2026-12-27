@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear Families sono pronti per il test pratico. La build 0.23.0 è riuscita nella run 244; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families e Stray Hunter Behavior sono pronti per il test pratico. La build 0.24.0 è riuscita nella run 251; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -354,6 +354,19 @@ Dolphin Navigator, Bee Pollination, Bat Echolocation e Polar Bear Families sono 
 - [ ] Verificare che gli orsi selvatici possano inseguire salmoni entro il raggio configurato.
 - [ ] Verificare che un orso addomesticato non attacchi giocatori come un orso selvatico.
 - [ ] Verificare che il sistema non richieda mod o resource pack e ripetere i casi principali su PlayStation.
+
+### Stray Hunter Behavior
+
+- [ ] Preparare un gruppo di Stray in un bioma freddo e verificare che il plugin si avvii senza errori.
+- [ ] Verificare che uno Stray scelga un giocatore entro il raggio configurato.
+- [ ] Verificare che gli Stray vicini condividano lo stesso bersaglio e attacchino come branco.
+- [ ] Verificare che un colpo ricevuto da uno Stray attivi la reazione dei compagni vicini.
+- [ ] Verificare il bonus di movimento nei biomi freddi.
+- [ ] Verificare che fuori dai biomi freddi il bonus venga rimosso.
+- [ ] Verificare che le frecce di lentezza vanilla continuino a funzionare senza duplicazioni del plugin.
+- [ ] Verificare il comportamento con require-cold-ground: true su neve, ghiaccio e powder snow.
+- [ ] Modificare raggio, moltiplicatore e biomi in config.yml e usare /vanillafixes reload.
+- [ ] Ripetere i casi principali con un giocatore Bedrock/PlayStation tramite Geyser.
 
 ## Criterio di completamento
 
