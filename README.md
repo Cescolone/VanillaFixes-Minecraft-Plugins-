@@ -123,13 +123,13 @@ Questi moduli sono stati approvati come seconda serie di miglioramenti ai mob va
 
 Per il Polar Bear non verrà creato un sistema generico di mob cavalcabili: la funzione sarà specifica dell’orso, integrata con famiglia, difesa, persistenza, sella e compatibilità Geyser.
 
-#### Nuove proposte da valutare — non ancora approvate
+#### Altri miglioramenti mob — approvati
 
-Sono idee candidate, separate dal backlog approvato. Prima di inserirle come lavoro ufficiale verranno ricontrollate contro la vanilla 26.3, Paper/Geyser e i plugin già disponibili.
+Questi cinque moduli sono stati approvati e si aggiungono alla serie di miglioramenti dei mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
 
-- **Sniffer Garden** — gli sniffers riconoscono un giardino archeobotanico costruito dal giocatore, scavano solo nell’area autorizzata, fanno emergere i semi vanilla e tornano al giardino invece di vagare senza scopo. Non sarebbe un sistema di loot custom.
+- **Sniffer Garden** — gli sniffers riconoscono un giardino archeobotanico costruito dal giocatore, scavano solo nell’area autorizzata, fanno emergere i semi vanilla e tornano al giardino invece di vagare senza scopo. Non sarà un sistema di loot custom.
 - **Phantom Roosts** — i phantom hanno roost visibili in torri o rovine abbandonate; il giocatore può esplorarli e neutralizzarli per ridurre la pressione notturna, trasformando il mob da fastidio casuale in obiettivo di esplorazione.
-- **Frog Wetlands** — rane e girini riconoscono una zona umida costruita dal giocatore, si concentrano lì, depongono il frogspawn nell’acqua adatta e reagiscono all’inquinamento o alle minacce senza diventare pet.
+- **Frog Wetlands** — rane e girini riconoscono una zona umida costruita dal giocatore, si concentrano lì, depongono il frogspawn nell’acqua adatta e reagiscono alle minacce senza diventare pet.
 - **Hoglin Herds** — le mandrie di hoglin hanno un esemplare guida, difendono il territorio delle Crimson Forest e fuggono insieme davanti a warped fungus, portali o respawn anchor.
 - **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
 
@@ -631,6 +631,11 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Mooshroom Pasture | 8 | Approvata, da definire | Da testare | Da testare |
 | Ravager Siege | 8 | Approvata, da definire | Da testare | Da testare |
 | Snow Golem Winterkeeper | 8 | Approvata, da definire | Da testare | Da testare |
+| Sniffer Garden | 8 | Approvata, da definire | Da testare | Da testare |
+| Phantom Roosts | 8 | Approvata, da definire | Da testare | Da testare |
+| Frog Wetlands | 8 | Approvata, da definire | Da testare | Da testare |
+| Hoglin Herds | 8 | Approvata, da definire | Da testare | Da testare |
+| Drowned Coastal Patrol | 8 | Approvata, da definire | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -755,6 +760,11 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare Mooshroom Pasture.
 - [x] Approvare Ravager Siege.
 - [x] Approvare Snow Golem Winterkeeper.
+- [x] Approvare Sniffer Garden.
+- [x] Approvare Phantom Roosts.
+- [x] Approvare Frog Wetlands.
+- [x] Approvare Hoglin Herds.
+- [x] Approvare Drowned Coastal Patrol.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
 - [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
 - [ ] Implementare un modulo alla volta senza creare nuove entità.
@@ -860,4 +870,4 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Approvati quattro miglioramenti per mob vanilla esistenti: Dolphin Navigator, Strider Convoy, Bee Pollination e Armadillo Alarm. Restano da definire e implementare, senza nuove entità o modelli.
 - 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Bat Echolocation, Pufferfish Sentinels, Polar Bear Families con cavalcatura adulta, Rabbit Burrows, Guardian Ecosystem e Stray Hunter Behavior. La cavalcatura dell’orso richiederà un prototipo di guida Java + PlayStation.
 
-- 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege e Snow Golem Winterkeeper. Registrate inoltre cinque proposte non ancora approvate: Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol.
+- 2026-12-27 — Approvati altri undici miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol. Tutti restano da definire, implementare e testare.
