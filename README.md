@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.19.2
-- Ultima build del codice 0.19.2: in verifica CI; le ricette duplicate di sella e Name Tag sono state rimosse
-- Stato: sedici MVP già pronti per il test; Pufferfish Sentinels implementato e in verifica CI; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Ultima build del codice 0.19.2: riuscita nella run 220, artifact `VanillaFixes-5855b8e9f474563063a346d30febf91db3578058`; le ricette duplicate di sella e Name Tag sono state rimosse
+- Stato: diciassette MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: completare la verifica CI e preparare il test di Pufferfish Sentinels; il prototipo crossplay Real Wagon resta il lavoro successivo
+- Prossimo lavoro: testare Pufferfish Sentinels; poi si passerà al prossimo mob approvato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -134,7 +134,7 @@ Questi cinque moduli sono stati approvati e si aggiungono alla serie di migliora
 - **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
 
 
-#### Pufferfish Sentinels — implementazione in verifica CI
+#### Pufferfish Sentinels — implementazione pronta al test
 
 - Un pufferfish normale diventa sentinella quando un giocatore interagisce con lui a mano vuota.
 - La sentinella deve trovarsi in acqua, salvo disattivazione di require-water.
@@ -631,7 +631,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bee Pollination | 8 | Approvata, da definire | Da testare | Da testare |
 | Armadillo Alarm | 8 | Approvata, da definire | Da testare | Da testare |
 | Bat Echolocation | 8 | Approvata, da definire | Da testare | Da testare |
-| Pufferfish Sentinels | 8 | Implementata, build in verifica | Da testare | Da testare |
+| Pufferfish Sentinels | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
 | Rabbit Burrows | 8 | Approvata, da definire | Da testare | Da testare |
 | Guardian Ecosystem | 8 | Approvata, da definire | Da testare | Da testare |
@@ -756,7 +756,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Approvare Bat Echolocation.
 - [x] Approvare Pufferfish Sentinels.
-- [x] Implementare Pufferfish Sentinels (build in verifica).
+- [x] Implementare Pufferfish Sentinels (pronta al test).
 - [x] Approvare Polar Bear Families e cavalcatura adulta.
 - [x] Approvare Rabbit Burrows.
 - [x] Approvare Guardian Ecosystem.
@@ -785,7 +785,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.1 è la run 206; l’artifact pubblicato è `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17947259397/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.2 è la run 220; l’artifact pubblicato è `VanillaFixes-5855b8e9f474563063a346d30febf91db3578058` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17981031246/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e Pufferfish Sentinels, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -884,4 +884,4 @@ Un plugin è pronto per la fase di test quando:
 
 - 2026-12-27 — Approvati altri undici miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol. Tutti restano da definire, implementare e testare.
 
-- 2026-12-27 — Avviata l’implementazione di Pufferfish Sentinels: interazione a mano vuota per attivare la sentinella, rilevamento configurabile di giocatori e mob ostili, allarme vanilla con persistenza PDC e checklist Java/PlayStation. Build 0.19.2 in verifica CI.
+- 2026-12-27 — Avviata l’implementazione di Pufferfish Sentinels: interazione a mano vuota per attivare la sentinella, rilevamento configurabile di giocatori e mob ostili, allarme vanilla con persistenza PDC e checklist Java/PlayStation. Build 0.19.2 riuscita nella run 220, artifact VanillaFixes-5855b8e9f474563063a346d30febf91db3578058.
