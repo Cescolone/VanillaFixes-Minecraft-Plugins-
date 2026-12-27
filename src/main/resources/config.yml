@@ -271,6 +271,22 @@ alpha-wolf:
 
 
 
+# Dolphin Navigator
+# Interagisci con un delfino usando merluzzo o salmone crudo per avviare la guida.
+# Le destinazioni vengono registrate con /vanillafixes dolphin-destination set <nome>.
+dolphin-navigator:
+  enabled: true
+  group-radius: 24.0
+  circle-duration-ticks: 60
+  circle-radius: 3.0
+  navigation-speed: 1.0
+  arrival-distance: 6.0
+  max-guidance-ticks: 3600
+  signal-period-ticks: 20
+  require-raw-fish: true
+  consume-fish: true
+
+
 # Real Wagon - prototipo crossplay
 # Rimane disattivato finché il prototipo Java/Geyser/PlayStation non viene validato.
 # Il registro UUID viene letto anche dall'estensione Geyser:

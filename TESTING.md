@@ -300,14 +300,18 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Queste sezioni descrivono i test futuri: i tre moduli non sono ancora implementati.
+Bee Pollination e Bat Echolocation sono ancora da implementare. Dolphin Navigator è in verifica CI e va testato come primo modulo.
 
 ### Dolphin Navigator
 
+- [ ] Usare `/vanillafixes dolphin-destination set porto` in una zona d’acqua e verificare `/vanillafixes dolphin-destination list`.
 - [ ] Provare con un gruppo di almeno due giocatori Java.
+- [ ] Interagire con il delfino usando merluzzo o salmone crudo e verificare che il pesce venga consumato.
 - [ ] Verificare che il delfino scelga un solo giocatore come leader.
 - [ ] Verificare che giri attorno al leader prima di partire.
 - [ ] Verificare che conduca tutto il convoglio verso la zona-obiettivo configurata più vicina.
+- [ ] Verificare che una destinazione in un altro mondo non venga scelta.
+- [ ] Verificare `/vanillafixes dolphin-destination remove porto` e il messaggio quando non esistono destinazioni.
 - [ ] Ripetere con giocatori Java e Bedrock/PlayStation nello stesso gruppo.
 
 ### Bee Pollination

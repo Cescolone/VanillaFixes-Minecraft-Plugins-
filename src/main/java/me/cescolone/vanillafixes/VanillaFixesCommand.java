@@ -35,6 +35,51 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
             return true;
         }
 
+        if (args.length >= 2 && args[0].equalsIgnoreCase("dolphin-destination")) {
+            DolphinNavigatorListener navigator = plugin.getDolphinNavigatorListener();
+            if (navigator == null) {
+                sender.sendMessage(ChatColor.RED + "Dolphin Navigator non è disponibile.");
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("list")) {
+                List<String> destinations = navigator.listDestinations();
+                sender.sendMessage(ChatColor.AQUA + "Destinazioni Dolphin: "
+                        + (destinations.isEmpty() ? "nessuna" : String.join(", ", destinations)));
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("set")) {
+                if (!(sender instanceof org.bukkit.entity.Player player)) {
+                    sender.sendMessage(ChatColor.RED + "Questo comando richiede un giocatore.");
+                    return true;
+                }
+                if (args.length < 3) {
+                    sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes dolphin-destination set <nome>");
+                    return true;
+                }
+                if (navigator.setDestination(player, args[2])) {
+                    sender.sendMessage(ChatColor.GREEN + "Zona Dolphin registrata: " + args[2]);
+                } else {
+                    sender.sendMessage(ChatColor.RED + "Nome destinazione non valido.");
+                }
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("remove")) {
+                if (args.length < 3) {
+                    sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes dolphin-destination remove <nome>");
+                    return true;
+                }
+                if (navigator.removeDestination(args[2])) {
+                    sender.sendMessage(ChatColor.GREEN + "Zona Dolphin rimossa: " + args[2]);
+                } else {
+                    sender.sendMessage(ChatColor.RED + "Destinazione non trovata.");
+                }
+                return true;
+            }
+        }
+
         if (args.length >= 2 && args[0].equalsIgnoreCase("wagon-prototype")) {
             if (!(sender instanceof org.bukkit.entity.Player player)) {
                 sender.sendMessage(ChatColor.RED + "Questo comando richiede un giocatore.");
@@ -62,7 +107,7 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
             }
         }
 
-        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload oppure /vanillafixes wagon-prototype spawn|remove");
+        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload, dolphin-destination set|list|remove oppure wagon-prototype spawn|remove");
         return true;
     }
 
@@ -78,7 +123,11 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
         }
 
         if (args.length == 1) {
-            return List.of("reload", "wagon-prototype");
+            return List.of("reload", "dolphin-destination", "wagon-prototype");
+        }
+
+        if (args.length == 2 && args[0].equalsIgnoreCase("dolphin-destination")) {
+            return List.of("set", "list", "remove");
         }
 
         if (args.length == 2 && args[0].equalsIgnoreCase("wagon-prototype")) {

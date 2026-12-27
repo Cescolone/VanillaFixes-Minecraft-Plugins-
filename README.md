@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.19.3
-- Ultima build del codice 0.19.3: riuscita nella run 222, artifact `VanillaFixes-3ab582e3f15c223774e6b6533216b926bfab243e`; Pufferfish Sentinels è stato rimosso dal codice attivo
-- Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.20.0
+- Ultima build stabile: run 222, artifact `VanillaFixes-3ab582e3f15c223774e6b6533216b926bfab243e`; Dolphin Navigator è in verifica CI
+- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator in implementazione e verifica CI; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: scegliere e sviluppare il prossimo mob approvato
+- Prossimo lavoro: completare la verifica di Dolphin Navigator; poi sviluppare Bee Pollination e Bat Echolocation
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -105,7 +105,7 @@ Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e int
 #### Specifiche approvate — Dolphin, Bee e Bat
 
 
-- **Dolphin Navigator:** in un gruppo di giocatori il delfino seleziona un leader valido, gli gira attorno per alcuni istanti e poi guida barca/convoglio verso la destinazione configurata dal server più vicina. La destinazione non sarà scelta casualmente: sarà una zona-obiettivo registrata dal progetto.
+- **Dolphin Navigator:** implementazione in corso. Il comando `/vanillafixes dolphin-destination set <nome>` registra una zona-obiettivo nella posizione dell’admin. Quando un giocatore interagisce con un delfino usando merluzzo o salmone crudo, il sistema raccoglie il gruppo vicino, sceglie il giocatore più vicino al delfino come leader, gli gira attorno e poi guida il delfino verso la destinazione configurata più vicina nello stesso mondo. Il gruppo riceve segnali direzionali server-side.
 - **Bee Pollination:** il polline non aumenterà solo la produzione degli alveari. Una visita completata potrà dare un impulso di crescita a coltivazioni e sapling vicini, con limite e cooldown configurabili per evitare crescita istantanea o squilibrata.
 - **Bat Echolocation:** il segnale principale sarà un impulso di particelle vanilla colorate, uguale nella forma ma diverso nel colore: blu = grotta o grande cavità, verde = uscita naturale o superficie raggiungibile, viola = struttura o punto d’interesse sotterraneo. Il segnale sarà server-side, visibile anche a Bedrock/PlayStation tramite Geyser e senza resource pack; il test reale dovrà confermare la resa dei colori.
 
@@ -622,7 +622,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bedrock Action Layer | 7 | Approvata, da definire | Da testare | Da testare |
 | Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
-| Dolphin Navigator | 8 | Approvata, da definire | Da testare | Da testare |
+| Dolphin Navigator | 8 | Implementata, build in verifica | Da testare | Da testare |
 | Bee Pollination | 8 | Approvata, da definire | Da testare | Da testare |
 | Bat Echolocation | 8 | Approvata, da definire | Da testare | Da testare |
 | Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
@@ -744,6 +744,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare Stray Hunter Behavior.
 
 - [x] Approvare Dolphin Navigator.
+- [x] Implementare Dolphin Navigator (build in verifica).
 - [x] Approvare Bee Pollination.
 - [ ] Rivedere Axolotl Reef Guardian (non approvata).
 - [ ] Rivedere Sniffer Garden (non approvata).
@@ -865,3 +866,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Revisione backlog mob: eliminati Strider Convoy, Armadillo Alarm, Rabbit Burrows, Guardian Ecosystem, Turtle Sanctuary, Witch Hut Life, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper e Frog Wetlands. Axolotl Reef Guardian e Sniffer Garden spostati in revisione e non approvati.
 
 - 2026-12-27 — Revisionate le specifiche di Dolphin Navigator, Bee Pollination e Bat Echolocation: il delfino sceglie un leader del gruppo e conduce alla zona configurata più vicina; le api accelerano raccolti e sapling; i pipistrelli usano segnali colorati blu/verde/viola visibili anche a Bedrock.
+
+- 2026-12-27 — Avviata l’implementazione di Dolphin Navigator: destinazioni configurabili con comando admin, selezione del leader del gruppo, giro attorno al leader, guida verso la destinazione più vicina e segnali direzionali server-side. Versione 0.20.0 in verifica CI.
