@@ -39,6 +39,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private PolarBearFamiliesListener polarBearFamiliesListener;
     private StrayHunterBehaviorListener strayHunterBehaviorListener;
     private PhantomRoostListener phantomRoostListener;
+    private HoglinHerdsListener hoglinHerdsListener;
     private RealWagonPrototypeManager realWagonPrototypeManager;
     private RealWagonPrototypeListener realWagonPrototypeListener;
 
@@ -88,6 +89,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(strayHunterBehaviorListener, this);
         phantomRoostListener = new PhantomRoostListener(this);
         getServer().getPluginManager().registerEvents(phantomRoostListener, this);
+        hoglinHerdsListener = new HoglinHerdsListener(this);
+        getServer().getPluginManager().registerEvents(hoglinHerdsListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -126,6 +129,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (phantomRoostListener != null) {
             phantomRoostListener.shutdown();
+        }
+        if (hoglinHerdsListener != null) {
+            hoglinHerdsListener.shutdown();
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.shutdown();
@@ -198,6 +204,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (phantomRoostListener != null) {
             phantomRoostListener.reload();
+        }
+        if (hoglinHerdsListener != null) {
+            hoglinHerdsListener.reload();
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.reload();
