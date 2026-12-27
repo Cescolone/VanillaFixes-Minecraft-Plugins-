@@ -394,6 +394,8 @@ allay-logistics:
   scan-period-ticks: 10
   arrival-distance: 2.5
   assignment-radius: 8.0
+  idle-radius: 5.0
+  portal-search-radius: 12.0
   max-stack-per-trip: 64
 
 
