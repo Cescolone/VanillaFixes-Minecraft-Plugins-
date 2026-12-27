@@ -186,6 +186,40 @@ Il Real Wagon non verrà implementato direttamente nel plugin Paper finché non 
 - Il prototipo obbligatorio verrà eseguito prima del plugin completo: spawn del carro, visualizzazione corretta su Java e PlayStation, sedile del guidatore, sedile del passeggero, movimento, chunk unload/reload e attraversamento del portale.
 - Se il prototipo non supera PlayStation, ci fermeremo e sceglieremo una rappresentazione vanilla di fallback prima di sviluppare le casse, la carovana e la persistenza. Non verrà costruito un sistema completo da correggere dopo.
 
+## Sezione sperimentale — Dimensioni Bedrock oltre i limiti
+
+Questa idea è approvata solo come ricerca sperimentale e non fa parte delle funzionalità attive del plugin.
+
+### Obiettivo
+
+Rendere il Nether, l’End o altre dimensioni Java espanse realmente visibili e giocabili anche da Bedrock su PlayStation oltre il limite normalmente gestito da Geyser.
+
+### Stato e limiti attuali
+
+- Stato: idea sperimentale, non implementata e non pronta al test.
+- Un normale plugin Paper/Spigot non può modificare i limiti verticali del client Bedrock.
+- Geyser documenta che, nelle dimensioni diverse dall’Overworld, le altezze sotto Y=0 e sopra Y=256 non sono gestibili correttamente.
+- Non verrà presentata come una funzione risolta finché non sarà provata su una PlayStation reale.
+- Non verrà inserita tra i plugin attivi, né verrà usata per promettere compatibilità del Nether espanso.
+
+### Ipotesi tecnica futura
+
+L’unica strada plausibile sarebbe una modifica profonda o un fork di Geyser, con possibile rimappatura della dimensione Java su una dimensione Bedrock capace di gestire un intervallo più ampio. Sarebbe necessario verificare anche cielo, nebbia, fisica, portali, coordinate, entità, blocchi, redstone e sincronizzazione tra Java e Bedrock.
+
+Questa soluzione non sarebbe un semplice plugin del server e potrebbe non conservare il comportamento originale del Nether o dell’End. Resource pack e custom content da soli non bastano a superare il limite del client.
+
+### Criterio di accettazione
+
+Il progetto potrà avanzare solo dopo un prototipo separato che dimostri, su PlayStation:
+
+- caricamento e visualizzazione dei chunk oltre Y=256;
+- movimento, collisioni e interazione con i blocchi;
+- entità, combattimento, veicoli e portali;
+- sincronizzazione con giocatori Java nella stessa area;
+- riconnessione e caricamento dei chunk senza vuoti o desync.
+
+Finché questi test non sono superati, l’idea resta classificata come ricerca ad alto rischio e non modifica il requisito principale del progetto: compatibilità affidabile Java + Bedrock tramite Geyser.
+
 ## Elementi esclusi
 
 ### Proposte generiche non adottate
@@ -510,6 +544,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Mob Nests & Territories | 5 | Prototipo tecnico in revisione, non pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Attività Vanilla Profonde | 6 | Approvata, da definire | Da testare | Da testare |
+| Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
 ## Roadmap
@@ -589,6 +624,16 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Verificare che ogni modulo non duplichi funzioni vanilla o plugin già esistenti.
 - [ ] Implementare i moduli approvati.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
+
+### Fase sperimentale — Geyser Extended Dimensions
+
+- [x] Registrare l’idea come ricerca sperimentale.
+- [ ] Studiare i limiti attuali di Geyser e Bedrock per Nether, End e dimensioni custom.
+- [ ] Preparare un prototipo separato, senza coinvolgere la build attiva del plugin.
+- [ ] Verificare su PlayStation le coordinate oltre Y=256.
+- [ ] Verificare chunk, blocchi, entità, portali e sincronizzazione Java/Bedrock.
+- [ ] Decidere se la soluzione è tecnicamente sostenibile.
+- [ ] Non dichiarare la funzione pronta senza test reali su PlayStation.
 
 ## Documentazione di test
 
@@ -684,3 +729,4 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Verificato il panorama dei plugin Paper/Spigot: tombe, tree feller, auto-replant, protezione raccolti, stazioni per carrelli, statistiche animali e pesca hanno già soluzioni dedicate; non vengono aggiunti come doppioni.
 
 - 2026-12-27 — Approvata la nuova area Attività Vanilla Profonde: tiro con l’arco, addestramento delle guardie, gare con cavalli e carri, percorsi di esplorazione con mappe, fiere e mercati temporanei nei villaggi. Tutti i moduli restano da definire e implementare.
+- 2026-12-27 — Aggiunta una sezione sperimentale per studiare la possibilità di rendere Nether, End o dimensioni custom oltre Y=256 realmente giocabili da Bedrock su PlayStation; non è una funzione implementata e richiederà un prototipo/fork Geyser separato.
