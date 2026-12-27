@@ -18,8 +18,8 @@ Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/G
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
-- [ ] Craftare una sella.
-- [ ] Craftare una name tag.
+Le ricette di sella e Name Tag sono vanilla in Minecraft 26.3 e non vengono testate come aggiunte del plugin.
+
 - [ ] Craftare elmo, corazza, gambali e stivali in chainmail.
 - [ ] Craftare armature del cavallo in pelle, ferro, oro e diamante.
 - [ ] Verificare che gli oggetti ottenuti siano utilizzabili normalmente.
