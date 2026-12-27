@@ -151,6 +151,11 @@ public final class PhantomRoostListener implements Listener {
             return;
         }
 
+        if (isSuppressedArea(phantom.getLocation())) {
+            event.setCancelled(true);
+            return;
+        }
+
         Roost roost = findActiveRoost(phantom.getLocation());
         if (roost != null) {
             markPhantom(phantom, roost);
@@ -236,10 +241,19 @@ public final class PhantomRoostListener implements Listener {
 
     private Roost findActiveRoost(Location location) {
         Roost roost = findNearestRoost(location);
-        if (roost == null || roost.suppressedUntil() > Bukkit.getCurrentTick()) {
+        if (roost == null
+                || roost.suppressedUntil() > Bukkit.getCurrentTick()
+                || roost.block() == null
+                || roost.block().getType() != Material.SOUL_CAMPFIRE) {
             return null;
         }
         return roost;
+    }
+
+    private boolean isSuppressedArea(Location location) {
+        Roost roost = findNearestRoost(location);
+        return roost != null
+                && roost.suppressedUntil() > Bukkit.getCurrentTick();
     }
 
     private Roost findNearestRoost(Location location) {
