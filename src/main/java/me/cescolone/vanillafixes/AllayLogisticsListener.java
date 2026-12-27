@@ -519,13 +519,24 @@ public final class AllayLogisticsListener implements Listener {
     }
 
     private boolean hasSupportedContainer(Block block) {
-        if (block == null
-                || (block.getType() != Material.CHEST
-                && block.getType() != Material.TRAPPED_CHEST
-                && block.getType() != Material.BARREL)) {
+        if (block == null) {
             return false;
         }
+
+        Material type = block.getType();
+        if (type != Material.BARREL
+                && type != Material.CHEST
+                && type != Material.TRAPPED_CHEST
+                && !isCopperChest(type)) {
+            return false;
+        }
+
         return block.getState() instanceof Container;
+    }
+
+    private boolean isCopperChest(Material type) {
+        String name = type.name();
+        return name.equals("COPPER_CHEST") || name.endsWith("_COPPER_CHEST");
     }
 
     private Inventory stationInventory(Station station) {
