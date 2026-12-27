@@ -12,8 +12,8 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.19.0
-- Ultima build del codice 0.19.0: riuscita nella run 201, artifact `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077`; include il prototipo Real Wagon, mentre Mob Nests & Territories resta escluso
+- Versione del plugin in sviluppo: 0.19.1
+- Ultima build del codice verificata: 0.19.0 nella run 201, artifact `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077`; la versione 0.19.1 è in verifica CI dopo la rimozione delle ricette ridondanti
 - Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: testare il prototipo crossplay Real Wagon; il carro completo resta rimandato finché il prototipo non supera Java e PlayStation tramite Geyser
@@ -122,8 +122,7 @@ Controllo collisioni con le ricette vanilla:
 
 ### Vanilla Plus — Ricette e blocchi
 
-- Ricetta per le selle.
-- Ricetta per le name tag.
+- Sella e Name Tag: già disponibili con ricette vanilla in Minecraft 26.3; non vengono duplicate dal plugin.
 - Ricetta per le armature in chainmail.
 - Ricetta per le armature dei cavalli.
 - Utilità completa per il fletching table.
@@ -184,10 +183,10 @@ Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione 
 
 Ricette configurabili per:
 
-- sella;
-- name tag;
 - elmo, corazza, gambali e stivali in chainmail;
 - armatura del cavallo in pelle, ferro, oro e diamante.
+
+La sella e la Name Tag non vengono aggiunte dal plugin: in Minecraft 26.3 sono già ricette vanilla.
 
 Le ricette sono disattivabili e modificabili nel file di configurazione. Shape, ingredienti, materiali e quantità vengono validati al caricamento.
 
@@ -545,7 +544,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.0 è la run 201; l’artifact pubblicato è `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17935450423/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build verificata del codice è la 0.19.0 nella run 201; la 0.19.1 è in verifica CI. L’artifact pubblicato precedente è `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17935450423/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -629,3 +628,5 @@ Un plugin è pronto per la fase di test quando:
 
 
 - 2026-12-26 — Definito il layout del carro completo: due posti anteriori per guidatore e passeggero, due posti posteriori su panche contrapposte (uno di fronte all’altro), quattro giocatori totali; il mockup visivo è solo riferimento estetico e non rappresenta l’implementazione attuale.
+
+- 2026-12-27 — Verificato sulle note ufficiali di Minecraft 26.3 che sella e Name Tag sono già craftabili in vanilla; rimosse dal plugin le ricette duplicate e aggiornata la versione a 0.19.1. La sella usa 3 cuoio + 1 lingotto di ferro, la Name Tag 1 carta + 1 pepita metallica.
