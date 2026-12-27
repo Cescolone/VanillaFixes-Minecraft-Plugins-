@@ -12,8 +12,8 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.28.0
-- Ultima build del codice 0.28.0: riuscita nella run 279, artifact VanillaFixes-694061a11e5b73e120dd972cb8f5a482b7fd5701; Allay Logistics Network e i sette mob attivi sono pronti per il test pratico
+- Versione del plugin in sviluppo: 0.29.0
+- Ultima build del codice 0.29.0: riuscita nella run 284, artifact VanillaFixes-ac97853446e191574db6267a59b80f95a490caf6; Allay Logistics Network e i sette mob attivi sono pronti per il test pratico
 - Stato: Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Allay Logistics Network e sui sette mob pronti
@@ -148,13 +148,16 @@ Queste idee non sono confermate: restano salvate solo per una valutazione futura
 
 La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere oggetti compatibili) resta vanilla. Il plugin aggiunge una rete esplicita di trasporto dell’intero contenuto tra contenitori, senza resource pack, cartelli o oggetti custom.
 
-- Una stazione è un **Note Block con Chest, Trapped Chest o Barrel direttamente sotto**.
+- Una stazione è un **Note Block con Chest, Trapped Chest, Copper Chest o Barrel direttamente sotto**.
+- Sono supportate anche le **chest doppie**: il plugin usa l’inventario completo da 54 slot come un’unica sorgente o destinazione.
+- Sono supportate Copper Chest normali, esposte, weathered, oxidized e tutte le versioni waxed disponibili in Paper 26.3.
 - Con mano vuota e Shift + click destro sul Note Block si registra/seleziona la stazione sorgente; un secondo Shift + click su un’altra stazione crea il collegamento.
 - I Note Block non registrati restano vanilla e non vengono intercettati.
-- La versione 0.28.0 gestisce una tratta diretta per stazione sorgente; per reti più grandi si usano stazioni relay.
+- La versione 0.29.0 gestisce una tratta diretta per stazione sorgente; per reti più grandi si usano stazioni relay.
 - La distanza predefinita è **256 blocchi**, configurabile fino al limite assoluto di **512 blocchi**.
-- Dopo il collegamento, si fa Shift + click destro a mano vuota su un Allay vicino alla sorgente: non serve più un oggetto-filtro.
-- L’Allay trasferisce progressivamente **tutto il contenuto della chest/barrel sorgente**, inclusi materiali diversi e stack differenti, verso il contenitore di destinazione.
+- Dopo il collegamento, si fa Shift + click destro a mano vuota su un Allay vicino alla sorgente: non serve un oggetto-filtro.
+- L’Allay trasferisce progressivamente tutto il contenuto della chest/barrel sorgente, inclusi materiali diversi e stack differenti, verso il contenitore di destinazione.
+- Una Copper Chest B può quindi funzionare come deposito centrale; il Copper Golem può poi smistare gli oggetti nelle chest del magazzino.
 - Il movimento usa il pathfinding Paper: niente teleport, niente entità custom e nessun drop artificiale.
 - Se il chunk della sorgente/destinazione non è caricato, la stazione è rotta o l’inventario di arrivo è pieno, il viaggio si mette in pausa e ritenta senza duplicare o perdere il carico.
 - Quando la sorgente torna ad avere oggetti, l’Allay riprende automaticamente; il collegamento resta a senso unico sorgente → destinazione.
@@ -786,7 +789,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.28.0 è la run 279; l’artifact pubblicato è VanillaFixes-694061a11e5b73e120dd972cb8f5a482b7fd5701 (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18001899937/zip). Include Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre registrazione stazioni, collegamento sorgente-destinazione, trasferimento dell’intero contenuto misto chest-to-chest, pausa con chunk scarichi/inventario pieno e verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.29.0 è la run 284; l’artifact pubblicato è VanillaFixes-ac97853446e191574db6267a59b80f95a490caf6 (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18003337041/zip). Include Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre registrazione stazioni, chest doppie, Copper Chest, trasferimento dell’intero contenuto misto chest-to-chest, deposito centrale per Copper Golem, pausa con chunk scarichi/inventario pieno e verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -819,6 +822,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-27 — Esteso Allay Logistics Network: supporto per chest doppie da 54 slot, Copper Chest e varianti ossidate/waxed. Una Copper Chest di destinazione può fungere da deposito centrale per il successivo smistamento del Copper Golem. Versione 0.29.0 compilata con successo nella run 284, artifact VanillaFixes-ac97853446e191574db6267a59b80f95a490caf6 pubblicato.
 
 - 2026-12-27 — Revisionata Allay Logistics Network su decisione dell’utente: rimosso l’oggetto-filtro; l’Allay trasferisce tutto il contenuto della sorgente, anche materiali misti, in più viaggi e riparte quando arrivano nuovi oggetti. Versione 0.28.0 compilata con successo nella run 279, artifact VanillaFixes-694061a11e5b73e120dd972cb8f5a482b7fd5701 pubblicato. Pronta per il test pratico Java + PlayStation/Geyser.
 
