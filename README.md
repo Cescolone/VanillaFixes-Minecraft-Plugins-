@@ -144,6 +144,20 @@ Queste idee non sono confermate: restano salvate solo per una valutazione futura
 - **Sniffer Garden** — possibile giardino archeobotanico in cui gli Sniffer scavano solo nell’area assegnata e fanno emergere semi vanilla.
 
 
+#### Allay Logistics Network — approvata come idea futura
+
+Questa idea resta approvata per uno sviluppo successivo alla fase di testing attuale.
+
+- Una stazione è un note block registrato esplicitamente con Shift + click, con un chest o barrel direttamente sotto.
+- Non servono cartelli, nomi manuali od oggetti custom: il plugin salva automaticamente mondo e coordinate.
+- I note block non registrati restano completamente vanilla.
+- I collegamenti tra stazioni sono diretti e scelti dal giocatore; un terzo note block non viene usato finché non viene registrato e collegato.
+- Distanza massima proposta per tratta: **256 blocchi** di default, configurabile fino a **512 blocchi**.
+- Per distanze superiori si usano stazioni relay intermedie.
+- L’Allay trasporta l’oggetto campione dal contenitore sorgente a quello della stazione di destinazione.
+- Chunk scarichi, stazioni rotte o contenitori pieni mettono il viaggio in pausa senza duplicare o perdere oggetti.
+- La logica sarà server-side, con contenitori vanilla e compatibilità Java + Bedrock/PlayStation tramite Geyser.
+
 #### Crossplay PlayStation
 
 - **Bedrock Action Layer** — controlli nativi Bedrock solo quando servono per le nostre meccaniche: scelta del sedile, trainante, aggancio, cassa o orientamento della slab. Non sarà un menu generico per tutto il server.
@@ -624,6 +638,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Build Suite completa | 7 | Approvata, da definire | Da testare | Da testare |
 | Bedrock Action Layer | 7 | Approvata, da definire | Da testare | Da testare |
 | Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
+| Allay Logistics Network | 9 | Approvata, da definire; sviluppo dopo il testing attuale | Da testare | Da testare |
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
 | Dolphin Navigator | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bee Pollination | 8 | Implementata, pronta al test | Da testare | Da testare |
@@ -733,6 +748,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare la Build Suite completa.
 - [x] Approvare Bedrock Action Layer.
 - [x] Approvare Crossplay Compatibility Probe.
+- [x] Approvare Allay Logistics Network con distanza 256–512 blocchi e relay per tratte lunghe.
 - [x] Approvare il fallback automatico Bedrock.
 - [ ] Verificare collisioni con funzioni vanilla e plugin già esistenti.
 - [ ] Definire la scheda tecnica di ogni modulo.
@@ -873,6 +889,7 @@ Un plugin è pronto per la fase di test quando:
 
 - 2026-12-27 — Revisione backlog mob: eliminati Strider Convoy, Armadillo Alarm, Rabbit Burrows, Guardian Ecosystem, Turtle Sanctuary, Witch Hut Life, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper e Frog Wetlands. Axolotl Reef Guardian e Sniffer Garden spostati in revisione e non approvati.
 
+- 2026-12-27 — Approvata Allay Logistics Network come idea futura: stazioni note block + chest/barrel registrate senza cartelli, collegamenti espliciti, distanza 256–512 blocchi e relay per tratte lunghe.
 - 2026-12-27 — Revisionate le specifiche di Dolphin Navigator, Bee Pollination e Bat Echolocation: il delfino sceglie un leader del gruppo e conduce alla zona configurata più vicina; le api accelerano raccolti e sapling; i pipistrelli usano segnali colorati blu/verde/viola visibili anche a Bedrock.
 
 - 2026-12-27 — Avviata l’implementazione di Dolphin Navigator: destinazioni configurabili con comando admin, selezione del leader del gruppo, giro attorno al leader, guida verso la destinazione più vicina e segnali direzionali server-side. Versione 0.20.0 compilata con successo nella run 228, artifact VanillaFixes-0744d17a56bf49dbe876b5e005c03b1aa4906e56.
