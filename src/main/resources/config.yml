@@ -357,6 +357,17 @@ stray-hunter:
     - FROZEN_PEAKS
 
 
+# Phantom Roosts
+# Il falò delle anime è un marker visibile su torri/rovine. Romperlo neutralizza il roost
+# e impedisce temporaneamente la generazione naturale di phantom nella zona.
+phantom-roosts:
+  enabled: true
+  roost-radius: 24.0
+  attraction-radius: 36.0
+  suppression-ticks: 24000
+  scan-period-ticks: 20
+
+
 # Real Wagon - prototipo crossplay
 # Rimane disattivato finché il prototipo Java/Geyser/PlayStation non viene validato.
 # Il registro UUID viene letto anche dall'estensione Geyser:
