@@ -463,7 +463,7 @@ public final class AllayLogisticsListener implements Listener {
             int remaining = item.getAmount() - amount;
             sourceInventory.setItem(
                     slot,
-                    remaining <= 0 ? null : item.asQuantity(remaining)
+                    remaining <= 0 ? null : quantity(item, remaining)
             );
 
             if (carriedAmount == 0) {
@@ -722,6 +722,12 @@ public final class AllayLogisticsListener implements Listener {
                             + exception.getMessage()
             );
         }
+    }
+
+    private ItemStack quantity(ItemStack original, int amount) {
+        ItemStack copy = original.clone();
+        copy.setAmount(amount);
+        return copy;
     }
 
     private Integer integer(Object value) {
