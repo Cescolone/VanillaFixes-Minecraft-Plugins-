@@ -379,6 +379,23 @@ hoglin-herds:
   scan-period-ticks: 20
 
 
+# Allay Logistics Network
+# Una stazione è un Note Block con Chest, Trapped Chest o Barrel direttamente sotto.
+# Shift + click sulla sorgente, poi Shift + click sulla destinazione per creare il collegamento.
+# Il collegamento è server-side: nessun cartello, oggetto custom o resource pack.
+# La distanza predefinita è 256 blocchi; può essere aumentata fino al limite assoluto di 512.
+# Se un chunk non è caricato o la destinazione è piena, l'Allay resta fermo senza perdere il carico.
+allay-logistics:
+  enabled: true
+  max-route-distance: 256.0
+  absolute-route-distance-limit: 512.0
+  movement-speed: 1.0
+  scan-period-ticks: 10
+  arrival-distance: 2.5
+  assignment-radius: 8.0
+  max-stack-per-trip: 64
+
+
 # Real Wagon - prototipo crossplay
 # Rimane disattivato finché il prototipo Java/Geyser/PlayStation non viene validato.
 # Il registro UUID viene letto anche dall'estensione Geyser:
