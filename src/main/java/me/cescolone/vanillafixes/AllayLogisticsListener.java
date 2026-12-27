@@ -366,47 +366,143 @@ public final class AllayLogisticsListener implements Listener {
             return;
         }
 
-        if (allay.getWorld() != source.location().getWorld()) {
-            return;
-        }
-
         if (state == null) {
             state = allayInventoryEmpty(allay)
                     ? STATE_WAIT_SOURCE
                     : STATE_TO_DESTINATION;
             data.set(stateKey, PersistentDataType.STRING, state);
+        } else if (STATE_WAIT_SOURCE.equals(state) && !allayInventoryEmpty(allay)) {
+            data.set(stateKey, PersistentDataType.STRING, STATE_TO_DESTINATION);
+            state = STATE_TO_DESTINATION;
         }
 
-        Location target;
+        if (isCrossWorldRoute(route)) {
+            processCrossWorldAllay(allay, data, state, source, destination);
+            return;
+        }
+
+        if (allay.getWorld() != source.location().getWorld()) {
+            return;
+        }
+
         if (STATE_TO_DESTINATION.equals(state)) {
-            target = destination.location();
-            if (arrivedAt(allay, target)) {
+            if (arrivedAt(allay, destination.location())) {
                 if (deliverCargo(allay, destination)) {
                     data.set(stateKey, PersistentDataType.STRING, STATE_TO_SOURCE);
                 }
                 return;
             }
-        } else if (STATE_TO_SOURCE.equals(state)) {
-            target = source.location();
-            if (arrivedAt(allay, target)) {
+            moveTo(allay, destination.location());
+            return;
+        }
+
+        if (STATE_TO_SOURCE.equals(state)) {
+            if (arrivedAt(allay, source.location())) {
                 data.set(stateKey, PersistentDataType.STRING, STATE_WAIT_SOURCE);
                 if (loadCargo(allay, source)) {
                     data.set(stateKey, PersistentDataType.STRING, STATE_TO_DESTINATION);
                 }
                 return;
             }
-        } else {
-            data.set(stateKey, PersistentDataType.STRING, STATE_WAIT_SOURCE);
+            moveTo(allay, source.location());
+            return;
+        }
+
+        if (arrivedAt(allay, source.location())) {
+            if (loadCargo(allay, source)) {
+                data.set(stateKey, PersistentDataType.STRING, STATE_TO_DESTINATION);
+            }
+            return;
+        }
+
+        if (hasSourceCargo(source)
+                || allay.getLocation().distanceSquared(source.location()) > idleRadius * idleRadius) {
+            moveTo(allay, source.location());
+        }
+    }
+
+    private void processCrossWorldAllay(
+            Allay allay,
+            PersistentDataContainer data,
+            String state,
+            Station source,
+            Station destination
+    ) {
+        Location sourcePortal = nearbyNetherPortal(source);
+        Location destinationPortal = nearbyNetherPortal(destination);
+        if (sourcePortal == null || destinationPortal == null) {
+            return;
+        }
+
+        if (STATE_TO_DESTINATION.equals(state)) {
+            if (allay.getWorld() != destination.location().getWorld()) {
+                if (arrivedAt(allay, sourcePortal)) {
+                    teleportThroughPortal(allay, destinationPortal);
+                } else {
+                    moveTo(allay, sourcePortal);
+                }
+                return;
+            }
+
+            if (arrivedAt(allay, destination.location())) {
+                if (deliverCargo(allay, destination)) {
+                    data.set(stateKey, PersistentDataType.STRING, STATE_TO_SOURCE);
+                }
+                return;
+            }
+
+            moveTo(allay, destination.location());
+            return;
+        }
+
+        if (STATE_TO_SOURCE.equals(state)) {
+            if (allay.getWorld() != source.location().getWorld()) {
+                if (arrivedAt(allay, destinationPortal)) {
+                    teleportThroughPortal(allay, sourcePortal);
+                } else {
+                    moveTo(allay, destinationPortal);
+                }
+                return;
+            }
+
             if (arrivedAt(allay, source.location())) {
+                data.set(stateKey, PersistentDataType.STRING, STATE_WAIT_SOURCE);
                 if (loadCargo(allay, source)) {
                     data.set(stateKey, PersistentDataType.STRING, STATE_TO_DESTINATION);
                 }
                 return;
             }
-            target = source.location();
+
+            moveTo(allay, source.location());
+            return;
         }
 
-        allay.getPathfinder().moveTo(target, movementSpeed);
+        if (allay.getWorld() != source.location().getWorld()) {
+            if (arrivedAt(allay, destinationPortal)) {
+                teleportThroughPortal(allay, sourcePortal);
+            } else {
+                moveTo(allay, destinationPortal);
+            }
+            return;
+        }
+
+        if (arrivedAt(allay, source.location())) {
+            if (loadCargo(allay, source)) {
+                data.set(stateKey, PersistentDataType.STRING, STATE_TO_DESTINATION);
+            }
+            return;
+        }
+
+        if (hasSourceCargo(source)
+                || allay.getLocation().distanceSquared(source.location()) > idleRadius * idleRadius) {
+            moveTo(allay, source.location());
+        }
+    }
+
+    private void moveTo(Allay allay, Location target) {
+        if (target != null) {
+            allay.getPathfinder().moveTo(target, movementSpeed);
+        }
     }
 
     private boolean loadCargo(Allay allay, Station source) {
