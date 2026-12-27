@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.28.0 è riuscita nella run 279; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.29.0 è riuscita nella run 284; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -399,7 +399,9 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 La parte base dell’Allay resta vanilla. Il plugin aggiunge il trasporto esplicito dell’intero contenuto tra stazioni; non servono cartelli, mod client, resource pack o comandi per i giocatori.
 
-- [ ] Posizionare un Note Block con una Chest, Trapped Chest o Barrel direttamente sotto.
+- [ ] Posizionare un Note Block con una Chest, Trapped Chest, Copper Chest o Barrel direttamente sotto.
+- [ ] Creare una chest doppia e verificare che una sola stazione legga l’inventario completo da 54 slot.
+- [ ] Provare Copper Chest normale, exposed, weathered, oxidized e le varianti waxed come sorgente e destinazione.
 - [ ] Con mano vuota fare Shift + click destro sul Note Block e verificare il messaggio di registrazione/selezione.
 - [ ] Registrare una seconda stazione e fare Shift + click destro su di essa per collegarla alla sorgente.
 - [ ] Verificare che un Note Block senza contenitore sotto resti vanilla e non venga registrato.
@@ -407,13 +409,14 @@ La parte base dell’Allay resta vanilla. Il plugin aggiunge il trasporto esplic
 - [ ] Verificare una tratta configurata a 512 blocchi e verificare che una distanza superiore venga rifiutata.
 - [ ] Fare Shift + click destro a mano vuota su un Allay entro 8 blocchi dalla sorgente.
 - [ ] Verificare che l’Allay venga assegnato senza consumare oggetti e senza richiedere un filtro.
-- [ ] Mettere nella chest sorgente materiali diversi, con stack di dimensioni diverse.
+- [ ] Mettere nella sorgente materiali diversi, con stack di dimensioni diverse.
 - [ ] Verificare che l’Allay trasferisca progressivamente tutti gli stack, uno per viaggio, senza saltare i materiali diversi.
 - [ ] Verificare che l’Allay segua il pathfinding senza teleport e che la sorgente venga svuotata progressivamente.
 - [ ] Verificare che il contenuto venga inserito nella chest di destinazione e che l’Allay torni alla sorgente.
+- [ ] Usare una Copper Chest doppia come B e verificare che il Copper Golem possa poi smistare gli oggetti nelle chest del magazzino.
 - [ ] Verificare che una sorgente vuota faccia restare l’Allay in attesa.
 - [ ] Aggiungere nuovi oggetti alla sorgente e verificare che l’Allay riparta automaticamente.
-- [ ] Riempire la chest di destinazione e verificare che l’Allay si fermi senza perdere o duplicare il carico, poi riparta liberando spazio.
+- [ ] Riempire la destinazione e verificare che l’Allay si fermi senza perdere o duplicare il carico, poi riparta liberando spazio.
 - [ ] Rompere Note Block o contenitore e verificare che la stazione/rotta venga rimossa senza errori.
 - [ ] Scaricare il chunk di sorgente o destinazione e verificare la pausa sicura; ricaricarlo e verificare la ripresa.
 - [ ] Riavviare il server e verificare che stazioni e collegamenti restino presenti in allay-logistics.yml.
