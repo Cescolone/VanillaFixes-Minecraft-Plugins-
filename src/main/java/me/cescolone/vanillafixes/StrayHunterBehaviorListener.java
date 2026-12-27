@@ -164,7 +164,7 @@ public final class StrayHunterBehaviorListener implements Listener {
         Player nearest = null;
         double nearestDistance = Double.MAX_VALUE;
         for (Player player : stray.getWorld().getPlayers()) {
-            if (player.isDead() || player.getGameMode().isInvulnerable()) {
+            if (player.isDead() || player.getGameMode() == org.bukkit.GameMode.SPECTATOR) {
                 continue;
             }
 
