@@ -762,7 +762,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare Allay Logistics Network con distanza 256–512 blocchi e relay per tratte lunghe.
 - [x] Approvare il fallback automatico Bedrock.
 - [ ] Verificare collisioni con funzioni vanilla e plugin già esistenti.
-- [x] Definire e implementare Allay Logistics Network: stazioni, collegamenti, filtro, pathfinding e pausa sicura.
+- [x] Definire e implementare Allay Logistics Network: stazioni, collegamenti, trasporto completo, pathfinding e pausa sicura.
 - [x] Approvare Allay Logistics Interdimensionale con ritorno automatico alla stazione A e permanenza entro 5 blocchi quando inattivo.
 - [ ] Implementare passaggio Overworld/Nether tramite portali vanilla e persistenza del carico.
 - [ ] Definire la scheda tecnica degli altri moduli.
