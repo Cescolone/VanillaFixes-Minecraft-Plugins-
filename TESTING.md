@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Dolphin Navigator e Bee Pollination sono pronti per il test. Bat Echolocation è in verifica CI.
+Dolphin Navigator, Bee Pollination e Bat Echolocation sono pronti per il test pratico. La build 0.22.0 è riuscita nella run 235; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -321,14 +321,13 @@ Dolphin Navigator e Bee Pollination sono pronti per il test. Bat Echolocation è
 - [ ] Verificare che un’ape torni con polline dopo aver visitato un fiore.
 - [ ] Verificare che una visita con polline acceleri la crescita dei raccolti.
 - [ ] Verificare che una visita con polline acceleri anche la crescita dei sapling.
-- [ ] Verificare che una visita con polline acceleri anche la crescita dei sapling.
 - [ ] Verificare cooldown, limite del bonus e assenza di crescita istantanea.
 - [ ] Verificare che non vengano creati oggetti né bonemeal.
 - [ ] Ripetere il caso con un giocatore Bedrock/PlayStation presente.
 
 ### Bat Echolocation
 
-- [ ] Installare la build con bat-echolocation.enabled attivo e verificare che il plugin si avvii senza errori.
+- [ ] Installare la build 0.22.0 con bat-echolocation.enabled attivo e verificare che il plugin si avvii senza errori.
 - [ ] Verificare il segnale blu per grotta o grande cavità.
 - [ ] Verificare il segnale verde per uscita naturale o superficie raggiungibile.
 - [ ] Verificare il segnale viola per struttura o punto d’interesse sotterraneo.
