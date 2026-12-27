@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior e Phantom Roosts sono pronti per il test pratico. La build 0.25.0 è riuscita nella run 259; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.26.0 è riuscita nella run 265; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -378,6 +378,19 @@ Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray
 - [ ] Rompere il falò delle anime e verificare il messaggio di neutralizzazione.
 - [ ] Verificare che la generazione naturale dei phantom sia soppressa nell'area per la durata configurata.
 - [ ] Verificare che il roost neutralizzato non riattivi il comportamento dopo reload o riavvio.
+- [ ] Ripetere i casi principali con un giocatore Bedrock/PlayStation tramite Geyser.
+
+### Hoglin Herds
+
+- [ ] Preparare almeno tre Hoglin in una Crimson Forest e verificare che il plugin si avvii senza errori.
+- [ ] Verificare che il branco scelga un solo capobranco persistente.
+- [ ] Verificare che i bersagli vengano condivisi tra i membri vicini.
+- [ ] Attaccare un Hoglin e verificare la reazione coordinata del branco.
+- [ ] Avvicinare warped fungus, un portale Nether o un respawn anchor.
+- [ ] Verificare che l'intero branco fugga nella stessa direzione.
+- [ ] Verificare che la fuga vanilla individuale resti attiva senza duplicazioni evidenti.
+- [ ] Verificare che il branco mantenga la formazione quando non sta combattendo.
+- [ ] Modificare raggi e velocità in config.yml e usare /vanillafixes reload.
 - [ ] Ripetere i casi principali con un giocatore Bedrock/PlayStation tramite Geyser.
 
 ## Criterio di completamento
