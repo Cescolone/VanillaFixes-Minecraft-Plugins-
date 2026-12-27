@@ -156,6 +156,35 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Modificare durate, ingredienti o raggi in config.yml e usare /vanillafixes reload.
 - [ ] Verificare che il reload sostituisca le ricette senza duplicarle o lasciarne di obsolete.
 
+## Scortecciatura tramite crafting — pronta al test
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+La funzione usa la GUI crafting vanilla del server: non apre finestre custom e non richiede mod o resource pack client.
+
+- [ ] Inserire un tronco/legno non scortecciato e un’ascia nella griglia crafting.
+- [ ] Verificare che compaia il corrispondente tronco/legno scortecciato.
+- [ ] Provare Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry e Pale Oak.
+- [ ] Provare Crimson Stem/Hyphae e Warped Stem/Hyphae.
+- [ ] Provare ascia di legno, pietra, ferro, oro, diamante e netherite.
+- [ ] Fare click sinistro normale sul risultato e verificare una sola scortecciatura.
+- [ ] Verificare che venga consumato un solo tronco/legno e che l’ascia perda durabilità secondo la logica vanilla.
+- [ ] Ripetere con un’ascia già danneggiata.
+- [ ] Ripetere con asce incantate e verificare che gli incantesimi restino sull’ascia.
+- [ ] Verificare Unbreaking usando più scortecciature e controllando la durabilità effettiva, senza assumere una perdita obbligatoria a ogni operazione.
+- [ ] Tenere premuto Shift e fare click sinistro sul risultato.
+- [ ] Verificare che il batch continui finché ci sono legna, spazio nell’inventario e durabilità disponibile.
+- [ ] Riempire l’inventario e verificare che il batch si fermi senza perdere la legna nella griglia.
+- [ ] Usare un’ascia quasi rotta, avviare il batch e verificare che l’ultima legna valida venga lavorata, l’ascia sparisca quando si rompe e la legna rimanente resti nella griglia.
+- [ ] Inserire una nuova ascia e verificare che il crafting riprenda senza dover ricreare la ricetta.
+- [ ] Provare la ricetta in una griglia 2×2 e in una crafting table 3×3.
+- [ ] Inserire oggetti estranei o due asce e verificare che il risultato non venga prodotto.
+- [ ] Verificare che non venga aperta una GUI custom e che non serva un resource pack.
+- [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
+- [ ] Verificare da PlayStation la visualizzazione del risultato, il click sinistro normale e Shift + click sinistro.
+- [ ] Disattivare `crafting-strip-wood.enabled`, usare `/vanillafixes reload` e verificare che le ricette spariscano.
+- [ ] Riattivare la funzione, usare `/vanillafixes reload` e verificare che le ricette tornino senza duplicati.
+
 ## Mount Sync
 ## Portal Convoy
 
@@ -300,7 +329,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.30.0 è riuscita nella run 298; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Scortecciatura tramite crafting, Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.31.0 è riuscita nella run 306; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
