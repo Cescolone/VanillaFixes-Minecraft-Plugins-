@@ -1,6 +1,6 @@
 # Checklist di test VanillaFixes
 
-Questa checklist serve per verificare i primi MVP sul server reale Paper/Spigot 26.3.
+Questa checklist serve per verificare i moduli pronti sul server reale Paper/Spigot 26.3.
 
 ## Compatibilità crossplay
 
@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.26.0 è riuscita nella run 265; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.27.0 è riuscita nella run 273; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -392,6 +392,32 @@ Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray
 - [ ] Verificare che il branco mantenga la formazione quando non sta combattendo.
 - [ ] Modificare raggi e velocità in config.yml e usare /vanillafixes reload.
 - [ ] Ripetere i casi principali con un giocatore Bedrock/PlayStation tramite Geyser.
+
+## Allay Logistics Network
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+La parte base dell’Allay resta vanilla. Il plugin aggiunge il trasporto esplicito tra stazioni; non servono cartelli, mod client, resource pack o comandi per i giocatori.
+
+- [ ] Posizionare un Note Block con una Chest, Trapped Chest o Barrel direttamente sotto.
+- [ ] Con mano vuota fare Shift + click destro sul Note Block e verificare il messaggio di registrazione/selezione.
+- [ ] Registrare una seconda stazione e fare Shift + click destro su di essa per collegarla alla sorgente.
+- [ ] Verificare che un Note Block senza contenitore sotto resti vanilla e non venga registrato.
+- [ ] Verificare che il collegamento venga rifiutato oltre 256 blocchi con la configurazione predefinita.
+- [ ] Verificare una tratta configurata a 512 blocchi e verificare che una distanza superiore venga rifiutata.
+- [ ] Tenere in mano un oggetto campione e fare Shift + click destro su un Allay entro 8 blocchi dalla sorgente.
+- [ ] Verificare che venga consumato un solo oggetto campione e che l’Allay venga assegnato.
+- [ ] Mettere nella chest sorgente più stack dello stesso materiale del filtro.
+- [ ] Verificare che l’Allay carichi al massimo 64 oggetti per viaggio e segua il pathfinding senza teleport.
+- [ ] Verificare che il carico venga inserito nella chest di destinazione e che l’Allay torni alla sorgente.
+- [ ] Verificare che un materiale diverso dal filtro resti nella chest sorgente.
+- [ ] Riempire la chest di destinazione e verificare che l’Allay si fermi senza perdere o duplicare il carico, poi riparta liberando spazio.
+- [ ] Rompere Note Block o contenitore e verificare che la stazione/rotta venga rimossa senza errori.
+- [ ] Scaricare il chunk di sorgente o destinazione e verificare la pausa sicura; ricaricarlo e verificare la ripresa.
+- [ ] Riavviare il server e verificare che stazioni e collegamenti restino presenti in allay-logistics.yml.
+- [ ] Verificare che un Allay assegnato non raccolga oggetti casuali dal terreno.
+- [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
+- [ ] Verificare che inventari, messaggi e interazioni restino utilizzabili da Java e PlayStation.
 
 ## Criterio di completamento
 
