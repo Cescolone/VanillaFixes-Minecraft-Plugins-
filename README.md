@@ -42,6 +42,15 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 6. Aggiornare README e checklist dopo ogni modifica.
 7. Eseguire la campagna di test Java e PlayStation in modo aggregato quando il gruppo di plugin sarà pronto.
 
+## Regola obbligatoria prima di proporre nuove funzioni
+
+Prima di proporre, confermare o implementare qualsiasi funzione bisogna verificare che non esista già nella vanilla di Minecraft 26.3, sia Java sia Bedrock, considerando anche il comportamento tramite Paper e Geyser.
+
+- Se una funzione esiste già nella vanilla, non va proposta come plugin.
+- Se era già stata inserita nel progetto, va rimossa dal backlog, dal codice e dalla checklist.
+- La verifica deve usare fonti ufficiali aggiornate e, quando necessario, documentazione Paper/Geyser.
+- Solo le funzioni realmente mancanti o migliorabili rispetto alla vanilla possono entrare nel backlog.
+
 ## Backlog approvato
 
 ### Vanilla Fixes
@@ -630,3 +639,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-26 — Definito il layout del carro completo: due posti anteriori per guidatore e passeggero, due posti posteriori su panche contrapposte (uno di fronte all’altro), quattro giocatori totali; il mockup visivo è solo riferimento estetico e non rappresenta l’implementazione attuale.
 
 - 2026-12-27 — Verificato sulle note ufficiali di Minecraft 26.3 che sella e Name Tag sono già craftabili in vanilla; rimosse dal plugin le ricette duplicate e aggiornata la versione a 0.19.1. La sella usa 3 cuoio + 1 lingotto di ferro, la Name Tag 1 carta + 1 pepita metallica.
+
+- 2026-12-27 — Nuova regola di progetto: verificare sempre la vanilla 26.3 Java/Bedrock e Paper/Geyser prima di proporre o confermare una funzione; non verranno più duplicate funzioni già presenti nel gioco.
