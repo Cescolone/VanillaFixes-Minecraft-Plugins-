@@ -106,7 +106,7 @@ Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e int
 
 #### Altri mob sottoutilizzati — approvati
 
-Questi moduli sono stati approvati come seconda serie di miglioramenti ai mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
+Questi tre moduli restano approvati come miglioramenti ai mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
 
 - **Bat Echolocation** — i pipistrelli emettono impulsi sonori e particelle che aiutano a trovare grotte, uscite naturali o strutture sotterranee, senza mostrare minerali attraverso i muri.
 - **Polar Bear Families e cavalcatura adulta** — gli orsi polari cacciano salmoni, si spostano in famiglia e difendono i cuccioli; un orso adulto può essere addomesticato con pesce crudo, montato con una sella e guidato server-side. La guida WASD dovrà superare un prototipo Java + PlayStation prima di essere dichiarata completata.
@@ -124,7 +124,7 @@ Per il Polar Bear non verrà creato un sistema generico di mob cavalcabili: la f
 
 #### Altri miglioramenti mob — approvati
 
-Questi cinque moduli sono stati approvati e si aggiungono alla serie di miglioramenti dei mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
+Questi tre moduli restano approvati e si aggiungono alla serie di miglioramenti dei mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
 
 - **Sniffer Garden** — gli sniffers riconoscono un giardino archeobotanico costruito dal giocatore, scavano solo nell’area autorizzata, fanno emergere i semi vanilla e tornano al giardino invece di vagare senza scopo. Non sarà un sistema di loot custom.
 - **Phantom Roosts** — i phantom hanno roost visibili in torri o rovine abbandonate; il giocatore può esplorarli e neutralizzarli per ridurre la pressione notturna, trasformando il mob da fastidio casuale in obiettivo di esplorazione.
@@ -132,6 +132,15 @@ Questi cinque moduli sono stati approvati e si aggiungono alla serie di migliora
 - **Hoglin Herds** — le mandrie di hoglin hanno un esemplare guida, difendono il territorio delle Crimson Forest e fuggono insieme davanti a warped fungus, portali o respawn anchor.
 - **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
 
+
+
+#### Miglioramenti mob da rivedere — non approvati
+
+
+Queste idee non sono confermate: restano salvate solo per una valutazione futura e non entrano nella roadmap di sviluppo attiva.
+
+- **Axolotl Reef Guardian** — possibile sistema per vasche o barriere coralline costruite dal giocatore, con axolotl che pattugliano e reagiscono alle minacce acquatiche.
+- **Sniffer Garden** — possibile giardino archeobotanico in cui gli Sniffer scavano solo nell’area assegnata e fanno emergere semi vanilla.
 
 
 #### Crossplay PlayStation
@@ -616,23 +625,13 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
 | Dolphin Navigator | 8 | Approvata, da definire | Da testare | Da testare |
-| Strider Convoy | 8 | Approvata, da definire | Da testare | Da testare |
 | Bee Pollination | 8 | Approvata, da definire | Da testare | Da testare |
-| Armadillo Alarm | 8 | Approvata, da definire | Da testare | Da testare |
 | Bat Echolocation | 8 | Approvata, da definire | Da testare | Da testare |
 | Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
-| Rabbit Burrows | 8 | Approvata, da definire | Da testare | Da testare |
-| Guardian Ecosystem | 8 | Approvata, da definire | Da testare | Da testare |
 | Stray Hunter Behavior | 8 | Approvata, da definire | Da testare | Da testare |
-| Turtle Sanctuary | 8 | Approvata, da definire | Da testare | Da testare |
-| Witch Hut Life | 8 | Approvata, da definire | Da testare | Da testare |
-| Axolotl Reef Guardian | 8 | Approvata, da definire | Da testare | Da testare |
-| Mooshroom Pasture | 8 | Approvata, da definire | Da testare | Da testare |
-| Ravager Siege | 8 | Approvata, da definire | Da testare | Da testare |
-| Snow Golem Winterkeeper | 8 | Approvata, da definire | Da testare | Da testare |
-| Sniffer Garden | 8 | Approvata, da definire | Da testare | Da testare |
+| Axolotl Reef Guardian | 8 | Da rivedere, non approvata | Non testato | Non testato |
+| Sniffer Garden | 8 | Da rivedere, non approvata | Non testato | Non testato |
 | Phantom Roosts | 8 | Approvata, da definire | Da testare | Da testare |
-| Frog Wetlands | 8 | Approvata, da definire | Da testare | Da testare |
 | Hoglin Herds | 8 | Approvata, da definire | Da testare | Da testare |
 | Drowned Coastal Patrol | 8 | Approvata, da definire | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
@@ -744,23 +743,13 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 - [x] Approvare Bat Echolocation.
 - [x] Approvare Polar Bear Families e cavalcatura adulta.
-- [x] Approvare Rabbit Burrows.
-- [x] Approvare Guardian Ecosystem.
 - [x] Approvare Stray Hunter Behavior.
 
 - [x] Approvare Dolphin Navigator.
-- [x] Approvare Strider Convoy.
 - [x] Approvare Bee Pollination.
-- [x] Approvare Armadillo Alarm.
-- [x] Approvare Turtle Sanctuary.
-- [x] Approvare Witch Hut Life.
-- [x] Approvare Axolotl Reef Guardian.
-- [x] Approvare Mooshroom Pasture.
-- [x] Approvare Ravager Siege.
-- [x] Approvare Snow Golem Winterkeeper.
-- [x] Approvare Sniffer Garden.
+- [ ] Rivedere Axolotl Reef Guardian (non approvata).
+- [ ] Rivedere Sniffer Garden (non approvata).
 - [x] Approvare Phantom Roosts.
-- [x] Approvare Frog Wetlands.
 - [x] Approvare Hoglin Herds.
 - [x] Approvare Drowned Coastal Patrol.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
@@ -771,7 +760,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build stabile è la run 206; l’artifact pubblicato è `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17947259397/zip)). La nuova build 0.19.3 è in verifica CI dopo la rimozione di Pufferfish Sentinels. Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.3 è la run 222; l’artifact pubblicato è `VanillaFixes-3ab582e3f15c223774e6b6533216b926bfab243e` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17981455092/zip)). Pufferfish Sentinels è escluso dal codice attivo, dalla configurazione, dalla checklist e dal backlog. Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -788,6 +777,9 @@ Un plugin è pronto per la fase di test quando:
 - Verificare in gioco gli effetti e il bilanciamento delle pozioni custom già definiti nella scheda tecnica.
 - La separazione futura in più progetti o plugin JAR.
 - La strategia finale di distribuzione, release e rollback.
+
+- Valutare in futuro Axolotl Reef Guardian, attualmente non approvata.
+- Valutare in futuro Sniffer Garden, attualmente non approvata.
 
 ## Regole per le chat future
 
@@ -871,3 +863,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Approvati altri undici miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper, Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol. Tutti restano da definire, implementare e testare.
 
 - 2026-12-27 — Pufferfish Sentinels rimosso dal codice, dalla configurazione, dalla checklist e dal backlog attivo dopo revisione: non aggiungeva abbastanza valore al gameplay. La versione di sviluppo passa a 0.19.3 e il modulo non verrà testato.
+
+- 2026-12-27 — Revisione backlog mob: eliminati Strider Convoy, Armadillo Alarm, Rabbit Burrows, Guardian Ecosystem, Turtle Sanctuary, Witch Hut Life, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper e Frog Wetlands. Axolotl Reef Guardian e Sniffer Garden spostati in revisione e non approvati.
