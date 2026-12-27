@@ -93,6 +93,14 @@ recipes:
     ingredients:
       D: DIAMOND
 
+# Scortecciatura tramite crafting
+# Tronco/legno + qualsiasi ascia nella GUI crafting produce il materiale scortecciato.
+# L'ascia mantiene incantesimi e dati; la durabilità viene applicata come nell'uso vanilla.
+# Shift + click sinistro ripete l'operazione finché ci sono legna, spazio e durabilità.
+crafting-strip-wood:
+  enabled: true
+
+
 # Campfire Rest
 # Il task gira sul thread principale e rinnova l'effetto solo vicino a un falò acceso.
 campfire-rest:
