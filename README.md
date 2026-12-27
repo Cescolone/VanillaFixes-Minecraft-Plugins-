@@ -12,8 +12,8 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.27.0
-- Ultima build del codice 0.27.0: riuscita nella run 273, artifact VanillaFixes-b7d660cec4b0aeaaf0fe62a90a96cf3cd1acb7bf; Allay Logistics Network e i sette mob attivi sono pronti per il test pratico
+- Versione del plugin in sviluppo: 0.28.0
+- Ultima build del codice 0.28.0: riuscita nella run 279, artifact VanillaFixes-694061a11e5b73e120dd972cb8f5a482b7fd5701; Allay Logistics Network e i sette mob attivi sono pronti per il test pratico
 - Stato: Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Allay Logistics Network e sui sette mob pronti
@@ -146,17 +146,18 @@ Queste idee non sono confermate: restano salvate solo per una valutazione futura
 
 #### Allay Logistics Network — implementata, pronta al test
 
-La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere oggetti compatibili) resta vanilla. Il plugin aggiunge una rete esplicita di trasporto tra contenitori, senza resource pack, cartelli o oggetti custom.
+La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere oggetti compatibili) resta vanilla. Il plugin aggiunge una rete esplicita di trasporto dell’intero contenuto tra contenitori, senza resource pack, cartelli o oggetti custom.
 
 - Una stazione è un **Note Block con Chest, Trapped Chest o Barrel direttamente sotto**.
 - Con mano vuota e Shift + click destro sul Note Block si registra/seleziona la stazione sorgente; un secondo Shift + click su un’altra stazione crea il collegamento.
 - I Note Block non registrati restano vanilla e non vengono intercettati.
-- La versione 0.27.0 gestisce una tratta diretta per stazione sorgente; per reti più grandi si usano stazioni relay.
+- La versione 0.28.0 gestisce una tratta diretta per stazione sorgente; per reti più grandi si usano stazioni relay.
 - La distanza predefinita è **256 blocchi**, configurabile fino al limite assoluto di **512 blocchi**.
-- Dopo il collegamento, si tiene in mano un oggetto campione e si fa Shift + click destro su un Allay vicino alla sorgente; viene consumato un solo oggetto come filtro.
-- L’Allay trasferisce stack dello stesso materiale dal contenitore sorgente a quello di destinazione usando il suo inventario nativo.
+- Dopo il collegamento, si fa Shift + click destro a mano vuota su un Allay vicino alla sorgente: non serve più un oggetto-filtro.
+- L’Allay trasferisce progressivamente **tutto il contenuto della chest/barrel sorgente**, inclusi materiali diversi e stack differenti, verso il contenitore di destinazione.
 - Il movimento usa il pathfinding Paper: niente teleport, niente entità custom e nessun drop artificiale.
 - Se il chunk della sorgente/destinazione non è caricato, la stazione è rotta o l’inventario di arrivo è pieno, il viaggio si mette in pausa e ritenta senza duplicare o perdere il carico.
+- Quando la sorgente torna ad avere oggetti, l’Allay riprende automaticamente; il collegamento resta a senso unico sorgente → destinazione.
 - Stazioni in mondi diversi non vengono collegate; per tratte più lunghe si usano relay nello stesso mondo.
 - La logica è interamente server-side ed è compatibile con Java e Bedrock da PlayStation tramite Geyser, ma la compatibilità pratica deve ancora essere verificata in gioco.
 
@@ -785,7 +786,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.27.0 è la run 273; l’artifact pubblicato è VanillaFixes-b7d660cec4b0aeaaf0fe62a90a96cf3cd1acb7bf (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18003415325/zip). Include Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre anche registrazione stazioni, collegamento sorgente-destinazione, filtro dell’Allay, consegna chest-to-chest, pausa con chunk scarichi/inventario pieno e verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.28.0 è la run 279; l’artifact pubblicato è VanillaFixes-694061a11e5b73e120dd972cb8f5a482b7fd5701 (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18001899937/zip). Include Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre registrazione stazioni, collegamento sorgente-destinazione, trasferimento dell’intero contenuto misto chest-to-chest, pausa con chunk scarichi/inventario pieno e verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -818,6 +819,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-27 — Revisionata Allay Logistics Network su decisione dell’utente: rimosso l’oggetto-filtro; l’Allay trasferisce tutto il contenuto della sorgente, anche materiali misti, in più viaggi e riparte quando arrivano nuovi oggetti. Versione 0.28.0 compilata con successo nella run 279, artifact VanillaFixes-694061a11e5b73e120dd972cb8f5a482b7fd5701 pubblicato. Pronta per il test pratico Java + PlayStation/Geyser.
 
 - 2026-12-27 — Implementata Allay Logistics Network: stazioni Note Block + Chest/Trapped Chest/Barrel, collegamenti espliciti Shift + click, filtro tramite oggetto campione, trasporto chest-to-chest con pathfinding Paper, distanza predefinita 256 e limite 512, pausa sicura per chunk scarichi o destinazioni piene. Versione 0.27.0 compilata con successo nella run 273, artifact VanillaFixes-b7d660cec4b0aeaaf0fe62a90a96cf3cd1acb7bf pubblicato. Pronta per il test pratico Java + PlayStation/Geyser.
 
