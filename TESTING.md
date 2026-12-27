@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.29.0 è riuscita nella run 284; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.30.0 è riuscita nella run 298; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -393,37 +393,46 @@ Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, P
 - [ ] Modificare raggi e velocità in config.yml e usare /vanillafixes reload.
 - [ ] Ripetere i casi principali con un giocatore Bedrock/PlayStation tramite Geyser.
 
-## Allay Logistics Network
+## Allay Logistics Network e tratta interdimensionale
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 La parte base dell’Allay resta vanilla. Il plugin aggiunge il trasporto esplicito dell’intero contenuto tra stazioni; non servono cartelli, mod client, resource pack o comandi per i giocatori.
 
 - [ ] Posizionare un Note Block con una Chest, Trapped Chest, Copper Chest o Barrel direttamente sotto.
-- [ ] Creare una chest doppia e verificare che una sola stazione legga l’inventario completo da 54 slot.
-- [ ] Provare Copper Chest normale, exposed, weathered, oxidized e le varianti waxed come sorgente e destinazione.
+- [ ] Creare una chest doppia e verificare che una sola stazione legga l’inventario completo.
+- [ ] Provare Copper Chest normale, exposed, weathered, oxidized e varianti waxed come sorgente e destinazione.
 - [ ] Con mano vuota fare Shift + click destro sul Note Block e verificare il messaggio di registrazione/selezione.
 - [ ] Registrare una seconda stazione e fare Shift + click destro su di essa per collegarla alla sorgente.
-- [ ] Verificare che un Note Block senza contenitore sotto resti vanilla e non venga registrato.
-- [ ] Verificare che il collegamento venga rifiutato oltre 256 blocchi con la configurazione predefinita.
-- [ ] Verificare una tratta configurata a 512 blocchi e verificare che una distanza superiore venga rifiutata.
-- [ ] Fare Shift + click destro a mano vuota su un Allay entro 8 blocchi dalla sorgente.
-- [ ] Verificare che l’Allay venga assegnato senza consumare oggetti e senza richiedere un filtro.
+- [ ] Verificare che un Note Block senza contenitore resti vanilla e non venga registrato.
 - [ ] Mettere nella sorgente materiali diversi, con stack di dimensioni diverse.
-- [ ] Verificare che l’Allay trasferisca progressivamente tutti gli stack, uno per viaggio, senza saltare i materiali diversi.
-- [ ] Verificare che l’Allay segua il pathfinding senza teleport e che la sorgente venga svuotata progressivamente.
-- [ ] Verificare che il contenuto venga inserito nella chest di destinazione e che l’Allay torni alla sorgente.
-- [ ] Usare come B una chest normale, doppia, Trapped Chest, Barrel o Copper Chest e verificare che il trasferimento funzioni in tutti i casi.
-- [ ] Se B è una Copper Chest, verificare che il Copper Golem possa poi smistare gli oggetti nelle chest del magazzino.
-- [ ] Verificare che una sorgente vuota faccia restare l’Allay in attesa.
-- [ ] Aggiungere nuovi oggetti alla sorgente e verificare che l’Allay riparta automaticamente.
-- [ ] Riempire la destinazione e verificare che l’Allay si fermi senza perdere o duplicare il carico, poi riparta liberando spazio.
+- [ ] Assegnare due o più Allay alla stessa tratta A → B.
+- [ ] Verificare che ogni Allay prenda stack diversi senza duplicazioni.
+- [ ] Verificare che tutti gli Allay consegnino a B e tornino vuoti ad A.
+- [ ] Lasciare la sorgente vuota e verificare che gli Allay restino entro 5 blocchi da A.
+- [ ] Aggiungere nuovi oggetti ad A e verificare che gli Allay ripartano automaticamente.
+- [ ] Spostare manualmente un Allay inattivo oltre 5 blocchi e verificare che rientri verso A.
+- [ ] Verificare che un Allay assegnato non segua il giocatore quando è inattivo.
+- [ ] Riempire la destinazione e verificare che i corrieri si fermino senza perdere o duplicare il carico.
 - [ ] Rompere Note Block o contenitore e verificare che la stazione/rotta venga rimossa senza errori.
 - [ ] Scaricare il chunk di sorgente o destinazione e verificare la pausa sicura; ricaricarlo e verificare la ripresa.
 - [ ] Riavviare il server e verificare che stazioni e collegamenti restino presenti in allay-logistics.yml.
-- [ ] Verificare che il collegamento resti a senso unico sorgente → destinazione.
+
+### Overworld ↔ Nether
+
+- [ ] Posizionare una stazione A vicino a un portale Nether nell’Overworld.
+- [ ] Posizionare una stazione B vicino al portale corrispondente nel Nether.
+- [ ] Collegare A a B con Shift + click e verificare il messaggio di tratta tramite portali vanilla.
+- [ ] Verificare che il collegamento venga rifiutato se una delle due stazioni non ha un portale entro il raggio configurato.
+- [ ] Mettere oggetti diversi nella chest A e verificare che l’Allay raggiunga il portale.
+- [ ] Verificare che il carico resti nell’inventario dell’Allay durante il passaggio di dimensione.
+- [ ] Verificare la consegna nella chest B del Nether.
+- [ ] Verificare il ritorno vuoto dell’Allay al portale e poi alla stazione A.
+- [ ] Lasciare il portale o la destinazione non disponibili e verificare la pausa senza perdita del carico.
+- [ ] Ripetere il test con due o più Allay sulla stessa tratta Overworld → Nether.
+- [ ] Verificare che la tratta non tenti di trasferire oggetti da B verso A.
 - [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
-- [ ] Verificare che inventari, messaggi e interazioni restino utilizzabili da Java e PlayStation.
+- [ ] Verificare che inventari, portali, messaggi e interazioni restino utilizzabili da Java e PlayStation.
 
 ## Criterio di completamento
 
