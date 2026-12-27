@@ -298,6 +298,35 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
 
+## Specifiche di test future — Dolphin, Bee e Bat
+
+Queste sezioni descrivono i test futuri: i tre moduli non sono ancora implementati.
+
+### Dolphin Navigator
+
+- [ ] Provare con un gruppo di almeno due giocatori Java.
+- [ ] Verificare che il delfino scelga un solo giocatore come leader.
+- [ ] Verificare che giri attorno al leader prima di partire.
+- [ ] Verificare che conduca tutto il convoglio verso la zona-obiettivo configurata più vicina.
+- [ ] Ripetere con giocatori Java e Bedrock/PlayStation nello stesso gruppo.
+
+### Bee Pollination
+
+- [ ] Creare un campo con coltivazioni e sapling vicino a fiori/alveari.
+- [ ] Verificare che una visita con polline acceleri la crescita dei raccolti.
+- [ ] Verificare che una visita con polline acceleri anche la crescita dei sapling.
+- [ ] Verificare cooldown, limite del bonus e assenza di crescita istantanea.
+- [ ] Ripetere il caso con un giocatore Bedrock/PlayStation presente.
+
+### Bat Echolocation
+
+- [ ] Verificare il segnale blu per grotta o grande cavità.
+- [ ] Verificare il segnale verde per uscita naturale o superficie raggiungibile.
+- [ ] Verificare il segnale viola per struttura o punto d’interesse sotterraneo.
+- [ ] Controllare che i segnali siano visibili anche su PlayStation tramite Geyser.
+- [ ] Verificare che nessun segnale mostri minerali attraverso i muri.
+
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
