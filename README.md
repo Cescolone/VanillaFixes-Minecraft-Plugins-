@@ -12,8 +12,8 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.29.0
-- Ultima build del codice 0.29.0: riuscita nella run 284, artifact VanillaFixes-ac97853446e191574db6267a59b80f95a490caf6; Allay Logistics Network e i sette mob attivi sono pronti per il test pratico
+- Versione del plugin in sviluppo: 0.30.0
+- Ultima build del codice 0.30.0: riuscita nella run 298, artifact VanillaFixes-bbc74964bb88692e734fc48da6292b3d35c1dbab; Allay Logistics Network, la tratta interdimensionale Overworld/Nether e i sette mob attivi sono pronti per il test pratico
 - Stato: Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Allay Logistics Network e sui sette mob pronti
@@ -149,26 +149,17 @@ Queste idee non sono confermate: restano salvate solo per una valutazione futura
 La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere oggetti compatibili) resta vanilla. Il plugin aggiunge una rete esplicita di trasporto dell’intero contenuto tra contenitori, senza resource pack, cartelli o oggetti custom.
 
 - Una stazione è un **Note Block con Chest, Trapped Chest, Copper Chest o Barrel direttamente sotto**.
-- Sono supportate anche le **chest doppie**: il plugin usa l’inventario completo da 54 slot come un’unica sorgente o destinazione.
-- Sono supportate Copper Chest normali, esposte, weathered, oxidized e tutte le versioni waxed disponibili in Paper 26.3.
+- Sono supportate anche le **chest doppie** e le varianti Copper Chest.
 - Con mano vuota e Shift + click destro sul Note Block si registra/seleziona la stazione sorgente; un secondo Shift + click su un’altra stazione crea il collegamento.
-- I Note Block non registrati restano vanilla e non vengono intercettati.
-- La versione 0.29.0 gestisce una tratta diretta per stazione sorgente; per reti più grandi si usano stazioni relay.
-- La distanza predefinita è **256 blocchi**, configurabile fino al limite assoluto di **512 blocchi**.
-- Dopo il collegamento, si fa Shift + click destro a mano vuota su un Allay vicino alla sorgente: non serve un oggetto-filtro.
-- L’Allay trasferisce progressivamente tutto il contenuto della chest/barrel sorgente, inclusi materiali diversi e stack differenti, verso il contenitore di destinazione.
-- Il contenitore B non deve essere di rame: può essere una chest normale, doppia, Trapped Chest, Barrel o Copper Chest. Se scegli una Copper Chest, il Copper Golem può poi smistare gli oggetti nelle chest del magazzino.
-- Il movimento usa il pathfinding Paper: niente teleport, niente entità custom e nessun drop artificiale.
-- Se il chunk della sorgente/destinazione non è caricato, la stazione è rotta o l’inventario di arrivo è pieno, il viaggio si mette in pausa e ritenta senza duplicare o perdere il carico.
-- Quando la sorgente torna ad avere oggetti, l’Allay riprende automaticamente; il collegamento resta a senso unico sorgente → destinazione.
-- Nella versione attuale le stazioni restano nello stesso mondo; è stata approvata l’estensione **Allay Logistics Interdimensionale** per collegare Overworld, Nether ed eventualmente End tramite portali vanilla.
-- L’Allay assegnato mantiene la stazione A come casa: quando non trasporta nulla resta nei pressi della sorgente, entro un massimo configurabile di **5 blocchi** (punto preferito circa 4 blocchi).
-- La tratta resta unidirezionale **A → B**: più Allay possono condividere la stessa linea, ognuno prende stack diversi, consegna a B, torna vuoto ad A e aspetta vicino alla sorgente.
+- Nello stesso mondo la tratta usa il limite configurato di 256–512 blocchi.
+- È attiva la tratta **Overworld ↔ Nether**: per collegare mondi diversi entrambe le stazioni devono avere un portale Nether vanilla entro il raggio configurato.
+- L’Allay assegnato mantiene la stazione A come casa: quando non trasporta nulla resta nei pressi della sorgente, entro massimo **5 blocchi**, senza essere legato al giocatore.
+- Più Allay possono condividere la stessa tratta **A → B**: prendono stack diversi, consegnano a B, tornano vuoti ad A e aspettano vicino alla sorgente.
 - La stazione B non invia oggetti indietro; una futura tratta B → A sarà un collegamento separato.
-- L’Allay non viene legato al giocatore e non segue il giocatore quando è inattivo; torna alla casa A dopo ogni consegna.
-- La persistenza impedisce che sparisca per distanza o chunk unload, ma non lo rende immortale: può ancora morire normalmente.
-- Per la tratta interdimensionale, l’Allay partirà solo quando la sorgente contiene carico e userà portali vanilla collegati; se il portale o la destinazione non sono disponibili, resterà in pausa senza perdere l’inventario.
-- La logica è interamente server-side ed è compatibile con Java e Bedrock da PlayStation tramite Geyser, ma la compatibilità pratica deve ancora essere verificata in gioco.
+- L’Allay trasferisce progressivamente tutto il contenuto della sorgente, inclusi materiali diversi e stack differenti.
+- Se il chunk, il portale o la destinazione non sono disponibili, il viaggio si mette in pausa senza duplicare o perdere il carico.
+- L’End non è ancora incluso nella prima implementazione interdimensionale.
+- Il movimento resta server-side e usa entità/blocchi vanilla, quindi è pensato per Java e Bedrock da PlayStation tramite Geyser; il test pratico deve ancora essere eseguito.
 
 #### Crossplay PlayStation
 
@@ -651,7 +642,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bedrock Action Layer | 7 | Approvata, da definire | Da testare | Da testare |
 | Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
 | Allay Logistics Network | 7 | Implementata, pronta al test | Da testare | Da testare |
-| Allay Logistics Interdimensionale | 7 | Approvata, da implementare; Allay stazionario presso A | Da testare | Da testare |
+| Allay Logistics Interdimensionale | 7 | Implementata, pronta al test; Overworld/Nether e più Allay A → B | Da testare | Da testare |
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
 | Dolphin Navigator | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bee Pollination | 8 | Implementata, pronta al test | Da testare | Da testare |
@@ -766,7 +757,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Verificare collisioni con funzioni vanilla e plugin già esistenti.
 - [x] Definire e implementare Allay Logistics Network: stazioni, collegamenti, trasporto completo, pathfinding e pausa sicura.
 - [x] Approvare Allay Logistics Interdimensionale con ritorno automatico alla stazione A e permanenza entro 5 blocchi quando inattivo.
-- [ ] Implementare passaggio Overworld/Nether tramite portali vanilla e persistenza del carico.
+- [x] Implementare passaggio Overworld/Nether tramite portali vanilla, persistenza del carico e più Allay sulla stessa tratta A → B.
+- [ ] Estendere in futuro la tratta interdimensionale all’End.
 - [ ] Definire la scheda tecnica degli altri moduli.
 - [ ] Implementare gli altri moduli uno alla volta con build riuscita.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
@@ -798,7 +790,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.29.0 è la run 284; l’artifact pubblicato è VanillaFixes-ac97853446e191574db6267a59b80f95a490caf6 (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18003337041/zip). Include Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre registrazione stazioni, chest doppie, Copper Chest, trasferimento dell’intero contenuto misto chest-to-chest, deposito centrale per Copper Golem, pausa con chunk scarichi/inventario pieno e verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.30.0 è la run 298; l’artifact pubblicato è VanillaFixes-bbc74964bb88692e734fc48da6292b3d35c1dbab (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18004789506/zip). Include Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre chest doppie, Copper Chest, trasferimento dell’intero contenuto misto chest-to-chest, più Allay sulla stessa tratta, permanenza presso A, portali Overworld/Nether, deposito centrale per Copper Golem, pausa con chunk scarichi/inventario pieno e verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -831,6 +823,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-27 — Implementata Allay Logistics Interdimensionale Overworld/Nether: stazioni collegate tramite portali vanilla vicini, carico persistente durante il passaggio, ritorno vuoto alla sorgente A, permanenza entro 5 blocchi da A quando inattivo e supporto a più Allay sulla stessa tratta A → B. Versione 0.30.0 compilata con successo nella run 298, artifact VanillaFixes-bbc74964bb88692e734fc48da6292b3d35c1dbab pubblicato. L’End resta fuori dalla prima implementazione.
 
 - 2026-12-27 — Confermata la tratta Allay unidirezionale A → B con supporto a più Allay sulla stessa linea: carichi separati, consegna a B, ritorno vuoto ad A e nessun trasferimento inverso.
 
