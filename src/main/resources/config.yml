@@ -312,6 +312,27 @@ dolphin-navigator:
   consume-fish: true
 
 
+# Polar Bear Families
+# Gli orsi adulti possono essere addomesticati con merluzzo o salmone, ricevere una sella
+# e trasportare il proprietario. Il movimento usa gli input Paper server-side, senza pack.
+polar-bear:
+  enabled: true
+  taming-food:
+    - COD
+    - SALMON
+  taming-food-count: 3
+  family-radius: 12.0
+  family-follow-speed: 0.22
+  hunting-radius: 16.0
+  hunt-salmon: true
+  riding-speed: 0.42
+  jump-strength: 0.52
+  scan-period-ticks: 20
+  owner-only-riding: true
+  show-name: true
+  tamed-name: "Orso polare domestico"
+
+
 # Real Wagon - prototipo crossplay
 # Rimane disattivato finché il prototipo Java/Geyser/PlayStation non viene validato.
 # Il registro UUID viene letto anche dall'estensione Geyser:
