@@ -97,16 +97,24 @@ Queste idee sono approvate come nuove direzioni del progetto. Non sono ancora im
 
 Questi moduli migliorano mob vanilla già presenti senza creare nuove entità, nuovi modelli o statistiche artificiali. Sono approvati come backlog, ma non ancora implementati né pronti al test.
 
-- **Dolphin Navigator** — estende il comportamento vanilla del delfino: quando accompagna un giocatore su una barca o un convoglio, guida verso relitti, rovine oceaniche o tesori, segnala la direzione con salti e può riportare il gruppo al punto di partenza.
-- **Bee Pollination** — le api riconoscono campi e giardini costruiti dai giocatori, distribuiscono il polline tra fiori e coltivazioni e migliorano la produzione degli alveari in base alla varietà e alla distanza dei fiori.
+- **Dolphin Navigator** — quando più giocatori viaggiano insieme in barca o convoglio, il delfino sceglie un giocatore valido del gruppo, gli gira attorno per confermare il leader e poi conduce l’intero gruppo verso la zona-obiettivo configurata dal server più vicina, segnalando la direzione con salti.
+- **Bee Pollination** — le api riconoscono campi e giardini costruiti dai giocatori, distribuiscono il polline tra fiori e coltivazioni e, dopo una visita con polline, accelerano la crescita dei raccolti e dei sapling vicini oltre al normale comportamento vanilla.
 
 Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e interazioni vanilla, così da restare compatibili con Java e Bedrock su PlayStation tramite Geyser.
+
+#### Specifiche approvate — Dolphin, Bee e Bat
+
+
+- **Dolphin Navigator:** in un gruppo di giocatori il delfino seleziona un leader valido, gli gira attorno per alcuni istanti e poi guida barca/convoglio verso la destinazione configurata dal server più vicina. La destinazione non sarà scelta casualmente: sarà una zona-obiettivo registrata dal progetto.
+- **Bee Pollination:** il polline non aumenterà solo la produzione degli alveari. Una visita completata potrà dare un impulso di crescita a coltivazioni e sapling vicini, con limite e cooldown configurabili per evitare crescita istantanea o squilibrata.
+- **Bat Echolocation:** il segnale principale sarà un impulso di particelle vanilla colorate, uguale nella forma ma diverso nel colore: blu = grotta o grande cavità, verde = uscita naturale o superficie raggiungibile, viola = struttura o punto d’interesse sotterraneo. Il segnale sarà server-side, visibile anche a Bedrock/PlayStation tramite Geyser e senza resource pack; il test reale dovrà confermare la resa dei colori.
+
 
 #### Altri mob sottoutilizzati — approvati
 
 Questi tre moduli restano approvati come miglioramenti ai mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
 
-- **Bat Echolocation** — i pipistrelli emettono impulsi sonori e particelle che aiutano a trovare grotte, uscite naturali o strutture sotterranee, senza mostrare minerali attraverso i muri.
+- **Bat Echolocation** — i pipistrelli emettono impulsi visivi colorati e suoni direzionali per segnalare grotte, uscite naturali e strutture sotterranee, senza mostrare minerali attraverso i muri.
 - **Polar Bear Families e cavalcatura adulta** — gli orsi polari cacciano salmoni, si spostano in famiglia e difendono i cuccioli; un orso adulto può essere addomesticato con pesce crudo, montato con una sella e guidato server-side. La guida WASD dovrà superare un prototipo Java + PlayStation prima di essere dichiarata completata.
 - **Stray Hunter Behavior** — gli stray sfruttano neve e distanza, rallentano le prede e difendono i biomi ghiacciati come veri predatori.
 - **Axolotl Reef Guardian** — un gruppo di axolotl può riconoscere una vasca o barriera corallina costruita dal giocatore, pattugliare l’area, reagire alle minacce acquatiche e tornarvi dopo l’inseguimento; non è un semplice sistema di pet.
@@ -855,3 +863,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Pufferfish Sentinels rimosso dal codice, dalla configurazione, dalla checklist e dal backlog attivo dopo revisione: non aggiungeva abbastanza valore al gameplay. La versione di sviluppo passa a 0.19.3 e il modulo non verrà testato.
 
 - 2026-12-27 — Revisione backlog mob: eliminati Strider Convoy, Armadillo Alarm, Rabbit Burrows, Guardian Ecosystem, Turtle Sanctuary, Witch Hut Life, Mooshroom Pasture, Ravager Siege, Snow Golem Winterkeeper e Frog Wetlands. Axolotl Reef Guardian e Sniffer Garden spostati in revisione e non approvati.
+
+- 2026-12-27 — Revisionate le specifiche di Dolphin Navigator, Bee Pollination e Bat Echolocation: il delfino sceglie un leader del gruppo e conduce alla zona configurata più vicina; le api accelerano raccolti e sapling; i pipistrelli usano segnali colorati blu/verde/viola visibili anche a Bedrock.
