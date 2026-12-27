@@ -38,6 +38,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private BatEcholocationListener batEcholocationListener;
     private PolarBearFamiliesListener polarBearFamiliesListener;
     private StrayHunterBehaviorListener strayHunterBehaviorListener;
+    private PhantomRoostListener phantomRoostListener;
     private RealWagonPrototypeManager realWagonPrototypeManager;
     private RealWagonPrototypeListener realWagonPrototypeListener;
 
@@ -85,6 +86,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(polarBearFamiliesListener, this);
         strayHunterBehaviorListener = new StrayHunterBehaviorListener(this);
         getServer().getPluginManager().registerEvents(strayHunterBehaviorListener, this);
+        phantomRoostListener = new PhantomRoostListener(this);
+        getServer().getPluginManager().registerEvents(phantomRoostListener, this);
         reloadPluginConfiguration();
         getLogger().info("VanillaFixes enabled.");
     }
@@ -120,6 +123,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (strayHunterBehaviorListener != null) {
             strayHunterBehaviorListener.shutdown();
+        }
+        if (phantomRoostListener != null) {
+            phantomRoostListener.shutdown();
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.shutdown();
@@ -190,6 +196,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (strayHunterBehaviorListener != null) {
             strayHunterBehaviorListener.reload();
         }
+        if (phantomRoostListener != null) {
+            phantomRoostListener.reload();
+        }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.reload();
         }
@@ -206,6 +215,10 @@ public final class VanillaFixesPlugin extends JavaPlugin {
 
     public DolphinNavigatorListener getDolphinNavigatorListener() {
         return dolphinNavigatorListener;
+    }
+
+    public PhantomRoostListener getPhantomRoostListener() {
+        return phantomRoostListener;
     }
 
     private void registerVanillaFixesCommand() {
