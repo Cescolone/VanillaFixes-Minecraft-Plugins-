@@ -42,6 +42,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private HoglinHerdsListener hoglinHerdsListener;
     private RealWagonPrototypeManager realWagonPrototypeManager;
     private RealWagonPrototypeListener realWagonPrototypeListener;
+    private AllayLogisticsListener allayLogisticsListener;
 
     @Override
     public void onEnable() {
@@ -49,6 +50,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         realWagonPrototypeManager = new RealWagonPrototypeManager(this);
         realWagonPrototypeListener = new RealWagonPrototypeListener(this, realWagonPrototypeManager);
         getServer().getPluginManager().registerEvents(realWagonPrototypeListener, this);
+        allayLogisticsListener = new AllayLogisticsListener(this);
+        getServer().getPluginManager().registerEvents(allayLogisticsListener, this);
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
@@ -136,6 +139,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.shutdown();
         }
+        if (allayLogisticsListener != null) {
+            allayLogisticsListener.shutdown();
+        }
         stopCampfireRest();
         unregisterRecipes();
     }
@@ -210,6 +216,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (realWagonPrototypeManager != null) {
             realWagonPrototypeManager.reload();
+        }
+        if (allayLogisticsListener != null) {
+            allayLogisticsListener.reload();
         }
     }
 
