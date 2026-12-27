@@ -55,6 +55,7 @@ public final class AllayLogisticsListener implements Listener {
 
     private final Map<String, Station> stations = new LinkedHashMap<>();
     private final Map<String, Route> routes = new LinkedHashMap<>();
+    private final Map<String, Location> portalCache = new HashMap<>();
     private final Map<UUID, String> pendingStations = new HashMap<>();
 
     private BukkitTask task;
@@ -65,6 +66,8 @@ public final class AllayLogisticsListener implements Listener {
     private long scanPeriodTicks;
     private double arrivalDistance;
     private double assignmentRadius;
+    private double idleRadius;
+    private double portalSearchRadius;
     private int maxStackPerTrip;
 
     public AllayLogisticsListener(VanillaFixesPlugin plugin) {
@@ -103,6 +106,8 @@ public final class AllayLogisticsListener implements Listener {
         scanPeriodTicks = Math.max(1L, section.getLong("scan-period-ticks", 10L));
         arrivalDistance = Math.max(1.0, section.getDouble("arrival-distance", 2.5));
         assignmentRadius = Math.max(2.0, section.getDouble("assignment-radius", 8.0));
+        idleRadius = Math.max(2.0, section.getDouble("idle-radius", 5.0));
+        portalSearchRadius = Math.max(4.0, section.getDouble("portal-search-radius", 12.0));
         maxStackPerTrip = Math.max(1, Math.min(64, section.getInt("max-stack-per-trip", 64)));
 
         if (enabled) {
@@ -216,7 +221,7 @@ public final class AllayLogisticsListener implements Listener {
                         + " blocchi)."
         );
         event.getPlayer().sendMessage(
-                ChatColor.AQUA + "Ora tieni in mano un oggetto-filtro e fai Shift + click su un Allay "
+                ChatColor.AQUA + "Fai Shift + click a mano vuota su uno o più Allay "
                         + "vicino alla sorgente."
         );
     }
