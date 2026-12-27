@@ -16,6 +16,7 @@ import java.util.Set;
 
 public final class VanillaFixesPlugin extends JavaPlugin {
 
+    private static final Set<String> VANILLA_RECIPE_IDS = Set.of("saddle", "name_tag", "name-tag");
     private final Set<NamespacedKey> registeredRecipeKeys = new HashSet<>();
     private BukkitTask campfireRestTask;
     private GoatHornGroupListener goatHornGroupListener;
@@ -224,6 +225,12 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     }
 
     private void registerRecipe(String id, ConfigurationSection section) {
+        String normalizedId = normalizeKey(id);
+        if (VANILLA_RECIPE_IDS.contains(normalizedId)) {
+            getLogger().info("Skipping recipe already provided by vanilla: " + id);
+            return;
+        }
+
         if (!section.getBoolean("enabled", true)) {
             getLogger().info("Recipe disabled in config: " + id);
             return;
@@ -251,7 +258,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
             return;
         }
 
-        NamespacedKey key = new NamespacedKey(this, normalizeKey(id));
+        NamespacedKey key = new NamespacedKey(this, normalizedId);
         ShapedRecipe recipe = new ShapedRecipe(key, new ItemStack(resultMaterial, amount));
         recipe.shape(shape);
 
