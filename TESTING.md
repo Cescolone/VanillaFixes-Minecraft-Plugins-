@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Bee Pollination e Bat Echolocation sono ancora da implementare. Dolphin Navigator è in verifica CI e va testato come primo modulo.
+Bat Echolocation è ancora da implementare. Dolphin Navigator è pronto per il test; Bee Pollination è in verifica CI.
 
 ### Dolphin Navigator
 
@@ -317,9 +317,13 @@ Bee Pollination e Bat Echolocation sono ancora da implementare. Dolphin Navigato
 ### Bee Pollination
 
 - [ ] Creare un campo con coltivazioni e sapling vicino a fiori/alveari.
+- [ ] Installare la build con bee-pollination.enabled attivo e verificare che il plugin si avvii senza errori.
+- [ ] Verificare che un’ape torni con polline dopo aver visitato un fiore.
 - [ ] Verificare che una visita con polline acceleri la crescita dei raccolti.
 - [ ] Verificare che una visita con polline acceleri anche la crescita dei sapling.
+- [ ] Verificare che una visita con polline acceleri anche la crescita dei sapling.
 - [ ] Verificare cooldown, limite del bonus e assenza di crescita istantanea.
+- [ ] Verificare che non vengano creati oggetti né bonemeal.
 - [ ] Ripetere il caso con un giocatore Bedrock/PlayStation presente.
 
 ### Bat Echolocation

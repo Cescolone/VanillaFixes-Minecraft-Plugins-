@@ -271,6 +271,17 @@ alpha-wolf:
 
 
 
+# Bee Pollination
+# Un impulso viene applicato quando un'ape torna con polline e trova coltivazioni o sapling vicini.
+bee-pollination:
+  enabled: true
+  growth-radius: 4.0
+  scan-period-ticks: 10
+  pending-ticks: 120
+  growth-cooldown-ticks: 80
+  max-targets-per-trip: 2
+
+
 # Dolphin Navigator
 # Interagisci con un delfino usando merluzzo o salmone crudo per avviare la guida.
 # Le destinazioni vengono registrate con /vanillafixes dolphin-destination set <nome>.
