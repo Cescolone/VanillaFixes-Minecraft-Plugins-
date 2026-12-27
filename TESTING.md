@@ -300,7 +300,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families e Stray Hunter Behavior sono pronti per il test pratico. La build 0.24.0 è riuscita nella run 251; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior e Phantom Roosts sono pronti per il test pratico. La build 0.25.0 è riuscita nella run 259; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -366,6 +366,18 @@ Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families e Stra
 - [ ] Verificare che le frecce di lentezza vanilla continuino a funzionare senza duplicazioni del plugin.
 - [ ] Verificare il comportamento con require-cold-ground: true su neve, ghiaccio e powder snow.
 - [ ] Modificare raggio, moltiplicatore e biomi in config.yml e usare /vanillafixes reload.
+- [ ] Ripetere i casi principali con un giocatore Bedrock/PlayStation tramite Geyser.
+
+### Phantom Roosts
+
+- [ ] Posizionarsi su una torre o rovina con spazio libero sopra e usare /vanillafixes phantom-roost set rovina.
+- [ ] Verificare che venga piazzato un falò delle anime visibile come marker.
+- [ ] Verificare /vanillafixes phantom-roost list e la persistenza in phantom-roosts.yml.
+- [ ] Far comparire phantom vicino al roost e verificare che restino associati all'area.
+- [ ] Verificare che un phantom senza bersaglio venga richiamato verso il roost.
+- [ ] Rompere il falò delle anime e verificare il messaggio di neutralizzazione.
+- [ ] Verificare che la generazione naturale dei phantom sia soppressa nell'area per la durata configurata.
+- [ ] Verificare che il roost neutralizzato non riattivi il comportamento dopo reload o riavvio.
 - [ ] Ripetere i casi principali con un giocatore Bedrock/PlayStation tramite Geyser.
 
 ## Criterio di completamento
