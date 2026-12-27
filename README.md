@@ -66,6 +66,18 @@ Prima di proporre, confermare o implementare qualsiasi funzione bisogna verifica
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
 12. Real Wagon — carro vero separato da barche e chest boat: uno o due mob trainanti affiancati, scelti dal giocatore, due posti davanti (guidatore + passeggero), due posti posteriori su panche contrapposte (uno di fronte all’altro), quattro posti totali, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
 
+### Attività Vanilla Profonde — approvate
+
+Questa area raccoglie attività costruite usando blocchi, oggetti ed entità vanilla già presenti. Non aggiunge ancora nuovi oggetti o modelli e dovrà essere verificata per la compatibilità Java/Bedrock tramite Geyser prima dell’implementazione.
+
+- **Tiro con l’arco** — attività basata su fletching table e target block, con bersagli, punteggi e ricompense vanilla configurabili.
+- **Addestramento delle guardie** — aree di allenamento per le guardie di Village Guards, con bersagli, ruoli e prove pratiche.
+- **Gare con cavalli e carri** — percorsi, checkpoint, tempi e classifiche per cavalcature e Real Wagon.
+- **Percorsi di esplorazione con mappe** — itinerari e obiettivi collegati a cartography table, mappe, banner e strutture vanilla.
+- **Fiere e mercati temporanei** — eventi periodici nei villaggi con bancarelle, scambi e ricompense basati su oggetti vanilla.
+
+Questi moduli sono approvati come direzione di sviluppo, ma non sono ancora implementati né pronti al test.
+
 ### Village Guards — sistema completo
 
 Queste sei voci fanno parte di un unico sistema Village Guards e verranno sviluppate come moduli collegati, non come plugin separati.
@@ -497,6 +509,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Real Wagon — prototipo crossplay | 4 | Prototipo tecnico pronto al primo test; carro completo rimandato | Da testare | Da testare |
 | Mob Nests & Territories | 5 | Prototipo tecnico in revisione, non pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
+| Attività Vanilla Profonde | 6 | Approvata, da definire | Da testare | Da testare |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
 ## Roadmap
@@ -564,6 +577,18 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
   - [ ] Weapon Handoff (da vedere dopo).
   - [ ] Village Caravans (da vedere dopo).
   - [ ] Guard Transformations (da vedere dopo).
+
+### Fase 6 — Attività Vanilla Profonde
+
+- [x] Approvare il gruppo di attività vanilla profonde.
+- [ ] Definire il tiro con l’arco con fletching table e target block.
+- [ ] Definire l’addestramento delle guardie.
+- [ ] Definire gare con cavalli e Real Wagon.
+- [ ] Definire percorsi di esplorazione con mappe e strutture vanilla.
+- [ ] Definire fiere e mercati temporanei nei villaggi.
+- [ ] Verificare che ogni modulo non duplichi funzioni vanilla o plugin già esistenti.
+- [ ] Implementare i moduli approvati.
+- [ ] Eseguire test Java e PlayStation tramite Geyser.
 
 ## Documentazione di test
 
@@ -657,3 +682,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Nuova regola di progetto: verificare sempre la vanilla 26.3 Java/Bedrock e Paper/Geyser prima di proporre o confermare una funzione; non verranno più duplicate funzioni già presenti nel gioco.
 
 - 2026-12-27 — Verificato il panorama dei plugin Paper/Spigot: tombe, tree feller, auto-replant, protezione raccolti, stazioni per carrelli, statistiche animali e pesca hanno già soluzioni dedicate; non vengono aggiunti come doppioni.
+
+- 2026-12-27 — Approvata la nuova area Attività Vanilla Profonde: tiro con l’arco, addestramento delle guardie, gare con cavalli e carri, percorsi di esplorazione con mappe, fiere e mercati temporanei nei villaggi. Tutti i moduli restano da definire e implementare.
