@@ -1,34 +1,10 @@
 # VanillaFixes - ricette Vanilla Plus
+# Sella e Name Tag non sono elencate: sono ricette vanilla in Minecraft 26.3.
 # Le ricette possono essere disattivate senza ricompilare il plugin.
 # Ogni riga shape deve avere la stessa lunghezza e usare al massimo 3 caratteri
 # diversi dalle parentesi quadre e dagli spazi.
 
 recipes:
-  saddle:
-    enabled: true
-    result: SADDLE
-    amount: 1
-    shape:
-      - "LLL"
-      - "LIL"
-      - " S "
-    ingredients:
-      L: LEATHER
-      I: IRON_INGOT
-      S: STRING
-
-  name_tag:
-    enabled: true
-    result: NAME_TAG
-    amount: 1
-    shape:
-      - " S "
-      - " P "
-      - "   "
-    ingredients:
-      S: STRING
-      P: PAPER
-
   chainmail_helmet:
     enabled: true
     result: CHAINMAIL_HELMET
