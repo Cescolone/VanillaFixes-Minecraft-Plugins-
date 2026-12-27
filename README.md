@@ -161,7 +161,11 @@ La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere ogget
 - Il movimento usa il pathfinding Paper: niente teleport, niente entità custom e nessun drop artificiale.
 - Se il chunk della sorgente/destinazione non è caricato, la stazione è rotta o l’inventario di arrivo è pieno, il viaggio si mette in pausa e ritenta senza duplicare o perdere il carico.
 - Quando la sorgente torna ad avere oggetti, l’Allay riprende automaticamente; il collegamento resta a senso unico sorgente → destinazione.
-- Stazioni in mondi diversi non vengono collegate; per tratte più lunghe si usano relay nello stesso mondo.
+- Nella versione attuale le stazioni restano nello stesso mondo; è stata approvata l’estensione **Allay Logistics Interdimensionale** per collegare Overworld, Nether ed eventualmente End tramite portali vanilla.
+- L’Allay assegnato mantiene la stazione A come casa: quando non trasporta nulla resta nei pressi della sorgente, entro un massimo configurabile di **5 blocchi** (punto preferito circa 4 blocchi).
+- L’Allay non viene legato al giocatore e non segue il giocatore quando è inattivo; torna alla casa A dopo ogni consegna.
+- La persistenza impedisce che sparisca per distanza o chunk unload, ma non lo rende immortale: può ancora morire normalmente.
+- Per la tratta interdimensionale, l’Allay partirà solo quando la sorgente contiene carico e userà portali vanilla collegati; se il portale o la destinazione non sono disponibili, resterà in pausa senza perdere l’inventario.
 - La logica è interamente server-side ed è compatibile con Java e Bedrock da PlayStation tramite Geyser, ma la compatibilità pratica deve ancora essere verificata in gioco.
 
 #### Crossplay PlayStation
@@ -645,6 +649,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Bedrock Action Layer | 7 | Approvata, da definire | Da testare | Da testare |
 | Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
 | Allay Logistics Network | 7 | Implementata, pronta al test | Da testare | Da testare |
+| Allay Logistics Interdimensionale | 7 | Approvata, da implementare; Allay stazionario presso A | Da testare | Da testare |
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
 | Dolphin Navigator | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bee Pollination | 8 | Implementata, pronta al test | Da testare | Da testare |
@@ -758,6 +763,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare il fallback automatico Bedrock.
 - [ ] Verificare collisioni con funzioni vanilla e plugin già esistenti.
 - [x] Definire e implementare Allay Logistics Network: stazioni, collegamenti, filtro, pathfinding e pausa sicura.
+- [x] Approvare Allay Logistics Interdimensionale con ritorno automatico alla stazione A e permanenza entro 5 blocchi quando inattivo.
+- [ ] Implementare passaggio Overworld/Nether tramite portali vanilla e persistenza del carico.
 - [ ] Definire la scheda tecnica degli altri moduli.
 - [ ] Implementare gli altri moduli uno alla volta con build riuscita.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
@@ -822,6 +829,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-27 — Approvata solo l’estensione Allay Logistics Interdimensionale; Vanilla Production Line esclusa. Definito che ogni Allay ha la sorgente A come casa, resta inattivo entro 5 blocchi senza guinzaglio e torna alla sorgente dopo la consegna. L’estensione userà portali vanilla e resterà in pausa in caso di destinazione non disponibile.
 
 - 2026-12-27 — Chiarito che la destinazione B di Allay Logistics Network non deve essere una Copper Chest: sono validi tutti i contenitori supportati, mentre la Copper Chest resta un’opzione utile per il deposito centrale del Copper Golem.
 
