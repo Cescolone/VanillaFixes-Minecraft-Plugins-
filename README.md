@@ -176,6 +176,20 @@ Il Real Wagon non verrà implementato direttamente nel plugin Paper finché non 
 
 ## Elementi esclusi
 
+### Proposte generiche non adottate
+
+Le seguenti idee non entrano nel progetto come plugin generici perché esistono già soluzioni Paper/Spigot dedicate:
+
+- tombe/casse alla morte;
+- tree feller e auto-ripiantumazione;
+- protezione dei raccolti;
+- stazioni e reti per carrelli;
+- statistiche e gestione di cavalli/animali;
+- overhaul generici della pesca.
+
+Potranno essere rivalutate solo se emergerà una funzione realmente originale, integrata con i sistemi VanillaFixes o con un vantaggio crossplay Java/Bedrock che i plugin esistenti non coprono.
+
+
 Non fanno parte del progetto e non vanno reintrodotti senza una nuova decisione esplicita:
 
 - Whistle & Recall — rimosso dal progetto.
@@ -641,3 +655,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Verificato sulle note ufficiali di Minecraft 26.3 che sella e Name Tag sono già craftabili in vanilla; rimosse dal plugin le ricette duplicate e aggiornata la versione a 0.19.1. La sella usa 3 cuoio + 1 lingotto di ferro, la Name Tag 1 carta + 1 pepita metallica.
 
 - 2026-12-27 — Nuova regola di progetto: verificare sempre la vanilla 26.3 Java/Bedrock e Paper/Geyser prima di proporre o confermare una funzione; non verranno più duplicate funzioni già presenti nel gioco.
+
+- 2026-12-27 — Verificato il panorama dei plugin Paper/Spigot: tombe, tree feller, auto-replant, protezione raccolti, stazioni per carrelli, statistiche animali e pesca hanno già soluzioni dedicate; non vengono aggiunti come doppioni.
