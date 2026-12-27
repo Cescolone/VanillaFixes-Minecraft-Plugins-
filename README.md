@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.19.3
-- Ultima build stabile: run 206, artifact `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1`; la versione 0.19.3 è in verifica CI dopo la rimozione di Pufferfish Sentinels
+- Ultima build del codice 0.19.3: riuscita nella run 222, artifact `VanillaFixes-3ab582e3f15c223774e6b6533216b926bfab243e`; Pufferfish Sentinels è stato rimosso dal codice attivo
 - Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: scegliere e sviluppare il prossimo mob approvato
