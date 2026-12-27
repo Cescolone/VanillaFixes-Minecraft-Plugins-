@@ -505,6 +505,20 @@ public final class AllayLogisticsListener implements Listener {
         }
     }
 
+    private boolean hasSourceCargo(Station source) {
+        Inventory inventory = stationInventory(source);
+        if (inventory == null) {
+            return false;
+        }
+
+        for (ItemStack item : inventory.getContents()) {
+            if (item != null && !item.getType().isAir()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private boolean loadCargo(Allay allay, Station source) {
         Inventory courier = allay.getInventory();
         ItemStack carried = courier.getItem(0);
