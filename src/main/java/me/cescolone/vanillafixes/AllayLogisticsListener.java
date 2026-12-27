@@ -195,14 +195,15 @@ public final class AllayLogisticsListener implements Listener {
             return;
         }
 
-        double distance = source.location().distance(station.location());
+        boolean sameWorld = source.location().getWorld() == station.location().getWorld();
         if (!canLink(source, station)) {
             event.setCancelled(true);
             event.getPlayer().sendMessage(
-                    ChatColor.RED + "Collegamento rifiutato: le stazioni devono essere nello stesso mondo "
-                            + "e distanti al massimo "
+                    ChatColor.RED + "Collegamento rifiutato. "
+                            + "Nello stesso mondo servono massimo "
                             + maxRouteDistance
-                            + " blocchi. Usa una stazione relay per tratte più lunghe."
+                            + " blocchi; tra Overworld e Nether servono due portali vanilla "
+                            + "entro il raggio configurato."
             );
             return;
         }
@@ -216,9 +217,9 @@ public final class AllayLogisticsListener implements Listener {
                         + source.key()
                         + " -> "
                         + station.key()
-                        + " ("
-                        + Math.round(distance)
-                        + " blocchi)."
+                        + (sameWorld
+                        ? " (" + Math.round(source.location().distance(station.location())) + " blocchi)."
+                        : " tramite portali vanilla.")
         );
         event.getPlayer().sendMessage(
                 ChatColor.AQUA + "Fai Shift + click a mano vuota su uno o più Allay "
