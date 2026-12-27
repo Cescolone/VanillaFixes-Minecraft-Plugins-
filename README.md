@@ -78,6 +78,29 @@ Questa area raccoglie attività costruite usando blocchi, oggetti ed entità van
 
 Questi moduli sono approvati come direzione di sviluppo, ma non sono ancora implementati né pronti al test.
 
+### Nuove direzioni approvate — Costruzione, veicoli e crossplay
+
+Queste idee sono approvate come nuove direzioni del progetto. Non sono ancora implementate né pronte al test e dovranno essere verificate contro la vanilla 26.3 e la compatibilità Java + Bedrock tramite Geyser prima dello sviluppo.
+
+#### Gameplay e veicoli
+
+- **Canali e chiuse navigabili** — canali costruiti dai giocatori con porte e livelli d’acqua; le barche possono essere sollevate o abbassate tra due quote tramite chiuse funzionanti.
+- **Ormeggi e ancore** — barche e chest boat possono essere fissate a moli, pali o catene; restano ferme dopo riavvio e caricamento dei chunk e possono essere sganciate o recuperate.
+- **Stazioni di carico per Real Wagon** — banchine fisiche con casse, hopper e punti di attracco; il carro si allinea, carica/scarica e può collegarsi al sistema di convogli e animali trainanti.
+
+#### Costruzione avanzata
+
+- **Build Suite completa** — estensione della ricerca sulle vertical slabs con quarter-block, angoli, colonne, travi e mezze pareti orientabili.
+- La suite dovrà usare forme e materiali coerenti con la vanilla, mantenere collisioni e selezione corrette e prevedere una rappresentazione Java e Bedrock separata quando necessaria.
+
+#### Crossplay PlayStation
+
+- **Bedrock Action Layer** — controlli nativi Bedrock solo quando servono per le nostre meccaniche: scelta del sedile, trainante, aggancio, cassa o orientamento della slab. Non sarà un menu generico per tutto il server.
+- **Crossplay Compatibility Probe** — comando `/vanillafixes compatibility` per controllare versione Geyser, custom content, resource pack, dimensioni e funzioni non supportate, mostrando cosa può vedere e usare Java rispetto a PlayStation.
+- **Fallback automatico Bedrock** — se un pack o un blocco custom non viene caricato, il sistema usa una rappresentazione vanilla sicura invece di lasciare blocchi invisibili o interazioni rotte.
+
+Queste funzioni non verranno considerate completate senza una verifica reale su Java e PlayStation. Le idee già coperte da plugin dedicati, come navi costruibili generiche, elevatori generici o pistoni che spostano container, non vengono duplicate come sistemi separati.
+
 ### Village Guards — sistema completo
 
 Queste sei voci fanno parte di un unico sistema Village Guards e verranno sviluppate come moduli collegati, non come plugin separati.
@@ -544,6 +567,13 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Mob Nests & Territories | 5 | Prototipo tecnico in revisione, non pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Attività Vanilla Profonde | 6 | Approvata, da definire | Da testare | Da testare |
+| Canali e chiuse navigabili | 7 | Approvata, da definire | Da testare | Da testare |
+| Ormeggi e ancore | 7 | Approvata, da definire | Da testare | Da testare |
+| Stazioni di carico Real Wagon | 7 | Approvata, da definire | Da testare | Da testare |
+| Build Suite completa | 7 | Approvata, da definire | Da testare | Da testare |
+| Bedrock Action Layer | 7 | Approvata, da definire | Da testare | Da testare |
+| Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
+| Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -634,6 +664,20 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [ ] Verificare chunk, blocchi, entità, portali e sincronizzazione Java/Bedrock.
 - [ ] Decidere se la soluzione è tecnicamente sostenibile.
 - [ ] Non dichiarare la funzione pronta senza test reali su PlayStation.
+
+### Fase 7 — Costruzione, veicoli e crossplay
+
+- [x] Approvare canali e chiuse navigabili.
+- [x] Approvare ormeggi e ancore.
+- [x] Approvare stazioni di carico per Real Wagon.
+- [x] Approvare la Build Suite completa.
+- [x] Approvare Bedrock Action Layer.
+- [x] Approvare Crossplay Compatibility Probe.
+- [x] Approvare il fallback automatico Bedrock.
+- [ ] Verificare collisioni con funzioni vanilla e plugin già esistenti.
+- [ ] Definire la scheda tecnica di ogni modulo.
+- [ ] Implementare un modulo alla volta con build riuscita.
+- [ ] Eseguire test Java e PlayStation tramite Geyser.
 
 ## Documentazione di test
 
@@ -730,3 +774,4 @@ Un plugin è pronto per la fase di test quando:
 
 - 2026-12-27 — Approvata la nuova area Attività Vanilla Profonde: tiro con l’arco, addestramento delle guardie, gare con cavalli e carri, percorsi di esplorazione con mappe, fiere e mercati temporanei nei villaggi. Tutti i moduli restano da definire e implementare.
 - 2026-12-27 — Aggiunta una sezione sperimentale per studiare la possibilità di rendere Nether, End o dimensioni custom oltre Y=256 realmente giocabili da Bedrock su PlayStation; non è una funzione implementata e richiederà un prototipo/fork Geyser separato.
+- 2026-12-27 — Approvate nuove direzioni per costruzione, veicoli e crossplay: Canali e chiuse navigabili, Ormeggi e ancore, Stazioni di carico Real Wagon, Build Suite completa, Bedrock Action Layer, Crossplay Compatibility Probe e Fallback automatico Bedrock. Tutte restano da definire e implementare.
