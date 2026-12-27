@@ -8,7 +8,7 @@ import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
-import org.bukkit.StructureType;
+import org.bukkit.generator.structure.StructureType;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -117,19 +117,19 @@ public final class BatEcholocationListener {
         if (detectExits) {
             Location exit = findExit(bat.getLocation());
             if (exit != null) {
-                nearest = closer(nearest, new Signal(SignalType.EXIT, exit));
+                nearest = closer(nearest, new Signal(SignalType.EXIT, exit), bat.getLocation());
             }
         }
         if (detectCaves) {
             Location cave = findCave(bat.getLocation());
             if (cave != null) {
-                nearest = closer(nearest, new Signal(SignalType.CAVE, cave));
+                nearest = closer(nearest, new Signal(SignalType.CAVE, cave), bat.getLocation());
             }
         }
         if (detectStructures) {
             Location structure = findStructure(bat.getLocation());
             if (structure != null) {
-                nearest = closer(nearest, new Signal(SignalType.STRUCTURE, structure));
+                nearest = closer(nearest, new Signal(SignalType.STRUCTURE, structure), bat.getLocation());
             }
         }
         return nearest;
@@ -225,10 +225,10 @@ public final class BatEcholocationListener {
                 : stronghold;
     }
 
-    private Signal closer(Signal current, Signal candidate) {
+    private Signal closer(Signal current, Signal candidate, Location origin) {
         if (current == null
-                || candidate.location().distanceSquared(candidate.location())
-                < current.location().distanceSquared(current.location())) {
+                || candidate.location().distanceSquared(origin)
+                < current.location().distanceSquared(origin)) {
             return candidate;
         }
         return current;
