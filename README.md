@@ -114,8 +114,25 @@ Questi moduli sono stati approvati come seconda serie di miglioramenti ai mob va
 - **Rabbit Burrows** — i conigli usano piccole tane naturali, scappano verso di esse e possono creare colonie visibili nei biomi adatti.
 - **Guardian Ecosystem** — guardian ed elder guardian pattugliano davvero monumenti e aree marine, invece di restare legati quasi esclusivamente allo spawn casuale.
 - **Stray Hunter Behavior** — gli stray sfruttano neve e distanza, rallentano le prede e difendono i biomi ghiacciati come veri predatori.
+- **Turtle Sanctuary** — le tartarughe riconoscono una spiaggia-santuario costruita dal giocatore, tornano a deporre le uova, proteggono la zona di nidificazione e guidano i piccoli verso il mare.
+- **Witch Hut Life** — le streghe usano la propria capanna, calderoni e brewing stand per prepararsi, rifornirsi e difendere il territorio; non aggiunge un nuovo sistema di alchimia.
+- **Axolotl Reef Guardian** — un gruppo di axolotl può riconoscere una vasca o barriera corallina costruita dal giocatore, pattugliare l’area, reagire alle minacce acquatiche e tornarvi dopo l’inseguimento; non è un semplice sistema di pet.
+- **Mooshroom Pasture** — una mandria di mooshroom mantiene un pascolo fungino delimitato, resta nell’area, favorisce la crescita di funghi e reagisce alle minacce senza creare nuovi blocchi o oggetti.
+- **Ravager Siege** — durante i raid i ravager individuano ingressi e barricate, danneggiano solo blocchi configurati e aprono vere brecce; il comportamento resta limitato all’assedio e non introduce distruzione libera nel mondo.
+- **Snow Golem Winterkeeper** — in un bioma freddo gli snow golem pattugliano una base, mantengono sentieri e zone innevate e segnalano le minacce; il comportamento considera riparo dalla pioggia e compatibilità server-side.
 
 Per il Polar Bear non verrà creato un sistema generico di mob cavalcabili: la funzione sarà specifica dell’orso, integrata con famiglia, difesa, persistenza, sella e compatibilità Geyser.
+
+#### Nuove proposte da valutare — non ancora approvate
+
+Sono idee candidate, separate dal backlog approvato. Prima di inserirle come lavoro ufficiale verranno ricontrollate contro la vanilla 26.3, Paper/Geyser e i plugin già disponibili.
+
+- **Sniffer Garden** — gli sniffers riconoscono un giardino archeobotanico costruito dal giocatore, scavano solo nell’area autorizzata, fanno emergere i semi vanilla e tornano al giardino invece di vagare senza scopo. Non sarebbe un sistema di loot custom.
+- **Phantom Roosts** — i phantom hanno roost visibili in torri o rovine abbandonate; il giocatore può esplorarli e neutralizzarli per ridurre la pressione notturna, trasformando il mob da fastidio casuale in obiettivo di esplorazione.
+- **Frog Wetlands** — rane e girini riconoscono una zona umida costruita dal giocatore, si concentrano lì, depongono il frogspawn nell’acqua adatta e reagiscono all’inquinamento o alle minacce senza diventare pet.
+- **Hoglin Herds** — le mandrie di hoglin hanno un esemplare guida, difendono il territorio delle Crimson Forest e fuggono insieme davanti a warped fungus, portali o respawn anchor.
+- **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
+
 
 #### Crossplay PlayStation
 
@@ -608,6 +625,12 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Rabbit Burrows | 8 | Approvata, da definire | Da testare | Da testare |
 | Guardian Ecosystem | 8 | Approvata, da definire | Da testare | Da testare |
 | Stray Hunter Behavior | 8 | Approvata, da definire | Da testare | Da testare |
+| Turtle Sanctuary | 8 | Approvata, da definire | Da testare | Da testare |
+| Witch Hut Life | 8 | Approvata, da definire | Da testare | Da testare |
+| Axolotl Reef Guardian | 8 | Approvata, da definire | Da testare | Da testare |
+| Mooshroom Pasture | 8 | Approvata, da definire | Da testare | Da testare |
+| Ravager Siege | 8 | Approvata, da definire | Da testare | Da testare |
+| Snow Golem Winterkeeper | 8 | Approvata, da definire | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -726,6 +749,12 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare Strider Convoy.
 - [x] Approvare Bee Pollination.
 - [x] Approvare Armadillo Alarm.
+- [x] Approvare Turtle Sanctuary.
+- [x] Approvare Witch Hut Life.
+- [x] Approvare Axolotl Reef Guardian.
+- [x] Approvare Mooshroom Pasture.
+- [x] Approvare Ravager Siege.
+- [x] Approvare Snow Golem Winterkeeper.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
 - [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
 - [ ] Implementare un modulo alla volta senza creare nuove entità.
@@ -830,3 +859,5 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-27 — Approvate nuove direzioni per costruzione, veicoli e crossplay: Canali e chiuse navigabili, Ormeggi e ancore, Stazioni di carico Real Wagon, Build Suite completa, Bedrock Action Layer, Crossplay Compatibility Probe e Fallback automatico Bedrock. Tutte restano da definire e implementare.
 - 2026-12-27 — Approvati quattro miglioramenti per mob vanilla esistenti: Dolphin Navigator, Strider Convoy, Bee Pollination e Armadillo Alarm. Restano da definire e implementare, senza nuove entità o modelli.
 - 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Bat Echolocation, Pufferfish Sentinels, Polar Bear Families con cavalcatura adulta, Rabbit Burrows, Guardian Ecosystem e Stray Hunter Behavior. La cavalcatura dell’orso richiederà un prototipo di guida Java + PlayStation.
+
+- 2026-12-27 — Approvati altri sei miglioramenti ai mob vanilla: Turtle Sanctuary, Witch Hut Life, Axolotl Reef Guardian, Mooshroom Pasture, Ravager Siege e Snow Golem Winterkeeper. Registrate inoltre cinque proposte non ancora approvate: Sniffer Garden, Phantom Roosts, Frog Wetlands, Hoglin Herds e Drowned Coastal Patrol.
