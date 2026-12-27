@@ -80,6 +80,43 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
             }
         }
 
+        if (args.length >= 2 && args[0].equalsIgnoreCase("phantom-roost")) {
+            PhantomRoostListener roosts = plugin.getPhantomRoostListener();
+            if (roosts == null) {
+                sender.sendMessage(ChatColor.RED + "Phantom Roosts non è disponibile.");
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("list")) {
+                List<String> names = roosts.listRoosts();
+                sender.sendMessage(ChatColor.AQUA + "Phantom roosts: "
+                        + (names.isEmpty() ? "nessuno" : String.join(", ", names)));
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("set")) {
+                if (!(sender instanceof org.bukkit.entity.Player player)) {
+                    sender.sendMessage(ChatColor.RED + "Questo comando richiede un giocatore.");
+                    return true;
+                }
+                if (args.length < 3 || !roosts.setRoost(player, args[2])) {
+                    sender.sendMessage(ChatColor.RED + "Posiziona il cursore su una struttura con spazio libero sopra e usa /vanillafixes phantom-roost set <nome>.");
+                } else {
+                    sender.sendMessage(ChatColor.GREEN + "Phantom roost creato: " + args[2]);
+                }
+                return true;
+            }
+
+            if (args[1].equalsIgnoreCase("remove")) {
+                if (args.length < 3 || !roosts.removeRoost(args[2])) {
+                    sender.sendMessage(ChatColor.RED + "Phantom roost non trovato.");
+                } else {
+                    sender.sendMessage(ChatColor.GREEN + "Phantom roost neutralizzato: " + args[2]);
+                }
+                return true;
+            }
+        }
+
         if (args.length >= 2 && args[0].equalsIgnoreCase("wagon-prototype")) {
             if (!(sender instanceof org.bukkit.entity.Player player)) {
                 sender.sendMessage(ChatColor.RED + "Questo comando richiede un giocatore.");
@@ -107,7 +144,7 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
             }
         }
 
-        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload, dolphin-destination set|list|remove oppure wagon-prototype spawn|remove");
+        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload, dolphin-destination set|list|remove, phantom-roost set|list|remove oppure wagon-prototype spawn|remove");
         return true;
     }
 
@@ -123,10 +160,14 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
         }
 
         if (args.length == 1) {
-            return List.of("reload", "dolphin-destination", "wagon-prototype");
+            return List.of("reload", "dolphin-destination", "phantom-roost", "wagon-prototype");
         }
 
         if (args.length == 2 && args[0].equalsIgnoreCase("dolphin-destination")) {
+            return List.of("set", "list", "remove");
+        }
+
+        if (args.length == 2 && args[0].equalsIgnoreCase("phantom-roost")) {
             return List.of("set", "list", "remove");
         }
 
