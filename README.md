@@ -98,9 +98,7 @@ Queste idee sono approvate come nuove direzioni del progetto. Non sono ancora im
 Questi moduli migliorano mob vanilla già presenti senza creare nuove entità, nuovi modelli o statistiche artificiali. Sono approvati come backlog, ma non ancora implementati né pronti al test.
 
 - **Dolphin Navigator** — estende il comportamento vanilla del delfino: quando accompagna un giocatore su una barca o un convoglio, guida verso relitti, rovine oceaniche o tesori, segnala la direzione con salti e può riportare il gruppo al punto di partenza.
-- **Strider Convoy** — crea carovane di strider nel Nether: uno strider principale viene guidato dal giocatore, gli altri mantengono la formazione sui laghi di lava e il sistema si integra con Portal Convoy e Leash Chain Physics.
 - **Bee Pollination** — le api riconoscono campi e giardini costruiti dai giocatori, distribuiscono il polline tra fiori e coltivazioni e migliorano la produzione degli alveari in base alla varietà e alla distanza dei fiori.
-- **Armadillo Alarm** — gli armadilli rilevano minacce e mob undead vicini, si arrotolano e propagano una reazione tra gli esemplari vicini, diventando un allarme naturale per recinti, campi e ingressi senza essere trasformati in guardie artificiali.
 
 Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e interazioni vanilla, così da restare compatibili con Java e Bedrock su PlayStation tramite Geyser.
 
@@ -110,15 +108,8 @@ Questi tre moduli restano approvati come miglioramenti ai mob vanilla. Non aggiu
 
 - **Bat Echolocation** — i pipistrelli emettono impulsi sonori e particelle che aiutano a trovare grotte, uscite naturali o strutture sotterranee, senza mostrare minerali attraverso i muri.
 - **Polar Bear Families e cavalcatura adulta** — gli orsi polari cacciano salmoni, si spostano in famiglia e difendono i cuccioli; un orso adulto può essere addomesticato con pesce crudo, montato con una sella e guidato server-side. La guida WASD dovrà superare un prototipo Java + PlayStation prima di essere dichiarata completata.
-- **Rabbit Burrows** — i conigli usano piccole tane naturali, scappano verso di esse e possono creare colonie visibili nei biomi adatti.
-- **Guardian Ecosystem** — guardian ed elder guardian pattugliano davvero monumenti e aree marine, invece di restare legati quasi esclusivamente allo spawn casuale.
 - **Stray Hunter Behavior** — gli stray sfruttano neve e distanza, rallentano le prede e difendono i biomi ghiacciati come veri predatori.
-- **Turtle Sanctuary** — le tartarughe riconoscono una spiaggia-santuario costruita dal giocatore, tornano a deporre le uova, proteggono la zona di nidificazione e guidano i piccoli verso il mare.
-- **Witch Hut Life** — le streghe usano la propria capanna, calderoni e brewing stand per prepararsi, rifornirsi e difendere il territorio; non aggiunge un nuovo sistema di alchimia.
 - **Axolotl Reef Guardian** — un gruppo di axolotl può riconoscere una vasca o barriera corallina costruita dal giocatore, pattugliare l’area, reagire alle minacce acquatiche e tornarvi dopo l’inseguimento; non è un semplice sistema di pet.
-- **Mooshroom Pasture** — una mandria di mooshroom mantiene un pascolo fungino delimitato, resta nell’area, favorisce la crescita di funghi e reagisce alle minacce senza creare nuovi blocchi o oggetti.
-- **Ravager Siege** — durante i raid i ravager individuano ingressi e barricate, danneggiano solo blocchi configurati e aprono vere brecce; il comportamento resta limitato all’assedio e non introduce distruzione libera nel mondo.
-- **Snow Golem Winterkeeper** — in un bioma freddo gli snow golem pattugliano una base, mantengono sentieri e zone innevate e segnalano le minacce; il comportamento considera riparo dalla pioggia e compatibilità server-side.
 
 Per il Polar Bear non verrà creato un sistema generico di mob cavalcabili: la funzione sarà specifica dell’orso, integrata con famiglia, difesa, persistenza, sella e compatibilità Geyser.
 
@@ -128,7 +119,6 @@ Questi tre moduli restano approvati e si aggiungono alla serie di miglioramenti 
 
 - **Sniffer Garden** — gli sniffers riconoscono un giardino archeobotanico costruito dal giocatore, scavano solo nell’area autorizzata, fanno emergere i semi vanilla e tornano al giardino invece di vagare senza scopo. Non sarà un sistema di loot custom.
 - **Phantom Roosts** — i phantom hanno roost visibili in torri o rovine abbandonate; il giocatore può esplorarli e neutralizzarli per ridurre la pressione notturna, trasformando il mob da fastidio casuale in obiettivo di esplorazione.
-- **Frog Wetlands** — rane e girini riconoscono una zona umida costruita dal giocatore, si concentrano lì, depongono il frogspawn nell’acqua adatta e reagiscono alle minacce senza diventare pet.
 - **Hoglin Herds** — le mandrie di hoglin hanno un esemplare guida, difendono il territorio delle Crimson Forest e fuggono insieme davanti a warped fungus, portali o respawn anchor.
 - **Drowned Coastal Patrol** — i drowned pattugliano relitti, rovine oceaniche e coste di notte, si radunano attorno a punti d’interesse e rientrano in acqua all’alba, senza trasformarsi in un sistema generico di mob raid.
 
