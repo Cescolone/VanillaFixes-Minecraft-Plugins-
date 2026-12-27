@@ -333,6 +333,30 @@ polar-bear:
   tamed-name: "Orso polare domestico"
 
 
+# Stray Hunter Behavior
+# Gli Stray condividono il bersaglio nel branco e ricevono un bonus di movimento nei biomi freddi.
+# La lentezza delle frecce resta quella vanilla e non viene duplicata.
+stray-hunter:
+  enabled: true
+  pack-radius: 16.0
+  target-radius: 32.0
+  cold-speed-multiplier: 1.15
+  scan-period-ticks: 20
+  require-cold-ground: false
+  cold-biomes:
+    - SNOWY_PLAINS
+    - SNOWY_TAIGA
+    - SNOWY_BEACH
+    - ICE_SPIKES
+    - FROZEN_OCEAN
+    - DEEP_FROZEN_OCEAN
+    - FROZEN_RIVER
+    - GROVE
+    - SNOWY_SLOPES
+    - JAGGED_PEAKS
+    - FROZEN_PEAKS
+
+
 # Real Wagon - prototipo crossplay
 # Rimane disattivato finché il prototipo Java/Geyser/PlayStation non viene validato.
 # Il registro UUID viene letto anche dall'estensione Geyser:
