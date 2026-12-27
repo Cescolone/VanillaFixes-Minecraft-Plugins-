@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.26.0
-- Ultima build del codice 0.26.0: riuscita nella run 265, artifact `VanillaFixes-b6bfd7308c7c0ca0696364d16fd4f0717623802f`; Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear, Stray, Phantom e Hoglin sono pronti per il test pratico
-- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test pratico; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.27.0
+- Ultima build del codice 0.27.0: riuscita nella run 273, artifact VanillaFixes-b7d660cec4b0aeaaf0fe62a90a96cf3cd1acb7bf; Allay Logistics Network e i sette mob attivi sono pronti per il test pratico
+- Stato: Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser sui sette mob pronti; poi passare alla fase di test aggregata
+- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Allay Logistics Network e sui sette mob pronti
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -144,19 +144,21 @@ Queste idee non sono confermate: restano salvate solo per una valutazione futura
 - **Sniffer Garden** — possibile giardino archeobotanico in cui gli Sniffer scavano solo nell’area assegnata e fanno emergere semi vanilla.
 
 
-#### Allay Logistics Network — approvata come idea futura
+#### Allay Logistics Network — implementata, pronta al test
 
-Questa idea resta approvata per uno sviluppo successivo alla fase di testing attuale.
+La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere oggetti compatibili) resta vanilla. Il plugin aggiunge una rete esplicita di trasporto tra contenitori, senza resource pack, cartelli o oggetti custom.
 
-- Una stazione è un note block registrato esplicitamente con Shift + click, con un chest o barrel direttamente sotto.
-- Non servono cartelli, nomi manuali od oggetti custom: il plugin salva automaticamente mondo e coordinate.
-- I note block non registrati restano completamente vanilla.
-- I collegamenti tra stazioni sono diretti e scelti dal giocatore; un terzo note block non viene usato finché non viene registrato e collegato.
-- Distanza massima proposta per tratta: **256 blocchi** di default, configurabile fino a **512 blocchi**.
-- Per distanze superiori si usano stazioni relay intermedie.
-- L’Allay trasporta l’oggetto campione dal contenitore sorgente a quello della stazione di destinazione.
-- Chunk scarichi, stazioni rotte o contenitori pieni mettono il viaggio in pausa senza duplicare o perdere oggetti.
-- La logica sarà server-side, con contenitori vanilla e compatibilità Java + Bedrock/PlayStation tramite Geyser.
+- Una stazione è un **Note Block con Chest, Trapped Chest o Barrel direttamente sotto**.
+- Con mano vuota e Shift + click destro sul Note Block si registra/seleziona la stazione sorgente; un secondo Shift + click su un’altra stazione crea il collegamento.
+- I Note Block non registrati restano vanilla e non vengono intercettati.
+- La versione 0.27.0 gestisce una tratta diretta per stazione sorgente; per reti più grandi si usano stazioni relay.
+- La distanza predefinita è **256 blocchi**, configurabile fino al limite assoluto di **512 blocchi**.
+- Dopo il collegamento, si tiene in mano un oggetto campione e si fa Shift + click destro su un Allay vicino alla sorgente; viene consumato un solo oggetto come filtro.
+- L’Allay trasferisce stack dello stesso materiale dal contenitore sorgente a quello di destinazione usando il suo inventario nativo.
+- Il movimento usa il pathfinding Paper: niente teleport, niente entità custom e nessun drop artificiale.
+- Se il chunk della sorgente/destinazione non è caricato, la stazione è rotta o l’inventario di arrivo è pieno, il viaggio si mette in pausa e ritenta senza duplicare o perdere il carico.
+- Stazioni in mondi diversi non vengono collegate; per tratte più lunghe si usano relay nello stesso mondo.
+- La logica è interamente server-side ed è compatibile con Java e Bedrock da PlayStation tramite Geyser, ma la compatibilità pratica deve ancora essere verificata in gioco.
 
 #### Crossplay PlayStation
 
@@ -638,7 +640,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Build Suite completa | 7 | Approvata, da definire | Da testare | Da testare |
 | Bedrock Action Layer | 7 | Approvata, da definire | Da testare | Da testare |
 | Crossplay Compatibility Probe | 7 | Approvata, da definire | Da testare | Da testare |
-| Allay Logistics Network | 9 | Approvata, da definire; sviluppo dopo il testing attuale | Da testare | Da testare |
+| Allay Logistics Network | 7 | Implementata, pronta al test | Da testare | Da testare |
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
 | Dolphin Navigator | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bee Pollination | 8 | Implementata, pronta al test | Da testare | Da testare |
@@ -751,8 +753,9 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Approvare Allay Logistics Network con distanza 256–512 blocchi e relay per tratte lunghe.
 - [x] Approvare il fallback automatico Bedrock.
 - [ ] Verificare collisioni con funzioni vanilla e plugin già esistenti.
-- [ ] Definire la scheda tecnica di ogni modulo.
-- [ ] Implementare un modulo alla volta con build riuscita.
+- [x] Definire e implementare Allay Logistics Network: stazioni, collegamenti, filtro, pathfinding e pausa sicura.
+- [ ] Definire la scheda tecnica degli altri moduli.
+- [ ] Implementare gli altri moduli uno alla volta con build riuscita.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
 
 ### Fase 8 — Miglioramenti mob vanilla
@@ -782,7 +785,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.26.0 è la run 265; l’artifact pubblicato è `VanillaFixes-b6bfd7308c7c0ca0696364d16fd4f0717623802f` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17997362924/zip)). Include Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e i sette mob, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.27.0 è la run 273; l’artifact pubblicato è VanillaFixes-b7d660cec4b0aeaaf0fe62a90a96cf3cd1acb7bf (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18003415325/zip). Include Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre anche registrazione stazioni, collegamento sorgente-destinazione, filtro dell’Allay, consegna chest-to-chest, pausa con chunk scarichi/inventario pieno e verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -815,6 +818,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-27 — Implementata Allay Logistics Network: stazioni Note Block + Chest/Trapped Chest/Barrel, collegamenti espliciti Shift + click, filtro tramite oggetto campione, trasporto chest-to-chest con pathfinding Paper, distanza predefinita 256 e limite 512, pausa sicura per chunk scarichi o destinazioni piene. Versione 0.27.0 compilata con successo nella run 273, artifact VanillaFixes-b7d660cec4b0aeaaf0fe62a90a96cf3cd1acb7bf pubblicato. Pronta per il test pratico Java + PlayStation/Geyser.
 
 - 2026-12-26 — Repository verificata e README impostato come memoria operativa.
 - 2026-12-26 — Registrati Minecraft 26.3, Paper/Spigot, Geyser e requisito PlayStation Bedrock.
