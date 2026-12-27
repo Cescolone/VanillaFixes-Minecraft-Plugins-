@@ -9,6 +9,7 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.generator.structure.StructureType;
+import org.bukkit.util.StructureSearchResult;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -205,18 +206,20 @@ public final class BatEcholocationListener {
             return null;
         }
 
-        Location mineshaft = world.locateNearestStructure(
+        StructureSearchResult mineshaftResult = world.locateNearestStructure(
                 origin,
                 StructureType.MINESHAFT,
                 structureSearchRadiusChunks,
                 false
         );
-        Location stronghold = world.locateNearestStructure(
+        StructureSearchResult strongholdResult = world.locateNearestStructure(
                 origin,
                 StructureType.STRONGHOLD,
                 structureSearchRadiusChunks,
                 false
         );
+        Location mineshaft = mineshaftResult == null ? null : mineshaftResult.getLocation();
+        Location stronghold = strongholdResult == null ? null : strongholdResult.getLocation();
 
         if (mineshaft == null) return stronghold;
         if (stronghold == null) return mineshaft;
