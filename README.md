@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.30.0
-- Ultima build del codice 0.30.0: riuscita nella run 298, artifact VanillaFixes-bbc74964bb88692e734fc48da6292b3d35c1dbab; Allay Logistics Network, la tratta interdimensionale Overworld/Nether e i sette mob attivi sono pronti per il test pratico
-- Stato: Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.31.0
+- Ultima build del codice 0.31.0: riuscita nella run 306, artifact VanillaFixes-d4908efd63b45a6891bc884494c5627680f03122; aggiunta la Scortecciatura tramite crafting, oltre ad Allay Logistics Network, la tratta interdimensionale Overworld/Nether e i sette mob attivi, tutti pronti per il test pratico
+- Stato: Scortecciatura tramite crafting, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Allay Logistics Network e sui sette mob pronti
+- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Scortecciatura tramite crafting, Allay Logistics Network e sui sette mob pronti
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -160,6 +160,21 @@ La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere ogget
 - Se il chunk, il portale o la destinazione non sono disponibili, il viaggio si mette in pausa senza duplicare o perdere il carico.
 - L’End non è ancora incluso nella prima implementazione interdimensionale.
 - Il movimento resta server-side e usa entità/blocchi vanilla, quindi è pensato per Java e Bedrock da PlayStation tramite Geyser; il test pratico deve ancora essere eseguito.
+
+#### Scortecciatura tramite crafting — implementata, pronta al test
+
+La scortecciatura può essere eseguita direttamente dalla GUI crafting vanilla, senza aprire una GUI custom e senza resource pack.
+
+- La ricetta è shapeless: **un tronco/legno non scortecciato + una qualsiasi ascia** produce il corrispondente materiale scortecciato.
+- Sono supportati tutti i legni dell’Overworld e del Nether: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Crimson e Warped, sia nella variante `_LOG`/stem sia nella variante `_WOOD`/hyphae.
+- Sono accettate asce di legno, pietra, ferro, oro, diamante e netherite. La ricetta usa il materiale dell’ascia, quindi conserva normalmente incantesimi e altri dati dell’oggetto inserito.
+- Un **click sinistro** sul risultato scorteccia un solo blocco e applica un punto di durabilità all’ascia.
+- **Shift + click sinistro** esegue il batch vanilla: continua finché ci sono legna, spazio nell’inventario e durabilità effettiva dell’ascia.
+- La durabilità viene applicata tramite la logica Paper dell’oggetto: Unbreaking e gli altri comportamenti di danno dell’ascia vengono rispettati come nell’uso vanilla, invece di sottrarre semplicemente un punto ogni volta.
+- Se l’ascia si rompe durante il batch, l’ultima legna lavorata viene prodotta, l’ascia viene rimossa e le legna rimanenti restano nella griglia. Inserendo una nuova ascia il crafting riprende.
+- La funzione è controllabile da `crafting-strip-wood.enabled` e resta disattivabile con `/vanillafixes reload`.
+- Non aggiunge oggetti, modelli o controlli client: la GUI resta quella crafting vanilla ed è pensata per Java e Bedrock da PlayStation tramite Geyser.
+- Build pronta per il test installativo; il comportamento reale Java + PlayStation/Geyser non è ancora stato eseguito.
 
 #### Crossplay PlayStation
 
@@ -823,6 +838,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-28 — Implementata Scortecciatura tramite crafting: ricette shapeless per tutti i legni, ascia preservata con incantesimi, danno applicato tramite logica Paper/vanilla, click sinistro singolo e Shift + click sinistro in batch; il batch si ferma se l’ascia si rompe, lasciando intatta la legna restante. Versione 0.31.0 compilata con successo nella run 306, artifact `VanillaFixes-d4908efd63b45a6891bc884494c5627680f03122` pubblicato. Pronta per il test pratico Java + PlayStation/Geyser.
 
 - 2026-12-27 — Implementata Allay Logistics Interdimensionale Overworld/Nether: stazioni collegate tramite portali vanilla vicini, carico persistente durante il passaggio, ritorno vuoto alla sorgente A, permanenza entro 5 blocchi da A quando inattivo e supporto a più Allay sulla stessa tratta A → B. Versione 0.30.0 compilata con successo nella run 298, artifact VanillaFixes-bbc74964bb88692e734fc48da6292b3d35c1dbab pubblicato. L’End resta fuori dalla prima implementazione.
 
