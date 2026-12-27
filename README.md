@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.22.0
-- Ultima build del codice 0.21.0: riuscita nella run 231, artifact `VanillaFixes-1a5e60b7fa63b403af399874b0c8aa5c90de0935`; Bee Pollination è pronto per il test pratico
-- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator e Bee Pollination pronti per il test pratico; Bat Echolocation in implementazione e verifica CI; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Ultima build del codice 0.22.0: riuscita nella run 235, artifact `VanillaFixes-fcd2c4e5107fd66a4cdcd2a6ff0ab27bbf5cc88a`; Dolphin Navigator, Bee Pollination e Bat Echolocation sono pronti per il test pratico
+- Stato: sedici MVP implementati e pronti per il test; Dolphin Navigator, Bee Pollination e Bat Echolocation pronti per il test pratico; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: testare Dolphin Navigator e Bee Pollination; completare Bat Echolocation
+- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Dolphin Navigator, Bee Pollination e Bat Echolocation; poi passare al prossimo mob approvato
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -107,7 +107,7 @@ Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e int
 
 - **Dolphin Navigator:** implementazione pronta al test. Il comando `/vanillafixes dolphin-destination set <nome>` registra una zona-obiettivo nella posizione dell’admin. Quando un giocatore interagisce con un delfino usando merluzzo o salmone crudo, il sistema raccoglie il gruppo vicino, sceglie il giocatore più vicino al delfino come leader, gli gira attorno e poi guida il delfino verso la destinazione configurata più vicina nello stesso mondo. Il gruppo riceve segnali direzionali server-side.
 - **Bee Pollination:** implementazione pronta al test. Quando un’ape torna con polline, cerca coltivazioni e sapling vicini e applica un impulso di crescita limitato. Il bonus usa cooldown e numero massimo di bersagli per viaggio, non crea bonemeal e non forza la crescita istantanea degli alberi.
-- **Bat Echolocation:** implementazione in corso. Il pipistrello attivo segnala con particelle vanilla DUST colorate: blu = grotta o grande cavità, verde = uscita naturale o superficie raggiungibile, viola = mineshaft o stronghold sotterraneo. Il segnale appare vicino al pipistrello e sul punto rilevato, con suono e actionbar; non mostra minerali, non usa resource pack ed è pensato per essere visibile anche su Bedrock/PlayStation.
+- **Bat Echolocation:** implementazione pronta al test. Il pipistrello attivo segnala con particelle vanilla DUST colorate: blu = grotta o grande cavità, verde = uscita naturale o superficie raggiungibile, viola = mineshaft o stronghold sotterraneo. Il segnale appare vicino al pipistrello e sul punto rilevato, con suono e actionbar; non mostra minerali, non usa resource pack ed è pensato per essere visibile anche su Bedrock/PlayStation.
 
 
 #### Altri mob sottoutilizzati — approvati
@@ -624,7 +624,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Fallback automatico Bedrock | 7 | Approvata, da definire | Da testare | Da testare |
 | Dolphin Navigator | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Bee Pollination | 8 | Implementata, pronta al test | Da testare | Da testare |
-| Bat Echolocation | 8 | Implementata, build in verifica | Da testare | Da testare |
+| Bat Echolocation | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Polar Bear Families e cavalcatura adulta | 8 | Approvata, da definire | Da testare | Da testare |
 | Stray Hunter Behavior | 8 | Approvata, da definire | Da testare | Da testare |
 | Axolotl Reef Guardian | 8 | Da rivedere, non approvata | Non testato | Non testato |
@@ -740,7 +740,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 ### Fase 8 — Miglioramenti mob vanilla
 
 - [x] Approvare Bat Echolocation.
-- [x] Implementare Bat Echolocation (build in verifica).
+- [x] Implementare Bat Echolocation (pronta al test).
 - [x] Approvare Polar Bear Families e cavalcatura adulta.
 - [x] Approvare Stray Hunter Behavior.
 
@@ -761,7 +761,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.3 è la run 222; l’artifact pubblicato è `VanillaFixes-3ab582e3f15c223774e6b6533216b926bfab243e` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17981455092/zip)). Pufferfish Sentinels è escluso dal codice attivo, dalla configurazione, dalla checklist e dal backlog. Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.22.0 è la run 235; l’artifact pubblicato è `VanillaFixes-fcd2c4e5107fd66a4cdcd2a6ff0ab27bbf5cc88a` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17981708843/zip)). Include Dolphin Navigator, Bee Pollination e Bat Echolocation pronti per il test, oltre a tutti i moduli già compilati della build Paper e all’estensione Geyser con pack Bedrock incorporato. Mob Nests & Territories e Pufferfish Sentinels restano esclusi dal codice attivo. La checklist copre installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount, Portal Convoy e i tre mob, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -873,4 +873,4 @@ Un plugin è pronto per la fase di test quando:
 
 - 2026-12-27 — Avviata l’implementazione di Bee Pollination: le api con polline accelerano in modo limitato coltivazioni e sapling vicini, con cooldown e massimo bersagli per viaggio. Versione 0.21.0 compilata con successo nella run 231, artifact VanillaFixes-1a5e60b7fa63b403af399874b0c8aa5c90de0935.
 
-- 2026-12-27 — Avviata l’implementazione di Bat Echolocation: segnali DUST blu/verde/viola per grotte, uscite e strutture sotterranee, con suono/actionbar server-side e compatibilità senza resource pack. Versione 0.22.0 in verifica CI.
+- 2026-12-27 — Implementata Bat Echolocation: segnali DUST blu/verde/viola per grotte, uscite e strutture sotterranee, con suono/actionbar server-side e compatibilità senza resource pack. Versione 0.22.0 compilata con successo nella run 235, artifact `VanillaFixes-fcd2c4e5107fd66a4cdcd2a6ff0ab27bbf5cc88a`.
