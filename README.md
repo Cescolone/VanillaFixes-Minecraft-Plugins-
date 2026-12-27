@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.19.1
-- Ultima build del codice verificata: 0.19.0 nella run 201, artifact `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077`; la versione 0.19.1 è in verifica CI dopo la rimozione delle ricette ridondanti
+- Ultima build del codice 0.19.1: riuscita nella run 206, artifact `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1`; le ricette duplicate di sella e Name Tag sono state rimosse
 - Stato: sedici MVP implementati e pronti per il test; prototipo tecnico Real Wagon pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: testare il prototipo crossplay Real Wagon; il carro completo resta rimandato finché il prototipo non supera Java e PlayStation tramite Geyser
@@ -544,7 +544,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. L’ultima build verificata del codice è la 0.19.0 nella run 201; la 0.19.1 è in verifica CI. L’artifact pubblicato precedente è `VanillaFixes-d0a0e9fa8641625972bf89a0e2cf98d4de856077` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17935450423/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. L’ultima build del codice 0.19.1 è la run 206; l’artifact pubblicato è `VanillaFixes-7db56594469e570e2fcc539839275f02b62b55e1` ([download artifact](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/17947259397/zip)). Include il JAR Paper aggiornato e il JAR dell’estensione Geyser con il pack Bedrock incorporato. Include Lupo Alfa e l’audit delle ricette delle Pozioni Vanilla Plus; Mob Nests & Territories resta escluso. Include installazione, ricette, Campfire Rest, Goat Horn, porte/cancelli, Bundle intelligente, Fletching Table potenziato, Pozioni Vanilla Plus, Leash Recovery, Leash Persistence, Universal Better Towing, Mount Sync, Minecart Coupling, Leash Chain Physics, Dual Mount e Portal Convoy, con verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
