@@ -157,7 +157,7 @@ La parte vanilla di base dell’Allay (seguire un Note Block e raccogliere ogget
 - La distanza predefinita è **256 blocchi**, configurabile fino al limite assoluto di **512 blocchi**.
 - Dopo il collegamento, si fa Shift + click destro a mano vuota su un Allay vicino alla sorgente: non serve un oggetto-filtro.
 - L’Allay trasferisce progressivamente tutto il contenuto della chest/barrel sorgente, inclusi materiali diversi e stack differenti, verso il contenitore di destinazione.
-- Una Copper Chest B può quindi funzionare come deposito centrale; il Copper Golem può poi smistare gli oggetti nelle chest del magazzino.
+- Il contenitore B non deve essere di rame: può essere una chest normale, doppia, Trapped Chest, Barrel o Copper Chest. Se scegli una Copper Chest, il Copper Golem può poi smistare gli oggetti nelle chest del magazzino.
 - Il movimento usa il pathfinding Paper: niente teleport, niente entità custom e nessun drop artificiale.
 - Se il chunk della sorgente/destinazione non è caricato, la stazione è rotta o l’inventario di arrivo è pieno, il viaggio si mette in pausa e ritenta senza duplicare o perdere il carico.
 - Quando la sorgente torna ad avere oggetti, l’Allay riprende automaticamente; il collegamento resta a senso unico sorgente → destinazione.
@@ -822,6 +822,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-27 — Chiarito che la destinazione B di Allay Logistics Network non deve essere una Copper Chest: sono validi tutti i contenitori supportati, mentre la Copper Chest resta un’opzione utile per il deposito centrale del Copper Golem.
 
 - 2026-12-27 — Esteso Allay Logistics Network: supporto per chest doppie da 54 slot, Copper Chest e varianti ossidate/waxed. Una Copper Chest di destinazione può fungere da deposito centrale per il successivo smistamento del Copper Golem. Versione 0.29.0 compilata con successo nella run 284, artifact VanillaFixes-ac97853446e191574db6267a59b80f95a490caf6 pubblicato.
 
