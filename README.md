@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.31.0
-- Ultima build del codice 0.31.0: riuscita nella run 306, artifact VanillaFixes-d4908efd63b45a6891bc884494c5627680f03122; aggiunta la Scortecciatura tramite crafting, oltre ad Allay Logistics Network, la tratta interdimensionale Overworld/Nether e i sette mob attivi, tutti pronti per il test pratico
-- Stato: Scortecciatura tramite crafting, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.32.0
+- Ultima build del codice 0.32.0: riuscita nella run 314, artifact VanillaFixes-3ff6d3a93a1536f18c03075b5aa709b14ab601d6; aggiunte Termiche naturali per Elytra e Catene arrampicabili, oltre ai moduli già pronti per il test pratico
+- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Scortecciatura tramite crafting, Allay Logistics Network e sui sette mob pronti
+- Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network e sui sette mob pronti
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -175,6 +175,32 @@ La scortecciatura può essere eseguita direttamente dalla GUI crafting vanilla, 
 - La funzione è controllabile da `crafting-strip-wood.enabled` e resta disattivabile con `/vanillafixes reload`.
 - Non aggiunge oggetti, modelli o controlli client: la GUI resta quella crafting vanilla ed è pensata per Java e Bedrock da PlayStation tramite Geyser.
 - Build pronta per il test installativo; il comportamento reale Java + PlayStation/Geyser non è ancora stato eseguito.
+
+#### Termiche naturali per Elytra — implementate, pronte al test
+
+Il plugin aggiunge correnti ascensionali ambientali senza oggetti custom, resource pack o permessi di volo.
+
+- L’effetto si attiva solo quando il giocatore sta planando con un’Elytra.
+- Le sorgenti attive sono **campfire**, **soul campfire**, **lava** e **magma block**.
+- La spinta verticale è graduale, limitata e server-side: non teletrasporta e non concede volo creativo.
+- La forza diminuisce con la distanza dalla sorgente e ha una velocità verticale massima configurabile.
+- Particelle e suoni vanilla rendono la corrente riconoscibile anche da Bedrock su PlayStation.
+- Le sorgenti e i limiti sono configurabili nella sezione `elytra-thermals`.
+- Il modulo è progettato per restare compatibile con Geyser perché modifica la velocità del giocatore sul server e non richiede contenuti client.
+- Build riuscita; il test reale Java + PlayStation/Geyser deve ancora essere eseguito.
+
+#### Catene arrampicabili — implementate, pronte al test
+
+Le catene diventano corde verticali solo quando il giocatore costruisce una colonna riconoscibile.
+
+- Una colonna verticale continua di almeno due blocchi `IRON_CHAIN` è scalabile.
+- La colonna deve avere il blocco superiore ancorato a un blocco non passabile, salvo disattivazione di `require-top-anchor`.
+- Una catena isolata, orizzontale o puramente decorativa non viene modificata.
+- Tenendo **avanti** o **salto** il giocatore sale; usando **sneak** scende.
+- Senza input verticale il giocatore resta fermo sulla catena invece di cadere.
+- Il movimento usa gli input Paper ricevuti dal server e non richiede GUI, mod client o resource pack.
+- Velocità, ancoraggio e lunghezza minima sono configurabili nella sezione `climbable-chains`.
+- Build riuscita; il test reale Java + PlayStation/Geyser deve ancora essere eseguito.
 
 #### Crossplay PlayStation
 
@@ -838,6 +864,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-28 — Implementate Termiche naturali per Elytra e Catene arrampicabili. Le termiche usano campfire, soul campfire, lava e magma block durante il volo con Elytra; le catene verticali continue ancorate diventano scalabili tramite input avanti/salto e sneak. Versione 0.32.0 compilata con successo nella run 314, artifact `VanillaFixes-3ff6d3a93a1536f18c03075b5aa709b14ab601d6` pubblicato. Pronte per il test pratico Java + PlayStation/Geyser.
 
 - 2026-12-28 — Implementata Scortecciatura tramite crafting: ricette shapeless per tutti i legni, ascia preservata con incantesimi, danno applicato tramite logica Paper/vanilla, click sinistro singolo e Shift + click sinistro in batch; il batch si ferma se l’ascia si rompe, lasciando intatta la legna restante. Versione 0.31.0 compilata con successo nella run 306, artifact `VanillaFixes-d4908efd63b45a6891bc884494c5627680f03122` pubblicato. Pronta per il test pratico Java + PlayStation/Geyser.
 
