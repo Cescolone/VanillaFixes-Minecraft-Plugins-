@@ -131,7 +131,7 @@ public final class ClimbableChainListener implements Listener {
                             y + offsetY,
                             z + offsetZ
                     );
-                    if (block.getType() == Material.CHAIN) {
+                    if (block.getType() == Material.IRON_CHAIN) {
                         return block;
                     }
                 }
@@ -146,7 +146,7 @@ public final class ClimbableChainListener implements Listener {
         int length = 1;
 
         while (chain.getWorld().getBlockAt(chain.getX(), topY + 1, chain.getZ())
-                .getType() == Material.CHAIN) {
+                .getType() == Material.IRON_CHAIN) {
             topY++;
             length++;
             if (length > 256) {
@@ -167,7 +167,7 @@ public final class ClimbableChainListener implements Listener {
                 topY + 1,
                 chain.getZ()
         );
-        return !topAnchor.isPassable() && topAnchor.getType() != Material.CHAIN;
+        return !topAnchor.isPassable() && topAnchor.getType() != Material.IRON_CHAIN;
     }
 
     private double clamp(double value, double minimum, double maximum) {
