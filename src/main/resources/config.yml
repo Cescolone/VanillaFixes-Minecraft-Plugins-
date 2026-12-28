@@ -99,6 +99,35 @@ recipes:
 # Shift + click sinistro ripete l'operazione finché ci sono legna, spazio e durabilità.
 crafting-strip-wood:
   enabled: true
+# Catene arrampicabili
+# Una colonna verticale continua di catene diventa scalabile quando è ancorata sopra.
+# Una catena isolata o decorativa non viene modificata.
+climbable-chains:
+  enabled: true
+  require-top-anchor: true
+  minimum-continuous-blocks: 2
+  climb-speed: 0.20
+  descent-speed: 0.18
+
+
+# Termiche naturali per Elytra
+# Falò, lava e magma generano una spinta graduale solo mentre il giocatore plana.
+# Non concede volo creativo e non usa resource pack.
+elytra-thermals:
+  enabled: true
+  scan-period-ticks: 2
+  particle-period-ticks: 10
+  sound-period-ticks: 40
+  search-below-blocks: 8
+  max-upward-speed: 0.65
+  campfire-radius: 4.0
+  campfire-strength: 0.035
+  soul-campfire-radius: 4.5
+  soul-campfire-strength: 0.045
+  lava-radius: 5.0
+  lava-strength: 0.055
+  magma-radius: 3.5
+  magma-strength: 0.025
 
 
 # Campfire Rest
