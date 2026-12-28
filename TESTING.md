@@ -185,6 +185,42 @@ La funzione usa la GUI crafting vanilla del server: non apre finestre custom e n
 - [ ] Disattivare `crafting-strip-wood.enabled`, usare `/vanillafixes reload` e verificare che le ricette spariscano.
 - [ ] Riattivare la funzione, usare `/vanillafixes reload` e verificare che le ricette tornino senza duplicati.
 
+## Termiche naturali per Elytra — pronta al test
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Installare l’artifact della build 0.32.0 e verificare che il plugin si avvii senza errori.
+- [ ] Indossare un’Elytra e planare vicino a un campfire acceso.
+- [ ] Verificare che il campfire spento non generi alcuna spinta.
+- [ ] Verificare la corrente vicino a un soul campfire acceso.
+- [ ] Verificare la corrente vicino a lava e magma block.
+- [ ] Allontanarsi dalla sorgente e verificare che la spinta diminuisca fino a sparire.
+- [ ] Verificare che l’effetto funzioni solo mentre il giocatore plana.
+- [ ] Verificare che non si attivi senza Elytra, a piedi o in volo creativo.
+- [ ] Controllare particelle e suoni vanilla vicino alla sorgente.
+- [ ] Verificare che il giocatore non venga teletrasportato e che fireworks/Elytra restino utilizzabili.
+- [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
+- [ ] Modificare i valori in `elytra-thermals`, usare `/vanillafixes reload` e verificare il nuovo comportamento.
+- [ ] Disattivare `elytra-thermals.enabled`, ricaricare e verificare che il modulo si fermi.
+
+## Catene arrampicabili — pronta al test
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Installare l’artifact della build 0.32.0 e verificare che il plugin si avvii senza errori.
+- [ ] Costruire una colonna verticale di due `IRON_CHAIN` ancorata sopra a un blocco solido.
+- [ ] Avvicinarsi alla colonna e tenere premuto avanti: verificare la salita.
+- [ ] Tenere premuto salto: verificare la salita.
+- [ ] Usare sneak: verificare la discesa.
+- [ ] Rilasciare gli input verticali e verificare che il giocatore resti fermo sulla catena.
+- [ ] Provare una singola catena isolata e verificare che non sia scalabile.
+- [ ] Provare una colonna non ancorata sopra e verificare che resti decorativa quando `require-top-anchor: true`.
+- [ ] Provare catene orizzontali e verificare che non attivino la scalata.
+- [ ] Verificare che la colonna non venga modificata o consumata.
+- [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
+- [ ] Modificare velocità, lunghezza minima e ancoraggio in `climbable-chains`, poi usare `/vanillafixes reload`.
+- [ ] Disattivare `climbable-chains.enabled`, ricaricare e verificare che le catene tornino decorative.
+
 ## Mount Sync
 ## Portal Convoy
 
@@ -329,7 +365,7 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Scortecciatura tramite crafting, Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.31.0 è riuscita nella run 306; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.32.0 è riuscita nella run 314; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
