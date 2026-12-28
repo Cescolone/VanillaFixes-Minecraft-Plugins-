@@ -44,6 +44,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private RealWagonPrototypeListener realWagonPrototypeListener;
     private AllayLogisticsListener allayLogisticsListener;
     private StrippedWoodCraftingListener strippedWoodCraftingListener;
+    private ElytraThermalsListener elytraThermalsListener;
+    private ClimbableChainListener climbableChainListener;
 
     @Override
     public void onEnable() {
@@ -55,6 +57,10 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(allayLogisticsListener, this);
         strippedWoodCraftingListener = new StrippedWoodCraftingListener(this);
         getServer().getPluginManager().registerEvents(strippedWoodCraftingListener, this);
+        elytraThermalsListener = new ElytraThermalsListener(this);
+        getServer().getPluginManager().registerEvents(elytraThermalsListener, this);
+        climbableChainListener = new ClimbableChainListener(this);
+        getServer().getPluginManager().registerEvents(climbableChainListener, this);
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
@@ -148,6 +154,12 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (strippedWoodCraftingListener != null) {
             strippedWoodCraftingListener.shutdown();
         }
+        if (elytraThermalsListener != null) {
+            elytraThermalsListener.shutdown();
+        }
+        if (climbableChainListener != null) {
+            climbableChainListener.shutdown();
+        }
         stopCampfireRest();
         unregisterRecipes();
     }
@@ -228,6 +240,12 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (strippedWoodCraftingListener != null) {
             strippedWoodCraftingListener.reload();
+        }
+        if (elytraThermalsListener != null) {
+            elytraThermalsListener.reload();
+        }
+        if (climbableChainListener != null) {
+            climbableChainListener.reload();
         }
     }
 
