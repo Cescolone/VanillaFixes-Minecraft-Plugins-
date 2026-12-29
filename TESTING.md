@@ -410,6 +410,9 @@ Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicab
 - [ ] Verificare che l'orso addomesticato conservi proprietario e nome dopo chunk unload e riavvio.
 - [ ] Salire con la mano vuota senza usare una sella.
 - [ ] Guidare l'orso con WASD e salto da Java Edition.
+- [ ] Verificare che la velocità a terra resti quella normale configurata.
+- [ ] Entrare in acqua con il grizzly/orso polare e verificare il bonus predefinito del 20%.
+- [ ] Modificare `polar-bear.water-riding-speed-multiplier`, usare `/vanillafixes reload` e verificare il nuovo valore.
 - [ ] Verificare movimento, rotazione e salto da Bedrock/PlayStation tramite Geyser.
 - [ ] Verificare che un giocatore non proprietario non possa montare l'orso.
 - [ ] Con il proprietario già a bordo, far salire un secondo giocatore a mano vuota tramite Dual Mount.
@@ -561,7 +564,7 @@ Questo modulo richiede sia il plugin Paper sia l’estensione Geyser compilata d
 - [ ] Verificare che lo spawn naturale resti raro e non riempia il server di entità.
 - [ ] Collegarsi da Java senza resource pack e registrare il comportamento previsto: l’orso resta visivamente quello vanilla, non un’entità rotta.
 - [ ] Collegarsi da PlayStation tramite Geyser con l’estensione installata e verificare texture marrone, modello, animazioni, adulto e cucciolo.
-- [ ] Verificare movimento, attacco, famiglia, cavalcatura senza sella e doppia mount da PlayStation, senza desync o crash.
+- [ ] Verificare movimento, attacco, famiglia, cavalcatura senza sella, bonus acqua del 20% e doppia mount da PlayStation, senza desync o crash.
 - [ ] Riavviare server e Geyser con un grizzly presente e verificare che il registro `plugins/VanillaFixes/grizzly-entities.txt` venga riletto.
 - [ ] Togliere temporaneamente l’estensione Geyser, lasciare il plugin Paper attivo e verificare il fallback sicuro all’orso polare vanilla.
 - [ ] Modificare i biomi, `spawn-cubs`, nomi e `natural-spawn`, poi usare `/vanillafixes reload`; il comando `grizzly-test` deve restare riservato agli admin e nessun giocatore normale deve poter generare un grizzly.
