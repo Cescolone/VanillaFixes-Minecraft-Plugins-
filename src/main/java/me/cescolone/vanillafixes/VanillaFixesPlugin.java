@@ -51,6 +51,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private WolfArmorEnchantingListener wolfArmorEnchantingListener;
     private ExperienceBottleListener experienceBottleListener;
     private GrizzlyBearListener grizzlyBearListener;
+    private HappyGhastEnhancementListener happyGhastEnhancementListener;
+    private CopperGolemLogisticsPlusListener copperGolemLogisticsPlusListener;
+    private AuroraListener auroraListener;
 
     @Override
     public void onEnable() {
@@ -72,6 +75,11 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(experienceBottleListener, this);
         grizzlyBearListener = new GrizzlyBearListener(this);
         getServer().getPluginManager().registerEvents(grizzlyBearListener, this);
+        happyGhastEnhancementListener = new HappyGhastEnhancementListener(this);
+        getServer().getPluginManager().registerEvents(happyGhastEnhancementListener, this);
+        copperGolemLogisticsPlusListener = new CopperGolemLogisticsPlusListener(this);
+        getServer().getPluginManager().registerEvents(copperGolemLogisticsPlusListener, this);
+        auroraListener = new AuroraListener(this);
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
@@ -189,6 +197,15 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (grizzlyBearListener != null) {
             grizzlyBearListener.shutdown();
         }
+        if (happyGhastEnhancementListener != null) {
+            happyGhastEnhancementListener.shutdown();
+        }
+        if (copperGolemLogisticsPlusListener != null) {
+            copperGolemLogisticsPlusListener.shutdown();
+        }
+        if (auroraListener != null) {
+            auroraListener.shutdown();
+        }
         stopCampfireRest();
         unregisterRecipes();
     }
@@ -290,6 +307,15 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (grizzlyBearListener != null) {
             grizzlyBearListener.reload();
+        }
+        if (happyGhastEnhancementListener != null) {
+            happyGhastEnhancementListener.reload();
+        }
+        if (copperGolemLogisticsPlusListener != null) {
+            copperGolemLogisticsPlusListener.reload();
+        }
+        if (auroraListener != null) {
+            auroraListener.reload();
         }
     }
 
