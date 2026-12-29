@@ -13,7 +13,9 @@ import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public final class ClimbableChainListener implements Listener {
@@ -26,6 +28,7 @@ public final class ClimbableChainListener implements Listener {
     private int minimumContinuousBlocks;
     private double climbSpeed;
     private double descentSpeed;
+    private Set<Material> ropeMaterials = Set.of();
 
     public ClimbableChainListener(VanillaFixesPlugin plugin) {
         this.plugin = plugin;
@@ -53,6 +56,15 @@ public final class ClimbableChainListener implements Listener {
                 0.05,
                 0.6
         );
+        ropeMaterials = new HashSet<>();
+        for (String materialName : plugin.getConfig().getStringList(
+                "climbable-chains.rope-materials"
+        )) {
+            Material material = Material.matchMaterial(materialName);
+            if (material != null && material.isBlock() && material != Material.IRON_CHAIN) {
+                ropeMaterials.add(material);
+            }
+        }
 
         if (enabled) {
             task = plugin.getServer().getScheduler().runTaskTimer(
@@ -96,8 +108,8 @@ public final class ClimbableChainListener implements Listener {
         }
 
         for (Player player : Bukkit.getOnlinePlayers()) {
-            Block chain = findChainTouchingPlayer(player);
-            if (chain == null || !isValidColumn(chain)) {
+            Block climbable = findClimbableTouchingPlayer(player);
+            if (climbable == null || !isValidColumn(climbable)) {
                 continue;
             }
 
@@ -118,7 +130,7 @@ public final class ClimbableChainListener implements Listener {
         }
     }
 
-    private Block findChainTouchingPlayer(Player player) {
+    private Block findClimbableTouchingPlayer(Player player) {
         int x = player.getLocation().getBlockX();
         int y = player.getLocation().getBlockY();
         int z = player.getLocation().getBlockZ();
@@ -131,7 +143,7 @@ public final class ClimbableChainListener implements Listener {
                             y + offsetY,
                             z + offsetZ
                     );
-                    if (block.getType() == Material.IRON_CHAIN) {
+                    if (isClimbableMaterial(block.getType())) {
                         return block;
                     }
                 }
@@ -142,11 +154,15 @@ public final class ClimbableChainListener implements Listener {
     }
 
     private boolean isValidColumn(Block chain) {
+        if (!isClimbableMaterial(chain.getType())) {
+            return false;
+        }
+
         int topY = chain.getY();
         int length = 1;
 
-        while (chain.getWorld().getBlockAt(chain.getX(), topY + 1, chain.getZ())
-                .getType() == Material.IRON_CHAIN) {
+        while (isClimbableMaterial(chain.getWorld()
+                .getBlockAt(chain.getX(), topY + 1, chain.getZ()).getType())) {
             topY++;
             length++;
             if (length > 256) {
@@ -168,6 +184,10 @@ public final class ClimbableChainListener implements Listener {
                 chain.getZ()
         );
         return !topAnchor.isPassable() && topAnchor.getType() != Material.IRON_CHAIN;
+    }
+
+    private boolean isClimbableMaterial(Material material) {
+        return material == Material.IRON_CHAIN || ropeMaterials.contains(material);
     }
 
     private double clamp(double value, double minimum, double maximum) {
