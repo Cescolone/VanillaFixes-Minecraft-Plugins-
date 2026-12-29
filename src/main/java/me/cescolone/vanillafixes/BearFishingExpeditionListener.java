@@ -11,6 +11,7 @@ import org.bukkit.SoundCategory;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Levelled;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.PolarBear;
 import org.bukkit.event.EventHandler;
@@ -257,7 +258,6 @@ public final class BearFishingExpeditionListener implements Listener {
     private Location findWaterTarget(Location origin) {
         Location best = null;
         double bestDistance = Double.MAX_VALUE;
-        WorldSearch:
         for (int x = -waterRadius; x <= waterRadius; x++) {
             for (int z = -waterRadius; z <= waterRadius; z++) {
                 for (int y = -6; y <= 6; y++) {
@@ -306,8 +306,8 @@ public final class BearFishingExpeditionListener implements Listener {
 
     private PolarBear findBear(UUID uuid) {
         for (org.bukkit.World world : Bukkit.getWorlds()) {
-            PolarBear bear = (PolarBear) world.getEntity(uuid);
-            if (bear != null) {
+            Entity entity = world.getEntity(uuid);
+            if (entity instanceof PolarBear bear) {
                 return bear;
             }
         }
