@@ -109,38 +109,10 @@ public final class GrizzlyBearListener implements Listener {
         }
     }
 
-    public boolean isEnabled() {
-        return enabled;
-    }
-
     public boolean isGrizzly(PolarBear bear) {
         PersistentDataContainer data = bear.getPersistentDataContainer();
         return data.has(grizzlyKey, PersistentDataType.BYTE)
                 && data.getOrDefault(grizzlyKey, PersistentDataType.BYTE, (byte) 0) == 1;
-    }
-
-    public PolarBear spawnFor(Player player, boolean withCub) {
-        if (!enabled) {
-            return null;
-        }
-
-        Location location = findSpawnLocation(player.getLocation(), player.getWorld());
-        if (location == null) {
-            return null;
-        }
-
-        PolarBear adult = spawnBear(location, true);
-        if (adult != null && withCub) {
-            Location cubLocation = location.clone().add(2.0, 0.0, 0.0);
-            if (isSafeSpawn(cubLocation)) {
-                spawnBear(cubLocation, false);
-            }
-        }
-        return adult;
-    }
-
-    public void markExisting(PolarBear bear) {
-        markGrizzly(bear, bear.isAdult());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
