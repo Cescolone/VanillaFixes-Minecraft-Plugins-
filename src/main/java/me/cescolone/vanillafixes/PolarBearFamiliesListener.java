@@ -42,7 +42,6 @@ public final class PolarBearFamiliesListener implements Listener {
     private final NamespacedKey tamedKey;
     private final NamespacedKey ownerKey;
     private final NamespacedKey tamingProgressKey;
-    private final NamespacedKey saddleKey;
 
     private final Map<UUID, InputState> riderInputs = new HashMap<>();
     private final Set<Material> tamingFoods = new HashSet<>();
@@ -66,7 +65,6 @@ public final class PolarBearFamiliesListener implements Listener {
         this.tamedKey = new NamespacedKey(plugin, "polar_bear_tamed");
         this.ownerKey = new NamespacedKey(plugin, "polar_bear_owner");
         this.tamingProgressKey = new NamespacedKey(plugin, "polar_bear_taming_progress");
-        this.saddleKey = new NamespacedKey(plugin, "polar_bear_saddled");
     }
 
     public void reload() {
@@ -161,24 +159,11 @@ public final class PolarBearFamiliesListener implements Listener {
             return;
         }
 
-        if (item.getType() == Material.SADDLE && !isSaddled(bear)) {
-            event.setCancelled(true);
-            consumeOne(player, item);
-            bear.getPersistentDataContainer().set(saddleKey, PersistentDataType.BYTE, (byte) 1);
-            player.sendActionBar(ChatColor.GREEN + "Sella equipaggiata. Usa la mano vuota per salire.");
-            bear.getWorld().playSound(bear.getLocation(), Sound.ENTITY_HORSE_SADDLE, SoundCategory.NEUTRAL, 0.8f, 1.0f);
-            return;
-        }
-
         if (!item.getType().isAir()) {
             return;
         }
 
         event.setCancelled(true);
-        if (!isSaddled(bear)) {
-            player.sendActionBar(ChatColor.YELLOW + "Questo orso polare ha bisogno di una sella.");
-            return;
-        }
         if (!bear.getPassengers().isEmpty()) {
             player.sendActionBar(ChatColor.YELLOW + "L'orso polare ha già un passeggero.");
             return;
@@ -388,7 +373,7 @@ public final class PolarBearFamiliesListener implements Listener {
         bear.setCustomNameVisible(showName);
         bear.getWorld().spawnParticle(Particle.HEART, bear.getLocation().add(0.0, 1.0, 0.0), 8, 0.35, 0.35, 0.35);
         bear.getWorld().playSound(bear.getLocation(), Sound.ENTITY_POLAR_BEAR_AMBIENT, SoundCategory.NEUTRAL, 1.0f, 1.2f);
-        player.sendActionBar(ChatColor.GREEN + "Orso polare addomesticato. Ora puoi equipaggiargli una sella.");
+        player.sendActionBar(ChatColor.GREEN + "Orso polare addomesticato. Ora puoi salirci a mano vuota.");
     }
 
     private boolean isTamed(PolarBear bear) {
@@ -398,10 +383,6 @@ public final class PolarBearFamiliesListener implements Listener {
     private boolean isOwner(PolarBear bear, Player player) {
         String owner = bear.getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
         return owner != null && owner.equals(player.getUniqueId().toString());
-    }
-
-    private boolean isSaddled(PolarBear bear) {
-        return bear.getPersistentDataContainer().has(saddleKey, PersistentDataType.BYTE);
     }
 
     private void consumeOne(Player player, ItemStack item) {
