@@ -8,7 +8,7 @@ Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/G
 
 ## Installazione
 
-- [ ] Scaricare l'artifact 0.38.1 della run 446: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18165787160/zip
+- [ ] Scaricare l'artifact 0.38.2 della build CI dopo la pubblicazione.
 - [ ] Inserire il JAR nella cartella plugins del server.
 - [ ] Riavviare il server.
 - [ ] Controllare la console: non devono esserci errori di caricamento.
@@ -589,6 +589,20 @@ Questo modulo richiede l'artifact 0.37.0 del plugin Paper. Non usa resource pack
 - [ ] Verificare che un orso con un passeggero o già in veicolo rifiuti la spedizione senza consumare il pesce.
 - [ ] Modificare `water-radius`, `expedition-duration-seconds`, `cooldown-seconds` e `return-distance`, poi usare `/vanillafixes reload` e verificare i nuovi valori.
 - [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando interazione Shift, messaggi, movimento dell'orso, drop e assenza di desync/crash.
+
+## Parrot Sentinella — messaggi Creeper, build 0.38.2
+
+- [ ] Installare l'artifact 0.38.2 e verificare che il plugin si avvii senza errori.
+- [ ] Addomesticare un pappagallo, tenerlo sulla spalla e mettere un Creeper alle spalle del proprietario entro 12 blocchi.
+- [ ] Verificare che l’allarme richieda linea libera e un Creeper in avvicinamento, ignitando o con il proprietario come bersaglio.
+- [ ] Verificare che in chat compaia una delle cinque frasi approvate: “Creeper alle spalle!”, “SSSS… quello verde è troppo vicino!”, “Girati, esplosivo dietro di te!”, “BOOM? Io non resterei qui!” oppure “Attenzione: faccia verde sospetta in avvicinamento!”.
+- [ ] Applicare una Name Tag al pappagallo e verificare che il messaggio usi il nome personalizzato.
+- [ ] Verificare che il proprietario riceva sempre il messaggio.
+- [ ] Mettere un altro giocatore entro 32 blocchi dal proprietario e verificare che lo riceva.
+- [ ] Mettere un giocatore oltre il raggio e verificare che non lo riceva.
+- [ ] Verificare che il messaggio non sia un broadcast globale e che il cooldown anti-spam funzioni.
+- [ ] Modificare `critical-creeper-chat-enabled`, `critical-creeper-chat-radius`, `critical-creeper-chat-format` e la lista `critical-creeper-chat-messages`, poi usare `/vanillafixes reload`.
+- [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser, controllando caratteri accentati, nome del pappagallo e destinatari.
 
 ## Happy Ghast Extra Seats — build 0.38.0
 
