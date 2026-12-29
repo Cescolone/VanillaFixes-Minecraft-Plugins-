@@ -523,6 +523,21 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Modificare `wolf-armor-enchanting.enabled`, `enchanting-table`, `anvil` e `supported-enchantments`, poi usare `/vanillafixes reload`.
 - [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando GUI, offerte, incudine e oggetto risultante.
 
+## Experience Bottle Plus
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Installare l'artifact della build 0.35.0 e verificare che il plugin si avvii senza errori.
+- [ ] Ottenere una Bottle o’ Enchanting vanilla e lanciarla su un blocco vicino.
+- [ ] Verificare che l’oggetto, la traiettoria, le particelle blu e le sfere XP restino vanilla.
+- [ ] Raccogliere l’esperienza e verificare che ogni bottiglia rilasci un valore casuale compreso tra 16 e 32 XP.
+- [ ] Lanciare molte bottiglie e verificare che il valore non scenda sotto 16 né superi 32.
+- [ ] Verificare che il trade del chierico resti invariato e che il plugin non cambi prezzo o quantità venduta.
+- [ ] Verificare il passaggio di livello usando una sequenza di bottiglie, compresi i livelli 30, 50 e 100.
+- [ ] Modificare `experience-bottle.minimum-experience` e `maximum-experience`, poi usare `/vanillafixes reload`.
+- [ ] Disattivare `experience-bottle.enabled`, ricaricare e verificare che torni la resa vanilla.
+- [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando lancio, particelle, sfere XP, livello e inventario.
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
