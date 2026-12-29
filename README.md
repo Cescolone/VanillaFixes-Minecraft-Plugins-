@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.38.0
-- Ultima build verificata: versione 0.38.0 riuscita nella run 439, artifact `VanillaFixes-5a9722a1e96cc6d796b33520bc8b2068ba881bc4`; download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18164212155/zip. L’artifact include plugin Paper, estensione Geyser e pack Bedrock sperimentale
-- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Parrot Sentinella, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora sono implementati in 0.38.0 e attendono la build/test pratico; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
+- Versione del plugin in sviluppo: 0.38.1
+- Ultima build verificata: 0.38.0 riuscita nella run 439. La 0.38.1 aggiunge la Benedizione dell’Aurora ed è in compilazione CI
+- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Parrot Sentinella, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger e Copper Golem Logistics+ sono implementati in 0.38.0, mentre Aurora con Benedizione dell’Aurora è in 0.38.1; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: installare l’artifact 0.38.0 e testare i nuovi moduli su Java + PlayStation/Geyser, senza attivarli nel server principale prima della verifica
+- Prossimo lavoro: verificare la build 0.38.1 e testare Aurora con i suoi effetti su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -404,7 +404,7 @@ Queste idee sono approvate come direzione del progetto, ma non sono ancora imple
 - **Happy Ghast Extra Seats:** aggiunge fino a otto giocatori totali sullo stesso Happy Ghast, mantenendo pilota e primi quattro passeggeri nel comportamento vanilla. I posti dal quinto all’ottavo usano sedute marker server-side invisibili che seguono il ghast senza tentare di superare direttamente il limite vanilla della sua lista passeggeri. Il dismount volontario rimuove la seduta; i messaggi sono actionbar privati.
 - **Happy Ghast Aerial Boat Passenger:** conserva nella barca o chest boat i giocatori già saliti quando il veicolo viene trainato da un Happy Ghast tramite guinzaglio. La capienza della barca non cambia, Shift permette di uscire, e rimozione del guinzaglio, disconnessione o invalidazione del veicolo interrompono il mantenimento in sicurezza. Non usa nuovi oggetti, GUI o resource pack.
 - **Copper Golem Logistics+:** non sostituisce lo smistamento vanilla verso le chest. Indicizza soltanto barili e shulker box in chunk caricati e aggiunge chest boat/chest minecart parcheggiati come destinazioni extra. I contenitori vuoti accettano il primo tipo; quelli occupati accettano soltanto lo stesso tipo; gli oggetti rimasti restano nella mano del golem. Il raggio predefinito è 64×16 e può arrivare a 96×24, il controllo è limitato a 20 destinazioni per ciclo e i veicoli in movimento vengono ignorati.
-- **Aurora nei biomi freddi:** evento raro e notturno, locale ai giocatori nei biomi freddi configurati. Produce fasce sottili di particelle DUST verdi, blu e viola, qualche END_ROD e un suono ambientale molto leggero; non invia messaggi globali, non usa pack custom e non modifica il gameplay. La resa è server-side e quindi adatta alla verifica Java + Geyser/PlayStation.
+- **Aurora nei biomi freddi:** evento raro e notturno, locale ai giocatori all’aperto nei biomi freddi configurati. Produce fasce sottili di particelle DUST verdi, blu e viola, qualche END_ROD e un suono ambientale molto leggero. La **Benedizione dell’Aurora** concede Visione notturna I finché il giocatore resta coinvolto, una rigenerazione minima di mezzo cuore ogni 10 secondi, Velocità I dopo 15 secondi di esposizione e, raramente dopo 30 secondi, Fortuna I temporanea. Gli effetti sono configurabili, senza messaggi globali, senza pack custom e senza vantaggi se il giocatore è sottoterra o al riparo. La resa è server-side e quindi adatta alla verifica Java + Geyser/PlayStation.
 
 - **Teleferiche a catena** — linee costruite con due supporti solidi e una catena continua. Il giocatore interagisce a mano vuota con la catena per salire sulla tratta e scivolare lungo il percorso; la velocità dipende dalla pendenza, senza teletrasporto. Il giocatore può frenare o fermarsi con sneak e arriva automaticamente al termine. La prima versione riguarda solo i giocatori, con lunghezza configurabile fino a 128 blocchi, arresto sicuro davanti a ostacoli o chunk non caricati e nessun passaggio attraverso portali. Particelle e suoni restano vanilla e il comportamento è server-side per Java e Bedrock tramite Geyser.
 
@@ -758,7 +758,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Happy Ghast Extra Seats | Happy Ghast | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
 | Happy Ghast Aerial Boat Passenger | Happy Ghast | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
 | Copper Golem Logistics+ | 9 | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
-| Aurora nei biomi freddi | 9 | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
+| Aurora nei biomi freddi | 9 | Implementata in 0.38.1, pronta al test | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -898,7 +898,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Implementare Happy Ghast Extra Seats fino a 8 giocatori totali.
 - [x] Implementare Happy Ghast Aerial Boat Passenger.
 - [x] Implementare Copper Golem Logistics+ senza duplicare lo smistamento vanilla delle chest.
-- [x] Implementare Aurora nei biomi freddi con particelle e suoni vanilla server-side.
+- [x] Implementare Aurora nei biomi freddi con particelle, suoni vanilla e Benedizione dell’Aurora.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
 - [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
@@ -908,7 +908,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. La build 0.38.0 è riuscita nella run 439 e l’artifact pubblicato è `VanillaFixes-5a9722a1e96cc6d796b33520bc8b2068ba881bc4` (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18164212155/zip). Include Paper, estensione Geyser e pack Bedrock sperimentale, con Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora pronti per il test insieme ai moduli già completati. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre anche capienza massima di 8 giocatori, barche trainate in volo, contenitori extra del Copper Golem, evento aurora e verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. La build 0.38.0 è riuscita nella run 439; la 0.38.1 aggiunge la Benedizione dell’Aurora ed è in compilazione. Include Paper, estensione Geyser e pack Bedrock sperimentale, con Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora pronti per il test insieme ai moduli già completati. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre anche capienza massima di 8 giocatori, barche trainate in volo, contenitori extra del Copper Golem, effetti dell’Aurora e verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -951,6 +951,7 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-29 — Estesi i limiti della Bear Fishing Expedition nella versione 0.37.1: giocatore entro 12 blocchi, acqua entro 24 blocchi orizzontali e 8 verticali, timeout percorso di 60 secondi e rimborso del pesce se l’orso non riesce a raggiungere l’acqua. Build riuscita nella run 407, artifact `VanillaFixes-fc331877ba35f3a0c54f1ed8a76ba670b681afc9`; test Java + PlayStation/Geyser ancora da eseguire.
 - 2026-12-29 — Spostato Real Wagon completo tra i progetti ambiziosi/sperimentali: il prototipo tecnico crossplay resta conservato, mentre carro completo, trainanti, quattro posti, casse e carovana richiederanno una fase dedicata di compatibilità Java + Bedrock/Geyser.
 - 2026-12-29 — Implementati Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora nei biomi freddi nella versione 0.38.0. Build finale riuscita nella run 439, artifact `VanillaFixes-5a9722a1e96cc6d796b33520bc8b2068ba881bc4`; test pratico Java + PlayStation/Geyser ancora da eseguire.
+- 2026-12-29 — Approvata e implementata la **Benedizione dell’Aurora** in versione 0.38.1: Visione notturna I, rigenerazione minima, Velocità I dopo esposizione prolungata e rara Fortuna I, applicate solo all’aperto ai giocatori coinvolti. Build da verificare; test Java + PlayStation/Geyser ancora da eseguire.
 
 - 2026-12-29 — Approvato **Parrot Sentinella** come nuovo miglioramento mob: pappagallo addomesticato mobile sulla spalla o sentinella fissa da seduto, allarme server-side per mob ostili entro 16 blocchi con suoni e particelle vanilla, compatibile con Geyser/PlayStation e ancora da sviluppare e testare. **Gravity Catcher scartato** e non inserito nella roadmap.
 
