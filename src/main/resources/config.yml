@@ -617,3 +617,24 @@ cold-biome-aurora:
     luck-after-ticks: 600
     luck-duration-ticks: 200
     luck-chance: 0.15
+
+
+# Vele e vento — sperimentale, crossplay-first
+# Shift + click destro con un banner su una barca o chest boat monta la vela.
+# Le particelle del vento vengono inviate solo ai passeggeri della barca a vela.
+sailing-boats:
+  enabled: true
+  require-sneak-to-attach: true
+  consume-banner: true
+  visual-sail: true
+  scan-period-ticks: 1
+  wind-change-period-ticks: 600
+  particle-period-ticks: 4
+  particle-count: 5
+  clear-weather-multiplier: 1.0
+  rain-multiplier: 1.12
+  thunder-multiplier: 1.22
+  tailwind-boost: 0.24
+  headwind-penalty: 0.18
+  wind-force: 0.004
+  max-speed: 1.10
