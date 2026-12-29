@@ -561,8 +561,8 @@ happy-ghast-aerial-boat-passenger:
 # delle chest normali: barili, shulker posizionate, chest boat e chest minecart parcheggiati.
 copper-golem-logistics-plus:
   enabled: true
-  horizontal-radius: 96
-  vertical-radius: 24
+  horizontal-radius: 64
+  vertical-radius: 16
   max-targets-per-scan: 20
   movement-speed: 0.75
   arrival-distance: 2.0
