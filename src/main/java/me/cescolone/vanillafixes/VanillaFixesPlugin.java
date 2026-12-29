@@ -37,6 +37,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private BeePollinationListener beePollinationListener;
     private BatEcholocationListener batEcholocationListener;
     private PolarBearFamiliesListener polarBearFamiliesListener;
+    private BearFishingExpeditionListener bearFishingExpeditionListener;
     private StrayHunterBehaviorListener strayHunterBehaviorListener;
     private PhantomRoostListener phantomRoostListener;
     private HoglinHerdsListener hoglinHerdsListener;
@@ -107,6 +108,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         batEcholocationListener = new BatEcholocationListener(this);
         polarBearFamiliesListener = new PolarBearFamiliesListener(this);
         getServer().getPluginManager().registerEvents(polarBearFamiliesListener, this);
+        bearFishingExpeditionListener = new BearFishingExpeditionListener(this);
+        getServer().getPluginManager().registerEvents(bearFishingExpeditionListener, this);
         strayHunterBehaviorListener = new StrayHunterBehaviorListener(this);
         getServer().getPluginManager().registerEvents(strayHunterBehaviorListener, this);
         phantomRoostListener = new PhantomRoostListener(this);
@@ -146,6 +149,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (polarBearFamiliesListener != null) {
             polarBearFamiliesListener.shutdown();
+        }
+        if (bearFishingExpeditionListener != null) {
+            bearFishingExpeditionListener.shutdown();
         }
         if (strayHunterBehaviorListener != null) {
             strayHunterBehaviorListener.shutdown();
@@ -245,6 +251,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (polarBearFamiliesListener != null) {
             polarBearFamiliesListener.reload();
+        }
+        if (bearFishingExpeditionListener != null) {
+            bearFishingExpeditionListener.reload();
         }
         if (strayHunterBehaviorListener != null) {
             strayHunterBehaviorListener.reload();
