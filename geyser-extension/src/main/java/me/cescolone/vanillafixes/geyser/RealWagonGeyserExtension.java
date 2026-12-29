@@ -24,15 +24,22 @@ public final class RealWagonGeyserExtension implements Extension {
 
     private static final Identifier JAVA_PROTOTYPE_MINECART =
             Identifier.of("minecraft", "command_block_minecart");
+    private static final Identifier JAVA_POLAR_BEAR =
+            Identifier.of("minecraft", "polar_bear");
     private static final Path DEFAULT_REGISTRY =
             Path.of("plugins", "VanillaFixes", "real-wagon-entities.txt");
+    private static final Path DEFAULT_GRIZZLY_REGISTRY =
+            Path.of("plugins", "VanillaFixes", "grizzly-entities.txt");
 
     private final CustomEntityDefinition realWagonDefinition =
             CustomEntityDefinition.of(Identifier.of("vanillafixes", "real_wagon"));
+    private final CustomEntityDefinition grizzlyDefinition =
+            CustomEntityDefinition.of(Identifier.of("vanillafixes", "grizzly"));
 
     @Subscribe
     public void onDefineEntities(GeyserDefineEntitiesEvent event) {
         event.register(realWagonDefinition);
+        event.register(grizzlyDefinition);
     }
 
     @Subscribe
@@ -58,6 +65,12 @@ public final class RealWagonGeyserExtension implements Extension {
 
     @Subscribe
     public void onServerSpawnEntity(ServerSpawnEntityEvent event) {
+        if (event.entityType().is(JAVA_POLAR_BEAR)
+                && isRegisteredGrizzly(event.uuid())) {
+            event.definition(grizzlyDefinition);
+            return;
+        }
+
         if (!event.entityType().is(JAVA_PROTOTYPE_MINECART)
                 || !isRegisteredPrototype(event.uuid())) {
             return;
@@ -92,6 +105,29 @@ public final class RealWagonGeyserExtension implements Extension {
             return registered.contains(uuid.toString());
         } catch (IOException exception) {
             logger().warning("Could not read Real Wagon registry: " + exception.getMessage());
+            return false;
+        }
+    }
+
+    private boolean isRegisteredGrizzly(UUID uuid) {
+        if (uuid == null) {
+            return false;
+        }
+
+        Path registry = Path.of(
+                System.getProperty("vanillafixes.grizzly-registry",
+                        DEFAULT_GRIZZLY_REGISTRY.toString())
+        );
+        if (!Files.exists(registry)) {
+            return false;
+        }
+
+        try {
+            return Files.readAllLines(registry).stream()
+                    .map(String::trim)
+                    .anyMatch(line -> line.equalsIgnoreCase(uuid.toString()));
+        } catch (IOException exception) {
+            logger().warning("Could not read Grizzly registry: " + exception.getMessage());
             return false;
         }
     }
