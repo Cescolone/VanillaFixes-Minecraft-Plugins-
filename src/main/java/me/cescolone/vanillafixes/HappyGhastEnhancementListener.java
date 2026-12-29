@@ -5,6 +5,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import io.papermc.paper.entity.Leashable;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Boat;
 import org.bukkit.entity.Entity;
@@ -321,7 +322,7 @@ public final class HappyGhastEnhancementListener implements Listener {
     }
 
     private boolean isTowedByHappyGhast(Boat boat) {
-        if (!(boat instanceof org.bukkit.entity.Leashable leashable)) {
+        if (!(boat instanceof Leashable leashable)) {
             return false;
         }
         return leashable.getLeashHolder() instanceof HappyGhast;
