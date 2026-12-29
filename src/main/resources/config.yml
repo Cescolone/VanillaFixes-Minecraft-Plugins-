@@ -537,3 +537,64 @@ grizzly-bears:
     - OLD_GROWTH_PINE_TAIGA
     - OLD_GROWTH_SPRUCE_TAIGA
     - SNOWY_TAIGA
+
+
+# Happy Ghast Extra Seats
+# I primi quattro passeggeri restano vanilla; i posti aggiuntivi sono sedute
+# server-side che seguono il ghast, fino a otto giocatori totali.
+happy-ghast-extra-seats:
+  enabled: true
+  max-passengers: 8
+  scan-period-ticks: 1
+
+
+# Happy Ghast Aerial Boat Passenger
+# Mantiene i passeggeri Java/Bedrock dentro barche e chest boat mentre sono trainati
+# da un Happy Ghast tramite guinzaglio. Shift resta il dismount volontario.
+happy-ghast-aerial-boat-passenger:
+  enabled: true
+  scan-period-ticks: 1
+
+
+# Copper Golem Logistics+
+# Estende lo smistamento vanilla ai contenitori extra senza duplicare la gestione
+# delle chest normali: barili, shulker posizionate, chest boat e chest minecart parcheggiati.
+copper-golem-logistics-plus:
+  enabled: true
+  horizontal-radius: 96
+  vertical-radius: 24
+  max-targets-per-scan: 20
+  movement-speed: 0.75
+  arrival-distance: 2.0
+  scan-period-ticks: 10
+  containers:
+    barrels: true
+    shulker-boxes: true
+    chest-boats: true
+    chest-minecarts: true
+
+
+# Aurora nei biomi freddi
+# Evento raro notturno con particelle vanilla sottili; niente messaggi globali o pack custom.
+cold-biome-aurora:
+  enabled: true
+  scan-period-ticks: 100
+  duration-ticks: 2400
+  start-chance-per-scan: 0.002
+  band-count: 3
+  particles-per-band: 32
+  sky-height: 22.0
+  horizontal-radius: 28.0
+  vertical-wave: 4.0
+  biomes:
+    - SNOWY_PLAINS
+    - ICE_SPIKES
+    - SNOWY_TAIGA
+    - GROVE
+    - SNOWY_SLOPES
+    - FROZEN_PEAKS
+    - JAGGED_PEAKS
+  colors:
+    - "55,255,170"
+    - "55,175,255"
+    - "175,90,255"
