@@ -12,9 +12,9 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.32.0
+- Versione del plugin in sviluppo: 0.33.0
 - Ultima build del codice 0.32.0: riuscita nella run 314, artifact VanillaFixes-3ff6d3a93a1536f18c03075b5aa709b14ab601d6; aggiunte Termiche naturali per Elytra e Catene arrampicabili, oltre ai moduli già pronti per il test pratico
-- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono implementati e pronti per il test; Parrot Sentinella è implementato nella versione 0.33.0 ed è in attesa della build finale e del test Java + PlayStation/Geyser; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: eseguire il test aggregato Java + PlayStation/Geyser su Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network e sui sette mob pronti
 
@@ -112,7 +112,7 @@ Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e int
 - **Stray Hunter Behavior:** implementazione pronta al test. Nei biomi freddi gli Stray scelgono bersagli a distanza configurabile, condividono il bersaglio con il branco e ricevono un bonus di movimento; il comportamento non sostituisce né duplica le frecce di lentezza vanilla.
 - **Phantom Roosts:** implementazione pronta al test. Un admin può posizionare un falò delle anime visibile su una torre o rovina con `/vanillafixes phantom-roost set <nome>`; i phantom restano associati all’area e, rompendo il marker, il roost viene neutralizzato e la generazione naturale viene soppressa temporaneamente.
 - **Hoglin Herds:** implementazione pronta al test. Nelle Crimson Forest il branco sceglie un capobranco, condivide i bersagli e mantiene la formazione; se rileva warped fungus, portali o respawn anchor, coordina la fuga dell’intero branco senza duplicare la fuga individuale vanilla.
-- **Parrot Sentinella:** implementazione da sviluppare. Un pappagallo addomesticato sulla spalla opera come sentinella mobile; un pappagallo seduto sorveglia la propria posizione; un pappagallo libero mantiene il comportamento vanilla. Entro 16 blocchi configurabili rileva i mob ostili con controllo della linea libera, si gira verso la minaccia, riproduce il suono vanilla corrispondente e mostra particelle rosse, con cooldown anti-spam di circa 4 secondi. L’avviso è server-side, senza GUI, oggetti custom o resource pack, ed è destinato a Java e Bedrock su PlayStation tramite Geyser.
+- **Parrot Sentinella:** implementazione in versione 0.33.0. Un pappagallo addomesticato sulla spalla sorveglia il proprietario; un pappagallo seduto sorveglia la propria posizione; un pappagallo libero mantiene il comportamento vanilla. Le minacce vengono segnalate con particelle DUST colorate: Creeper verde brillante, minacce a distanza gialle, acquatiche blu, volanti viola, Nether arancioni e melee rosse. Un Creeper alle spalle entro 12 blocchi, con linea libera e in avvicinamento/target, attiva un allarme speciale con particelle verdi più intense, suono `ENTITY_CREEPER_PRIMED` più forte e cooldown anti-spam. Il sistema usa solo particelle e suoni server-side, nessuna GUI, oggetto custom o resource pack; è progettato per Java e Bedrock su PlayStation tramite Geyser. Build e test pratico ancora da verificare.
 
 
 #### Altri mob sottoutilizzati — approvati
@@ -891,6 +891,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-29 — Implementato Parrot Sentinella in versione 0.33.0: pappagallo sulla spalla o seduto come sentinella, colori per categorie di minaccia e allarme verde speciale per Creeper alle spalle. La build finale e il test Java + PlayStation/Geyser sono ancora in verifica.
 
 - 2026-12-29 — Approvato **Parrot Sentinella** come nuovo miglioramento mob: pappagallo addomesticato mobile sulla spalla o sentinella fissa da seduto, allarme server-side per mob ostili entro 16 blocchi con suoni e particelle vanilla, compatibile con Geyser/PlayStation e ancora da sviluppare e testare. **Gravity Catcher scartato** e non inserito nella roadmap.
 
