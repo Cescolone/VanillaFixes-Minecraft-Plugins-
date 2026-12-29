@@ -375,6 +375,10 @@ Queste idee sono state discusse ma non entrano nella roadmap attiva, nel codice 
 
 - **Mulini e ruote idrauliche** — il concetto di semplice macchina per crafting automatico viene accantonato perché rischierebbe di duplicare il Crafter e gli hopper vanilla. Potrà essere rivalutato solo come sistema originale di pompe idrauliche costruite dal giocatore, capaci di sollevare acqua e alimentare canali o chiuse. Stato: non implementato e non pronto al test.
 
+## Progetti ambiziosi / sperimentali
+
+- **Diving Bell — campana subacquea:** progetto esplorativo per una cabina verticale costruita dal giocatore con rame, vetro e catene, riconosciuta dal plugin come ascensore per esplorare il fondale. I giocatori entrerebbero nella cabina e potrebbero scendere o risalire lentamente lungo un pozzo d’acqua usando controlli vanilla, restando protetti dall’annegamento solo durante il trasporto. Il sistema dovrebbe fermarsi davanti a ostacoli, chunk scarichi o percorsi interrotti, supportare più passeggeri, salvare la posizione dopo il riavvio e permettere l’uscita sul fondale senza teletrasporto. La rappresentazione Java/Bedrock richiederebbe un modello o adapter Geyser dedicato, con fallback vanilla se il custom content non fosse disponibile. Stato: **ambizioso, sperimentale, non implementato e non pronto al test**; da rivalutare solo dopo un prototipo tecnico di movimento, collisioni, passeggeri e compatibilità PlayStation.
+
 ## Nuove idee approvate — da definire
 
 Queste idee sono approvate come direzione del progetto, ma non sono ancora implementate né pronte per il test. Prima dello sviluppo verranno definite nei dettagli e ricontrollate contro la vanilla 26.3 e la compatibilità Java + Bedrock tramite Geyser.
