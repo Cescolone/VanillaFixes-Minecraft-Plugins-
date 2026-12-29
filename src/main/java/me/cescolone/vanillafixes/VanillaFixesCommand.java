@@ -144,30 +144,7 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
             }
         }
 
-        if (args.length >= 2 && args[0].equalsIgnoreCase("grizzly")) {
-            if (!(sender instanceof org.bukkit.entity.Player player)) {
-                sender.sendMessage(ChatColor.RED + "Questo comando richiede un giocatore.");
-                return true;
-            }
-
-            GrizzlyBearListener grizzlies = plugin.getGrizzlyBearListener();
-            if (grizzlies == null || !grizzlies.isEnabled()) {
-                sender.sendMessage(ChatColor.RED + "Il modulo Grizzly è disattivato in config.yml.");
-                return true;
-            }
-
-            if (args[1].equalsIgnoreCase("spawn")) {
-                boolean withCub = args.length < 3 || !args[2].equalsIgnoreCase("adult");
-                if (grizzlies.spawnFor(player, withCub) == null) {
-                    sender.sendMessage(ChatColor.RED + "Non ho trovato una posizione sicura nel bioma configurato.");
-                } else {
-                    sender.sendMessage(ChatColor.GREEN + "Grizzly sperimentale creato" + (withCub ? " con cucciolo." : "."));
-                }
-                return true;
-            }
-        }
-
-        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload, dolphin-destination set|list|remove, phantom-roost set|list|remove, wagon-prototype spawn|remove oppure grizzly spawn [adult]");
+        sender.sendMessage(ChatColor.YELLOW + "Uso: /vanillafixes reload, dolphin-destination set|list|remove, phantom-roost set|list|remove oppure wagon-prototype spawn|remove");
         return true;
     }
 
@@ -183,7 +160,7 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
         }
 
         if (args.length == 1) {
-            return List.of("reload", "dolphin-destination", "phantom-roost", "wagon-prototype", "grizzly");
+            return List.of("reload", "dolphin-destination", "phantom-roost", "wagon-prototype");
         }
 
         if (args.length == 2 && args[0].equalsIgnoreCase("dolphin-destination")) {
@@ -196,10 +173,6 @@ public final class VanillaFixesCommand implements CommandExecutor, TabCompleter 
 
         if (args.length == 2 && args[0].equalsIgnoreCase("wagon-prototype")) {
             return List.of("spawn", "remove");
-        }
-
-        if (args.length == 2 && args[0].equalsIgnoreCase("grizzly")) {
-            return List.of("spawn");
         }
 
         return Collections.emptyList();
