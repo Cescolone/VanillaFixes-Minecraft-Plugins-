@@ -538,6 +538,27 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Disattivare `experience-bottle.enabled`, ricaricare e verificare che torni la resa vanilla.
 - [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando lancio, particelle, sfere XP, livello e inventario.
 
+## Grizzly Bears — sperimentale PlayStation-first
+
+Questo modulo richiede sia il plugin Paper sia l’estensione Geyser compilata dall’artifact. Deve restare disattivato nel server principale finché i test Bedrock non sono completati.
+
+- [ ] Installare l'artifact della build 0.36.0 e verificare che plugin ed estensione Geyser siano presenti senza errori.
+- [ ] Lasciare `grizzly-bears.enabled: false` e verificare che il server continui ad avviarsi normalmente.
+- [ ] In un server di test impostare `grizzly-bears.enabled: true`, riavviare e verificare che il modulo si abiliti.
+- [ ] Usare `/vanillafixes grizzly spawn` in Taiga e verificare la creazione di un adulto e di un cucciolo.
+- [ ] Usare `/vanillafixes grizzly spawn adult` e verificare la creazione del solo adulto.
+- [ ] Verificare che gli animali siano internamente `POLAR_BEAR`, con hitbox, famiglia, cuccioli, danni e interazioni coerenti con il modulo Polar Bear Families.
+- [ ] Verificare che il nome server-side sia `Grizzly` per l’adulto e `Cucciolo di grizzly` per il cucciolo.
+- [ ] Abilitare `natural-spawn: true` e controllare che lo spawn avvenga solo in TAIGA, OLD_GROWTH_PINE_TAIGA, OLD_GROWTH_SPRUCE_TAIGA e SNOWY_TAIGA.
+- [ ] Verificare che lo spawn naturale resti raro e non riempia il server di entità.
+- [ ] Collegarsi da Java senza resource pack e registrare il comportamento previsto: l’orso resta visivamente quello vanilla, non un’entità rotta.
+- [ ] Collegarsi da PlayStation tramite Geyser con l’estensione installata e verificare texture marrone, modello, animazioni, adulto e cucciolo.
+- [ ] Verificare movimento, attacco, famiglia, sella e cavalcatura da PlayStation, senza desync o crash.
+- [ ] Riavviare server e Geyser con un grizzly presente e verificare che il registro `plugins/VanillaFixes/grizzly-entities.txt` venga riletto.
+- [ ] Togliere temporaneamente l’estensione Geyser, lasciare il plugin Paper attivo e verificare il fallback sicuro all’orso polare vanilla.
+- [ ] Modificare i biomi, `spawn-cubs`, nomi e `natural-spawn`, poi usare `/vanillafixes reload`.
+- [ ] Ripetere il test con due giocatori Java e due Bedrock/PlayStation nello stesso gruppo.
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
