@@ -350,8 +350,8 @@ dolphin-navigator:
 
 
 # Polar Bear Families
-# Gli orsi adulti possono essere addomesticati con merluzzo o salmone, ricevere una sella
-# e trasportare il proprietario. Il movimento usa gli input Paper server-side, senza pack.
+# Gli orsi adulti possono essere addomesticati con merluzzo o salmone e trasportare il
+# proprietario senza sella. Il movimento usa gli input Paper server-side, senza pack.
 polar-bear:
   enabled: true
   taming-food:
