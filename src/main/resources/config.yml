@@ -371,6 +371,18 @@ polar-bear:
   tamed-name: "Orso polare domestico"
 
 
+# Bear Fishing Expedition
+# Shift + click destro con merluzzo/salmone ordina a un orso adulto addomesticato
+# di raggiungere l'acqua, pescare usando le loot table vanilla e tornare dal proprietario.
+bear-fishing-expedition:
+  enabled: true
+  water-radius: 16
+  expedition-duration-seconds: 25
+  cooldown-seconds: 120
+  tick-period-ticks: 10
+  return-distance: 3.0
+
+
 # Stray Hunter Behavior
 # Gli Stray condividono il bersaglio nel branco e ricevono un bonus di movimento nei biomi freddi.
 # La lentezza delle frecce resta quella vanilla e non viene duplicata.
