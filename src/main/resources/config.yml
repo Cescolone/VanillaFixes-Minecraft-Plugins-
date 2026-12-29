@@ -444,6 +444,15 @@ parrot-sentinel:
   critical-creeper-radius: 12.0
   alert-cooldown-ticks: 80
   critical-creeper-cooldown-ticks: 80
+  critical-creeper-chat-enabled: true
+  critical-creeper-chat-radius: 32.0
+  critical-creeper-chat-format: "&a[{parrot}] &f{message}"
+  critical-creeper-chat-messages:
+    - "Creeper alle spalle!"
+    - "SSSS… quello verde è troppo vicino!"
+    - "Girati, esplosivo dietro di te!"
+    - "BOOM? Io non resterei qui!"
+    - "Attenzione: faccia verde sospetta in avvicinamento!"
   require-line-of-sight: true
   particle-count: 12
   critical-particle-count: 24
