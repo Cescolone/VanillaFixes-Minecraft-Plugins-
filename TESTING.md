@@ -363,9 +363,31 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
 
+
+## Parrot Sentinella — pronta al test
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Installare l'artifact della build 0.33.0 e verificare che il plugin si avvii senza errori.
+- [ ] Addomesticare un pappagallo e metterlo sulla spalla del giocatore.
+- [ ] Avvicinare uno Zombie e verificare che il pappagallo sulla spalla segnali la minaccia con particelle rosse e suono vanilla.
+- [ ] Verificare che un pappagallo libero mantenga il comportamento vanilla senza generare allarmi.
+- [ ] Far sedere un pappagallo addomesticato e verificare che sorvegli la propria posizione.
+- [ ] Verificare che il pappagallo seduto segnali le minacce al proprietario entro il raggio di consegna.
+- [ ] Provare Creeper, Skeleton/Stray/Bogged, Drowned/Guardian, Phantom/Vex, mob del Nether e mob melee.
+- [ ] Verificare i colori: Creeper verde brillante, distanza giallo, acquatici blu, volanti viola, Nether arancione e melee rosso.
+- [ ] Posizionare un Creeper entro 12 blocchi alle spalle del giocatore, con linea libera e in avvicinamento.
+- [ ] Verificare l'allarme speciale Creeper: particelle verdi più intense, suono ENTITY_CREEPER_PRIMED più forte e actionbar.
+- [ ] Spostare il Creeper davanti al giocatore e verificare che non venga classificato come allarme alle spalle.
+- [ ] Mettere un muro tra il giocatore/sentinella e la minaccia e verificare che require-line-of-sight: true impedisca il segnale.
+- [ ] Verificare il cooldown anti-spam con più mob vicini.
+- [ ] Modificare colori, raggi, volume e cooldown in parrot-sentinel, usare /vanillafixes reload e ripetere il test.
+- [ ] Disattivare parrot-sentinel.enabled, ricaricare e verificare che gli allarmi si fermino.
+- [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando particelle, suoni e actionbar.
+
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.32.0 è riuscita nella run 314; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds e Parrot Sentinella sono pronti per il test pratico. La build 0.33.0 è riuscita nella run 331; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
