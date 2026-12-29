@@ -115,6 +115,42 @@ public final class GrizzlyBearListener implements Listener {
                 && data.getOrDefault(grizzlyKey, PersistentDataType.BYTE, (byte) 0) == 1;
     }
 
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    /**
+     * Test-only spawn helper. It is called only by the permission-protected
+     * admin command and does not participate in normal gameplay generation.
+     *
+     * @return the number of bears created, or 0 when no safe test position exists
+     */
+    public int spawnForTesting(Player player, boolean adult, boolean cub) {
+        if (!enabled || player == null || player.getWorld() == null) {
+            return 0;
+        }
+
+        Location location = findTestingSpawnLocation(player.getLocation(), player.getWorld());
+        if (location == null) {
+            return 0;
+        }
+
+        int spawned = 0;
+        if (adult) {
+            spawnBear(location, true);
+            spawned++;
+        }
+
+        if (cub) {
+            Location cubLocation = location.clone().add(2.0, 0.0, 0.0);
+            if (isSafeTestingSpawn(cubLocation)) {
+                spawnBear(cubLocation, false);
+                spawned++;
+            }
+        }
+        return spawned;
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onChunkLoad(ChunkLoadEvent event) {
         if (!enabled) {
@@ -199,6 +235,25 @@ public final class GrizzlyBearListener implements Listener {
         return null;
     }
 
+    private Location findTestingSpawnLocation(Location center, World world) {
+        for (int attempt = 0; attempt < 16; attempt++) {
+            int offsetX = ThreadLocalRandom.current().nextInt(-6, 7);
+            int offsetZ = ThreadLocalRandom.current().nextInt(-6, 7);
+            if (Math.abs(offsetX) < 2 && Math.abs(offsetZ) < 2) {
+                continue;
+            }
+
+            int x = center.getBlockX() + offsetX;
+            int z = center.getBlockZ() + offsetZ;
+            Block ground = world.getHighestBlockAt(x, z);
+            Location location = ground.getLocation().add(0.5, 1.0, 0.5);
+            if (isSafeTestingSpawn(location)) {
+                return location;
+            }
+        }
+        return null;
+    }
+
     private boolean isSafeSpawn(Location location) {
         Block feet = location.getBlock();
         Block head = feet.getRelative(0, 1, 0);
@@ -207,6 +262,15 @@ public final class GrizzlyBearListener implements Listener {
                 && feet.getType().isAir()
                 && head.getType().isAir()
                 && spawnBiomes.contains(ground.getBiome());
+    }
+
+    private boolean isSafeTestingSpawn(Location location) {
+        Block feet = location.getBlock();
+        Block head = feet.getRelative(0, 1, 0);
+        Block ground = feet.getRelative(0, -1, 0);
+        return ground.getType().isSolid()
+                && feet.getType().isAir()
+                && head.getType().isAir();
     }
 
     private void loadRegistry() {
