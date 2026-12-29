@@ -590,6 +590,56 @@ Questo modulo richiede l'artifact 0.37.0 del plugin Paper. Non usa resource pack
 - [ ] Modificare `water-radius`, `expedition-duration-seconds`, `cooldown-seconds` e `return-distance`, poi usare `/vanillafixes reload` e verificare i nuovi valori.
 - [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando interazione Shift, messaggi, movimento dell'orso, drop e assenza di desync/crash.
 
+## Happy Ghast Extra Seats — build 0.38.0
+
+Testare da Java e da Bedrock tramite PlayStation/Geyser. Il modulo non richiede pack o oggetti custom.
+
+- [ ] Installare l'artifact 0.38.0 e controllare che il plugin si avvii senza errori.
+- [ ] Preparare un Happy Ghast harnessed con i quattro passeggeri vanilla.
+- [ ] Far salire il quinto, sesto, settimo e ottavo giocatore con l'interazione normale.
+- [ ] Verificare che il primo giocatore resti il pilota e che gli altri sette siano passeggeri.
+- [ ] Verificare che le sedute aggiuntive seguano il ghast in volo senza cadute o teletrasporti visibili.
+- [ ] Far scendere ogni passeggero con il dismount vanilla e verificare che la seduta invisibile venga rimossa.
+- [ ] Provare disconnessione, rientro, chunk unload/reload e morte del ghast: nessuna seduta deve restare orfana.
+- [ ] Impostare `max-passengers` a 5 e verificare che il sesto giocatore riceva solo un actionbar privato e non salga.
+- [ ] Ripetere il ciclo completo con i giocatori Bedrock su PlayStation e registrare visibilità, posizione e dismount.
+
+## Happy Ghast Aerial Boat Passenger — build 0.38.0
+
+- [ ] Mettere un giocatore in una barca e due giocatori in una chest boat nei limiti vanilla.
+- [ ] Collegare il veicolo a un Happy Ghast harnessed tramite guinzaglio e verificare che resti trainato.
+- [ ] Verificare che il passeggero non venga espulso durante salita, discesa, rotazione e movimento del ghast.
+- [ ] Controllare che la barca continui ad avere la capienza vanilla e che non vengano creati posti extra.
+- [ ] Premere Shift per uscire volontariamente e verificare che il plugin non faccia rientrare il giocatore.
+- [ ] Rimuovere il guinzaglio, distruggere il veicolo e scaricare il chunk: nessun passeggero deve essere duplicato o perso.
+- [ ] Verificare la compatibilità con Universal Better Towing già attivo, senza doppio leash o movimento in conflitto.
+- [ ] Ripetere il test con Java e PlayStation/Geyser, compresa una chest boat con due giocatori.
+
+## Copper Golem Logistics+ — build 0.38.0
+
+Il modulo estende soltanto i contenitori extra: la gestione vanilla delle chest normali resta a Minecraft.
+
+- [ ] Installare la build 0.38.0 e verificare che un Copper Golem continui a smistare normalmente verso le chest vanilla.
+- [ ] Dare al golem un oggetto e predisporre un barrel vuoto in un chunk caricato.
+- [ ] Verificare che il barrel vuoto accetti il primo tipo e che un barrel con altro materiale venga ignorato.
+- [ ] Ripetere con shulker box posizionata, chest boat ferma e chest minecart fermo.
+- [ ] Verificare che chest boat e chest minecart in movimento, con passeggeri o collegati ad altro veicolo vengano ignorati.
+- [ ] Riempire quasi completamente una destinazione e verificare che gli eventuali resti restino nella mano del golem senza perdita.
+- [ ] Provare più contenitori nella stessa area e verificare la priorità al più vicino entro 96 blocchi orizzontali e 24 verticali.
+- [ ] Scaricare il chunk del contenitore durante il percorso e verificare l’annullamento sicuro.
+- [ ] Modificare `horizontal-radius`, `vertical-radius`, `max-targets-per-scan` e i flag `containers.*`, poi usare `/vanillafixes reload`.
+- [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
+
+## Aurora nei biomi freddi — build 0.38.0
+
+- [ ] Entrare di notte in Snowy Plains, Ice Spikes, Snowy Taiga, Grove, Snowy Slopes, Frozen Peaks o Jagged Peaks.
+- [ ] Attendere un evento e verificare fasce sottili verdi, blu e viola sopra il giocatore, senza nastri enormi o cielo coperto.
+- [ ] Verificare il suono ambientale leggero e che non compaia alcun messaggio globale in chat.
+- [ ] Controllare che l’effetto sia visibile ai giocatori vicini e che non richieda resource pack.
+- [ ] Verificare che di giorno, fuori dai biomi configurati e nel Nether/End non venga generata l’Aurora.
+- [ ] Ricaricare la configurazione con `/vanillafixes reload` e provare colori, durata, probabilità e biomi modificati.
+- [ ] Ripetere da PlayStation/Geyser verificando particelle, suono e assenza di crash o desync.
+
 ## Criterio di completamento
 
 I primi MVP saranno considerati pronti per il passaggio successivo solo quando:
