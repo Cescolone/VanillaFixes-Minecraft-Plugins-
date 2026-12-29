@@ -363,31 +363,9 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Ripetere tutti i casi principali da PlayStation Bedrock tramite Geyser.
 
 
-
-## Parrot Sentinella — pronta al test
-
-Da Java Edition e da Bedrock tramite PlayStation/Geyser:
-
-- [ ] Installare l'artifact della build 0.33.0 e verificare che il plugin si avvii senza errori.
-- [ ] Addomesticare un pappagallo e metterlo sulla spalla del giocatore.
-- [ ] Avvicinare uno Zombie e verificare che il pappagallo sulla spalla segnali la minaccia con particelle rosse e suono vanilla.
-- [ ] Verificare che un pappagallo libero mantenga il comportamento vanilla senza generare allarmi.
-- [ ] Far sedere un pappagallo addomesticato e verificare che sorvegli la propria posizione.
-- [ ] Verificare che il pappagallo seduto segnali le minacce al proprietario entro il raggio di consegna.
-- [ ] Provare Creeper, Skeleton/Stray/Bogged, Drowned/Guardian, Phantom/Vex, mob del Nether e mob melee.
-- [ ] Verificare i colori: Creeper verde brillante, distanza giallo, acquatici blu, volanti viola, Nether arancione e melee rosso.
-- [ ] Posizionare un Creeper entro 12 blocchi alle spalle del giocatore, con linea libera e in avvicinamento.
-- [ ] Verificare l'allarme speciale Creeper: particelle verdi più intense, suono ENTITY_CREEPER_PRIMED più forte e actionbar.
-- [ ] Spostare il Creeper davanti al giocatore e verificare che non venga classificato come allarme alle spalle.
-- [ ] Mettere un muro tra il giocatore/sentinella e la minaccia e verificare che require-line-of-sight: true impedisca il segnale.
-- [ ] Verificare il cooldown anti-spam con più mob vicini.
-- [ ] Modificare colori, raggi, volume e cooldown in parrot-sentinel, usare /vanillafixes reload e ripetere il test.
-- [ ] Disattivare parrot-sentinel.enabled, ricaricare e verificare che gli allarmi si fermino.
-- [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando particelle, suoni e actionbar.
-
 ## Specifiche di test future — Dolphin, Bee e Bat
 
-Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds e Parrot Sentinella sono pronti per il test pratico. La build 0.33.0 è riuscita nella run 331; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
+Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Allay Logistics Interdimensionale Overworld/Nether, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts e Hoglin Herds sono pronti per il test pratico. La build 0.32.0 è riuscita nella run 314; resta da eseguire il test aggregato su Java e Bedrock/PlayStation tramite Geyser.
 
 ### Dolphin Navigator
 
@@ -520,6 +498,30 @@ La parte base dell’Allay resta vanilla. Il plugin aggiunge il trasporto esplic
 - [ ] Verificare che la tratta non tenti di trasferire oggetti da B verso A.
 - [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
 - [ ] Verificare che inventari, portali, messaggi e interazioni restino utilizzabili da Java e PlayStation.
+
+## Wolf Armor Enchanting
+
+Da Java Edition e da Bedrock tramite PlayStation/Geyser:
+
+- [ ] Installare l'artifact della build 0.34.0 e verificare che il plugin si avvii senza errori.
+- [ ] Ottenere una Wolf Armor vanilla e inserirla nella normale enchanting table.
+- [ ] Verificare che la GUI sia quella vanilla e che compaiano tre offerte quando ci sono candidati validi.
+- [ ] Ripetere con zero, pochi e quindici bookshelf per verificare che le offerte restino coerenti con il livello della tavola.
+- [ ] Verificare le offerte vanilla per Protection, Fire Protection, Blast Protection, Thorns, Unbreaking e Mending.
+- [ ] Verificare che Binding Curse e Vanishing Curse possano comparire solo quando `allow-curses: true`.
+- [ ] Verificare che con `allow-curses: false` le due maledizioni non vengano offerte né trasferite.
+- [ ] Verificare che Projectile Protection, Feather Falling, Respiration, Aqua Affinity, Depth Strider, Frost Walker, Swift Sneak e Soul Speed non vengano proposti.
+- [ ] Incantare la Wolf Armor dalla tavola e verificare che l’incantesimo venga realmente applicato all’oggetto.
+- [ ] Inserire Wolf Armor + libro incantato nella normale incudine e verificare il trasferimento dell’incantesimo.
+- [ ] Provare più incantesimi nello stesso libro e verificare che vengano trasferiti quelli compatibili e rifiutati quelli senza senso o in conflitto.
+- [ ] Verificare i conflitti Protection/Fire Protection/Blast Protection come nella vanilla.
+- [ ] Verificare l’aumento di livello combinando un livello uguale nell’incudine, senza superare il livello massimo vanilla.
+- [ ] Verificare Unbreaking e Thorns sul lupo in combattimento.
+- [ ] Verificare Fire Protection e Blast Protection senza aspettarsi una seconda riduzione del danno già assorbito dalla Wolf Armor, ma controllando i loro effetti secondari vanilla.
+- [ ] Verificare Mending secondo il comportamento vanilla: l’armatura non deve ripararsi automaticamente mentre è indossata dal lupo; provare il recupero quando l’oggetto è tenuto dal giocatore.
+- [ ] Verificare Binding Curse e Vanishing Curse con i loro comportamenti vanilla, senza effetti custom.
+- [ ] Modificare `wolf-armor-enchanting.enabled`, `enchanting-table`, `anvil` e `supported-enchantments`, poi usare `/vanillafixes reload`.
+- [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando GUI, offerte, incudine e oggetto risultante.
 
 ## Criterio di completamento
 
