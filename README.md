@@ -102,7 +102,7 @@ Questi moduli migliorano mob vanilla già presenti senza creare nuove entità, n
 
 Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e interazioni vanilla, così da restare compatibili con Java e Bedrock su PlayStation tramite Geyser.
 
-#### Specifiche approvate — Dolphin, Bee, Bat, Polar Bear, Stray, Phantom e Hoglin
+#### Specifiche approvate — Dolphin, Bee, Bat, Polar Bear, Stray, Phantom, Hoglin e Parrot
 
 
 - **Dolphin Navigator:** implementazione pronta al test. Il comando `/vanillafixes dolphin-destination set <nome>` registra una zona-obiettivo nella posizione dell’admin. Quando un giocatore interagisce con un delfino usando merluzzo o salmone crudo, il sistema raccoglie il gruppo vicino, sceglie il giocatore più vicino al delfino come leader, gli gira attorno e poi guida il delfino verso la destinazione configurata più vicina nello stesso mondo. Il gruppo riceve segnali direzionali server-side.
@@ -112,6 +112,7 @@ Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e int
 - **Stray Hunter Behavior:** implementazione pronta al test. Nei biomi freddi gli Stray scelgono bersagli a distanza configurabile, condividono il bersaglio con il branco e ricevono un bonus di movimento; il comportamento non sostituisce né duplica le frecce di lentezza vanilla.
 - **Phantom Roosts:** implementazione pronta al test. Un admin può posizionare un falò delle anime visibile su una torre o rovina con `/vanillafixes phantom-roost set <nome>`; i phantom restano associati all’area e, rompendo il marker, il roost viene neutralizzato e la generazione naturale viene soppressa temporaneamente.
 - **Hoglin Herds:** implementazione pronta al test. Nelle Crimson Forest il branco sceglie un capobranco, condivide i bersagli e mantiene la formazione; se rileva warped fungus, portali o respawn anchor, coordina la fuga dell’intero branco senza duplicare la fuga individuale vanilla.
+- **Parrot Sentinella:** implementazione da sviluppare. Un pappagallo addomesticato sulla spalla opera come sentinella mobile; un pappagallo seduto sorveglia la propria posizione; un pappagallo libero mantiene il comportamento vanilla. Entro 16 blocchi configurabili rileva i mob ostili con controllo della linea libera, si gira verso la minaccia, riproduce il suono vanilla corrispondente e mostra particelle rosse, con cooldown anti-spam di circa 4 secondi. L’avviso è server-side, senza GUI, oggetti custom o resource pack, ed è destinato a Java e Bedrock su PlayStation tramite Geyser.
 
 
 #### Altri mob sottoutilizzati — approvati
@@ -120,6 +121,7 @@ Questi moduli restano approvati come miglioramenti ai mob vanilla. Non aggiungon
 
 - **Bat Echolocation** — i pipistrelli emettono impulsi visivi colorati e suoni direzionali per segnalare grotte, uscite naturali e strutture sotterranee, senza mostrare minerali attraverso i muri.
 - **Polar Bear Families e cavalcatura adulta** — gli orsi polari cacciano salmoni, si spostano in famiglia e difendono i cuccioli; un orso adulto può essere addomesticato con pesce crudo, montato con una sella e guidato server-side. La guida WASD dovrà superare un prototipo Java + PlayStation prima di essere dichiarata completata.
+- **Parrot Sentinella** — un pappagallo addomesticato può fare da sentinella: sulla spalla segue il proprietario, da seduto sorveglia la propria posizione e, quando un mob ostile entra nel raggio configurabile, usa suoni vanilla e particelle rosse per avvisare. Nessun Shift + click aggiuntivo, nessuna GUI, nessun oggetto custom o resource pack; il comportamento dovrà restare server-side e compatibile con Bedrock/PlayStation tramite Geyser.
 - **Stray Hunter Behavior** — gli stray sfruttano neve e distanza, rallentano le prede e difendono i biomi ghiacciati come veri predatori.
 - **Lupo Segugio** — il giocatore può designare un solo lupo addomesticato tenendo una bussola vanilla e facendo Shift + click destro. Dopo una morte, il punto e i drop vengono salvati; il proprietario riattiva manualmente la ricerca con click destro sulla bussola. Il lupo guida fisicamente il proprietario verso la zona, senza teletrasportarlo e senza creare una tomba. L’attivazione richiede che lupo e proprietario siano entro 8 blocchi; la ricerca opera nello stesso mondo entro un massimo configurabile di 2.048 blocchi. Se il proprietario resta oltre 12 blocchi indietro, il lupo si ferma e aspetta; riparte solo quando il proprietario torna entro 8 blocchi. Entro 24 blocchi fiuta la zona e entro 8 blocchi individua i drop. Se incontra mob ostili, non li insegue: si ferma, avvisa con ringhi/particelle rosse e aspetta. Difende il proprietario solo se il proprietario o il segugio vengono attaccati, mantenendo un raggio massimo configurabile e senza inseguimenti suicidi verso lava, vuoto o distanze eccessive. Il click destro a mano vuota continua a gestire normalmente seduta e alzata del lupo. Il comportamento usa particelle, versi e actionbar vanilla ed è pensato per Java e Bedrock tramite Geyser.
 - **Axolotl Reef Guardian** — un gruppo di axolotl può riconoscere una vasca o barriera corallina costruita dal giocatore, pattugliare l’area, reagire alle minacce acquatiche e tornarvi dopo l’inseguimento; non è un semplice sistema di pet.
@@ -889,6 +891,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-29 — Approvato **Parrot Sentinella** come nuovo miglioramento mob: pappagallo addomesticato mobile sulla spalla o sentinella fissa da seduto, allarme server-side per mob ostili entro 16 blocchi con suoni e particelle vanilla, compatibile con Geyser/PlayStation e ancora da sviluppare e testare. **Gravity Catcher scartato** e non inserito nella roadmap.
 
 - 2026-12-29 — Aggiunto requisito sperimentale Happy Ghast Aerial Boat Passenger: un giocatore deve poter restare nella barca o chest boat mentre il Happy Ghast la traina in volo. Il plugin dovrà superare il limite vanilla, mantenere il passeggero sincronizzato e garantire un comportamento sicuro su Java + Bedrock/Geyser prima di essere dichiarato pronto.
 
