@@ -8,7 +8,7 @@ Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/G
 
 ## Installazione
 
-- [ ] Scaricare l'artifact 0.38.2 della run 453: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18165903219/zip
+- [ ] Scaricare l'artifact 0.39.0 della build CI dopo la pubblicazione.
 - [ ] Inserire il JAR nella cartella plugins del server.
 - [ ] Riavviare il server.
 - [ ] Controllare la console: non devono esserci errori di caricamento.
@@ -660,6 +660,24 @@ Il modulo estende soltanto i contenitori extra: la gestione vanilla delle chest 
 - [ ] Ricaricare la configurazione con `/vanillafixes reload` e provare colori, durata, probabilità e biomi modificati.
 - [ ] Ripetere da PlayStation/Geyser verificando particelle, suono e assenza di crash o desync.
 - [ ] Modificare `aurora-blessing.*`, usare `/vanillafixes reload` e verificare che gli effetti siano configurabili senza riavvio.
+
+## Vele e vento — build 0.39.0, sperimentale
+
+- [ ] Installare l'artifact 0.39.0 e verificare che il plugin si avvii senza errori.
+- [ ] Tenere un banner e fare Shift + click destro su una barca vuota: verificare che il banner venga consumato e la vela venga montata.
+- [ ] Ripetere con una chest boat e verificare che la funzione sia disponibile anche lì.
+- [ ] Salire sulla barca a vela e verificare le particelle di vento visibili soltanto al passeggero.
+- [ ] Mettere un altro giocatore vicino alla barca ma non a bordo e verificare che non veda le particelle del vento.
+- [ ] Mettere un secondo giocatore nella chest boat a vela e verificare che entrambi i passeggeri vedano le particelle.
+- [ ] Usare una barca normale accanto alla barca a vela e verificare che non riceva particelle, bonus di velocità o limitazioni.
+- [ ] Verificare che il vento cambi lentamente direzione e che le folate mostrino chiaramente il verso.
+- [ ] Provare vento favorevole e contrario, pioggia e temporale; verificare che la velocità cambi senza teletrasporti o desync.
+- [ ] Collegare una barca a vela a un guinzaglio e verificare che Universal Better Towing resti il sistema di controllo senza conflitti.
+- [ ] Fare Shift + click destro a mano vuota sulla barca a vela e verificare che il banner ritorni nell’inventario o a terra.
+- [ ] Distruggere la barca a vela e verificare che il banner venga restituito senza duplicazioni.
+- [ ] Scaricare e ricaricare il chunk con la barca a vela presente e verificare persistenza, vela e particelle.
+- [ ] Ripetere tutti i casi da PlayStation Bedrock tramite Geyser: velocità, visibilità privata delle particelle, banner e assenza di crash.
+- [ ] Modificare i valori `sailing-boats.*` e usare `/vanillafixes reload` per verificare la configurabilità.
 
 ## Criterio di completamento
 
