@@ -116,11 +116,12 @@ Tutti i moduli dovranno usare comportamenti server-side, particelle, suoni e int
 
 #### Altri mob sottoutilizzati — approvati
 
-Questi tre moduli restano approvati come miglioramenti ai mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
+Questi moduli restano approvati come miglioramenti ai mob vanilla. Non aggiungono nuove entità e restano da definire, implementare e testare.
 
 - **Bat Echolocation** — i pipistrelli emettono impulsi visivi colorati e suoni direzionali per segnalare grotte, uscite naturali e strutture sotterranee, senza mostrare minerali attraverso i muri.
 - **Polar Bear Families e cavalcatura adulta** — gli orsi polari cacciano salmoni, si spostano in famiglia e difendono i cuccioli; un orso adulto può essere addomesticato con pesce crudo, montato con una sella e guidato server-side. La guida WASD dovrà superare un prototipo Java + PlayStation prima di essere dichiarata completata.
 - **Stray Hunter Behavior** — gli stray sfruttano neve e distanza, rallentano le prede e difendono i biomi ghiacciati come veri predatori.
+- **Lupo Segugio** — il giocatore può designare un solo lupo addomesticato con Shift + click destro a mano vuota. Dopo una morte, il punto e i drop vengono salvati; il proprietario riattiva manualmente la ricerca con Shift + click sul segugio. Il lupo guida fisicamente il proprietario verso la zona, senza teletrasportarlo e senza creare una tomba. L’attivazione richiede che lupo e proprietario siano entro 8 blocchi; la ricerca opera nello stesso mondo entro un massimo configurabile di 2.048 blocchi. Se il proprietario resta oltre 12 blocchi indietro, il lupo si ferma e aspetta; riparte solo quando il proprietario torna entro 8 blocchi. Entro 24 blocchi fiuta la zona e entro 8 blocchi individua i drop. Il comportamento usa particelle, versi e actionbar vanilla ed è pensato per Java e Bedrock tramite Geyser.
 - **Axolotl Reef Guardian** — un gruppo di axolotl può riconoscere una vasca o barriera corallina costruita dal giocatore, pattugliare l’area, reagire alle minacce acquatiche e tornarvi dopo l’inseguimento; non è un semplice sistema di pet.
 
 Per il Polar Bear non verrà creato un sistema generico di mob cavalcabili: la funzione sarà specifica dell’orso, integrata con famiglia, difesa, persistenza, sella e compatibilità Geyser.
@@ -870,6 +871,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-29 — Approvato il modulo Lupo Segugio: un solo lupo designato per giocatore, attivazione manuale dopo la morte, guida fisica verso drop e punto del decesso, nessun teletrasporto; il lupo si ferma oltre 12 blocchi di distanza e riparte entro 8 blocchi. Restano da definire codice e test Java + PlayStation/Geyser.
 
 - 2026-12-29 — Mulini e ruote idrauliche spostati in **idee in forse**: esclusa per ora la parte di crafting automatico, da rivalutare soltanto come pompa idraulica originale collegata a canali e chiuse. Nessun codice o test attivo.
 
