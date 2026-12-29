@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.38.2
-- Ultima build verificata: versione 0.38.2 riuscita nella run 453, artifact `VanillaFixes-2d8ef69cef399e06710eac17e01d27d15500ad83`; download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18165903219/zip. L’artifact include plugin Paper, estensione Geyser e pack Bedrock sperimentale
-- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Parrot Sentinella con messaggi chat è in 0.38.2; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger e Copper Golem Logistics+ sono implementati in 0.38.0, mentre Aurora con Benedizione dell’Aurora è in 0.38.1; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
+- Versione del plugin in sviluppo: 0.39.0
+- Ultima build verificata: 0.38.2 riuscita nella run 453. La 0.39.0 aggiunge Vele e vento in versione sperimentale ed è in compilazione CI
+- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Parrot Sentinella con messaggi chat è in 0.38.2; Vele e vento è in 0.39.0 come modulo sperimentale pronto al test; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger e Copper Golem Logistics+ sono implementati in 0.38.0, mentre Aurora con Benedizione dell’Aurora è in 0.38.1; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: installare l’artifact 0.38.2 e testare i messaggi del Parrot Sentinella su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
+- Prossimo lavoro: verificare la build 0.39.0 e testare Vele e vento su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -406,6 +406,16 @@ Queste idee sono approvate come direzione del progetto, ma non sono ancora imple
 - **Copper Golem Logistics+:** non sostituisce lo smistamento vanilla verso le chest. Indicizza soltanto barili e shulker box in chunk caricati e aggiunge chest boat/chest minecart parcheggiati come destinazioni extra. I contenitori vuoti accettano il primo tipo; quelli occupati accettano soltanto lo stesso tipo; gli oggetti rimasti restano nella mano del golem. Il raggio predefinito è 64×16 e può arrivare a 96×24, il controllo è limitato a 20 destinazioni per ciclo e i veicoli in movimento vengono ignorati.
 - **Aurora nei biomi freddi:** evento raro e notturno, locale ai giocatori all’aperto nei biomi freddi configurati. Produce fasce sottili di particelle DUST verdi, blu e viola, qualche END_ROD e un suono ambientale molto leggero. La **Benedizione dell’Aurora** concede Visione notturna I finché il giocatore resta coinvolto, una rigenerazione minima di mezzo cuore ogni 10 secondi, Velocità I dopo 15 secondi di esposizione e, raramente dopo 30 secondi, Fortuna I temporanea. Gli effetti sono configurabili, senza messaggi globali, senza pack custom e senza vantaggi se il giocatore è sottoterra o al riparo. La resa è server-side e quindi adatta alla verifica Java + Geyser/PlayStation.
 
+### Vele e vento — versione 0.39.0, sperimentale e pronta al test
+
+- Shift + click destro con un banner su una barca o chest boat monta una vela; il banner viene consumato e il colore della vela resta salvato sulla barca.
+- Shift + click destro a mano vuota rimuove la vela e restituisce il banner al giocatore o lo lascia a terra se l’inventario è pieno.
+- La direzione del vento cambia lentamente per mondo; vento favorevole, contrario, pioggia e temporale modificano la velocità server-side.
+- Le particelle delle folate vengono inviate **solo ai giocatori passeggeri della barca a vela**. Un giocatore su una barca normale, su un altro veicolo o vicino alla barca non vede il vento e non riceve alcun bonus.
+- La meccanica non modifica barche senza vela, chest boat senza vela, minecart o altri veicoli; i veicoli già trainati da un guinzaglio vengono lasciati al sistema di towing senza interferenze.
+- Una rappresentazione visiva vanilla della vela accompagna la barca; la qualità estetica su PlayStation resta da verificare, mentre vento, particelle private e velocità sono server-side.
+- Nessun oggetto custom, GUI o resource pack obbligatorio. Stato: **sperimentale, implementato, build da verificare e pronto al test Java + PlayStation/Geyser**.
+
 - **Teleferiche a catena** — linee costruite con due supporti solidi e una catena continua. Il giocatore interagisce a mano vuota con la catena per salire sulla tratta e scivolare lungo il percorso; la velocità dipende dalla pendenza, senza teletrasporto. Il giocatore può frenare o fermarsi con sneak e arriva automaticamente al termine. La prima versione riguarda solo i giocatori, con lunghezza configurabile fino a 128 blocchi, arresto sicuro davanti a ostacoli o chunk non caricati e nessun passaggio attraverso portali. Particelle e suoni restano vanilla e il comportamento è server-side per Java e Bedrock tramite Geyser.
 
 - **Volpe Raccoglitrice** — il giocatore può associare una volpe con Shift + click destro a mano vuota. La volpe controlla entro circa 12–16 blocchi gli oggetti lasciati a terra dal proprio proprietario, ne raccoglie uno alla volta, torna vicino al proprietario e li consegna; se c’è spazio può inserirli nell’inventario, altrimenti li lascia a terra in sicurezza. Ignora oggetti di altri giocatori, contenitori, lava e vuoto, si ferma se il proprietario si allontana oltre 12 blocchi e non sostituisce il Lupo Segugio nel recupero dopo la morte. Nessun teletrasporto, GUI custom, resource pack o nuova entità; interazioni, particelle e suoni devono restare compatibili con Geyser.
@@ -759,6 +769,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Happy Ghast Aerial Boat Passenger | Happy Ghast | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
 | Copper Golem Logistics+ | 9 | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
 | Aurora nei biomi freddi | 9 | Implementata in 0.38.1, pronta al test | Da testare | Da testare |
+| Vele e vento sulle barche | 9 | Implementata in 0.39.0, sperimentale e pronta al test | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -899,6 +910,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Implementare Happy Ghast Aerial Boat Passenger.
 - [x] Implementare Copper Golem Logistics+ senza duplicare lo smistamento vanilla delle chest.
 - [x] Implementare Aurora nei biomi freddi con particelle, suoni vanilla e Benedizione dell’Aurora.
+- [x] Implementare Vele e vento con particelle private ai passeggeri della barca a vela.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
 - [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
@@ -952,6 +964,7 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-29 — Spostato Real Wagon completo tra i progetti ambiziosi/sperimentali: il prototipo tecnico crossplay resta conservato, mentre carro completo, trainanti, quattro posti, casse e carovana richiederanno una fase dedicata di compatibilità Java + Bedrock/Geyser.
 - 2026-12-29 — Implementati Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora nei biomi freddi nella versione 0.38.0. Build finale riuscita nella run 439, artifact `VanillaFixes-5a9722a1e96cc6d796b33520bc8b2068ba881bc4`; test pratico Java + PlayStation/Geyser ancora da eseguire.
 - 2026-12-29 — Approvata e implementata la **Benedizione dell’Aurora** in versione 0.38.1: Visione notturna I, rigenerazione minima, Velocità I dopo esposizione prolungata e rara Fortuna I, applicate solo all’aperto ai giocatori coinvolti. Build riuscita nella run 446, artifact `VanillaFixes-15c0eaa97d4f81d565dd60a6b1c209ca0f435b8d`; test Java + PlayStation/Geyser ancora da eseguire.
+- 2026-12-29 — Approvato e implementato **Vele e vento** in versione 0.39.0: banner come vela, direzione del vento variabile, bonus server-side per barche a vela e particelle inviate soltanto ai passeggeri del veicolo. Modulo sperimentale; build e test Java + PlayStation/Geyser ancora da verificare.
 - 2026-12-29 — Esteso Parrot Sentinella in versione 0.38.2: quando un Creeper entra nella zona critica alle spalle, il pappagallo invia una delle cinque frasi approvate in chat, usando il proprio nome o quello della targhetta. Il messaggio è limitato al proprietario e ai giocatori entro il raggio configurato. Build riuscita nella run 453, artifact `VanillaFixes-2d8ef69cef399e06710eac17e01d27d15500ad83`; test Java + PlayStation/Geyser ancora da eseguire.
 
 - 2026-12-29 — Approvato **Parrot Sentinella** come nuovo miglioramento mob: pappagallo addomesticato mobile sulla spalla o sentinella fissa da seduto, allarme server-side per mob ostili entro 16 blocchi con suoni e particelle vanilla, compatibile con Geyser/PlayStation e ancora da sviluppare e testare. **Gravity Catcher scartato** e non inserito nella roadmap.
