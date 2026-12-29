@@ -363,6 +363,8 @@ Queste idee sono state discusse ma non entrano nella roadmap attiva, nel codice 
 
 Queste idee sono approvate come direzione del progetto, ma non sono ancora implementate né pronte per il test. Prima dello sviluppo verranno definite nei dettagli e ricontrollate contro la vanilla 26.3 e la compatibilità Java + Bedrock tramite Geyser.
 
+- **Copper Golem Logistics+** — estensione del comportamento vanilla del Copper Golem senza duplicarne lo smistamento di base. La Copper Chest resta il punto di raccolta; oltre alle chest normali e doppie, il golem può usare barili, shulker box posizionate, chest boat parcheggiate e chest minecart parcheggiati. I contenitori vuoti accettano il primo oggetto, quelli già usati accettano soltanto lo stesso tipo; non servono cartelli, nomi o GUI custom. Il raggio predefinito è di **64 blocchi orizzontali e 16 verticali**, con massimo configurabile di **96 orizzontali e 24 verticali**. Vengono considerati solo chunk caricati, con priorità ai contenitori più vicini e un limite di 10–20 contenitori controllati per ciclo. Se non trova spazio, il golem torna alla Copper Chest senza perdere oggetti; se un veicolo viene spostato durante il percorso, il trasferimento viene annullato in sicurezza. Il modulo resta server-side, senza resource pack, per Java e Bedrock tramite Geyser.
+
 - **Teleferiche a catena** — linee costruite con due supporti solidi e una catena continua. Il giocatore interagisce a mano vuota con la catena per salire sulla tratta e scivolare lungo il percorso; la velocità dipende dalla pendenza, senza teletrasporto. Il giocatore può frenare o fermarsi con sneak e arriva automaticamente al termine. La prima versione riguarda solo i giocatori, con lunghezza configurabile fino a 128 blocchi, arresto sicuro davanti a ostacoli o chunk non caricati e nessun passaggio attraverso portali. Particelle e suoni restano vanilla e il comportamento è server-side per Java e Bedrock tramite Geyser.
 
 - **Volpe Raccoglitrice** — il giocatore può associare una volpe con Shift + click destro a mano vuota. La volpe controlla entro circa 12–16 blocchi gli oggetti lasciati a terra dal proprio proprietario, ne raccoglie uno alla volta, torna vicino al proprietario e li consegna; se c’è spazio può inserirli nell’inventario, altrimenti li lascia a terra in sicurezza. Ignora oggetti di altri giocatori, contenitori, lava e vuoto, si ferma se il proprietario si allontana oltre 12 blocchi e non sostituisce il Lupo Segugio nel recupero dopo la morte. Nessun teletrasporto, GUI custom, resource pack o nuova entità; interazioni, particelle e suoni devono restare compatibili con Geyser.
@@ -879,6 +881,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-29 — Approvato Copper Golem Logistics+: estensione del raggio a 64 blocchi orizzontali e 16 verticali come default, massimo configurabile 96×24, supporto futuro a barili, shulker box posizionate, chest boat e chest minecart parcheggiati, con gestione sicura dei chunk e dei trasferimenti. Nessun codice o test ancora eseguito.
 
 - 2026-12-29 — Approvate per ora Teleferiche a catena e Volpe Raccoglitrice come nuove idee da definire: nessun codice attivo, nessuna build e nessun test ancora eseguito. Entrambe dovranno restare server-side e compatibili con Java + Bedrock tramite Geyser.
 
