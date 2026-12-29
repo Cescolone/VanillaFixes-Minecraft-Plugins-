@@ -625,7 +625,8 @@ Il modulo estende soltanto i contenitori extra: la gestione vanilla delle chest 
 - [ ] Ripetere con shulker box posizionata, chest boat ferma e chest minecart fermo.
 - [ ] Verificare che chest boat e chest minecart in movimento, con passeggeri o collegati ad altro veicolo vengano ignorati.
 - [ ] Riempire quasi completamente una destinazione e verificare che gli eventuali resti restino nella mano del golem senza perdita.
-- [ ] Provare più contenitori nella stessa area e verificare la priorità al più vicino entro 96 blocchi orizzontali e 24 verticali.
+- [ ] Provare più contenitori nella stessa area e verificare la priorità al più vicino entro 64 blocchi orizzontali e 16 verticali.
+- [ ] Portare temporaneamente il raggio a 96×24 in config e verificare che il limite massimo funzioni senza errori.
 - [ ] Scaricare il chunk del contenitore durante il percorso e verificare l’annullamento sicuro.
 - [ ] Modificare `horizontal-radius`, `vertical-radius`, `max-targets-per-scan` e i flag `containers.*`, poi usare `/vanillafixes reload`.
 - [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
