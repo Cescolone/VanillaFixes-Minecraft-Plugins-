@@ -49,6 +49,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private ClimbableChainListener climbableChainListener;
     private WolfArmorEnchantingListener wolfArmorEnchantingListener;
     private ExperienceBottleListener experienceBottleListener;
+    private GrizzlyBearListener grizzlyBearListener;
 
     @Override
     public void onEnable() {
@@ -68,6 +69,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(wolfArmorEnchantingListener, this);
         experienceBottleListener = new ExperienceBottleListener(this);
         getServer().getPluginManager().registerEvents(experienceBottleListener, this);
+        grizzlyBearListener = new GrizzlyBearListener(this);
+        getServer().getPluginManager().registerEvents(grizzlyBearListener, this);
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
@@ -177,6 +180,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (experienceBottleListener != null) {
             experienceBottleListener.shutdown();
         }
+        if (grizzlyBearListener != null) {
+            grizzlyBearListener.shutdown();
+        }
         stopCampfireRest();
         unregisterRecipes();
     }
@@ -273,6 +279,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (experienceBottleListener != null) {
             experienceBottleListener.reload();
         }
+        if (grizzlyBearListener != null) {
+            grizzlyBearListener.reload();
+        }
     }
 
     public LeashPersistenceListener getLeashPersistenceListener() {
@@ -290,6 +299,10 @@ public final class VanillaFixesPlugin extends JavaPlugin {
 
     public PhantomRoostListener getPhantomRoostListener() {
         return phantomRoostListener;
+    }
+
+    public GrizzlyBearListener getGrizzlyBearListener() {
+        return grizzlyBearListener;
     }
 
     private void registerVanillaFixesCommand() {
