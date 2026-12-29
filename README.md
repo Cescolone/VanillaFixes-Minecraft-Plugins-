@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.36.0
-- Ultima build verificata: versione 0.36.0 riuscita nella run 368, artifact `VanillaFixes-a9ab7e9fd003b565d48af009de1eb368df74b1c6`; l’artifact include plugin Paper, estensione Geyser e pack Bedrock sperimentale
+- Ultima build verificata: versione 0.36.0 riuscita nella run 369, artifact `VanillaFixes-914db9f5835b4f1fd945e04cf0bd5a7a9be8d34e`; l’artifact include plugin Paper, estensione Geyser e pack Bedrock sperimentale
 - Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Parrot Sentinella, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: testare Grizzly Bears su Java + PlayStation/Geyser senza attivarlo nel server principale prima della verifica
