@@ -408,11 +408,12 @@ Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicab
 - [ ] Verificare che il cucciolo non possa essere addomesticato o cavalcato.
 - [ ] Dare tre pesci crudi configurati all'orso adulto e verificare il progresso dell'addomesticamento.
 - [ ] Verificare che l'orso addomesticato conservi proprietario e nome dopo chunk unload e riavvio.
-- [ ] Equipaggiare una sella e verificare che venga consumata una sola volta.
-- [ ] Salire con la mano vuota e verificare il messaggio quando manca la sella.
+- [ ] Salire con la mano vuota senza usare una sella.
 - [ ] Guidare l'orso con WASD e salto da Java Edition.
 - [ ] Verificare movimento, rotazione e salto da Bedrock/PlayStation tramite Geyser.
 - [ ] Verificare che un giocatore non proprietario non possa montare l'orso.
+- [ ] Con il proprietario già a bordo, far salire un secondo giocatore a mano vuota tramite Dual Mount.
+- [ ] Verificare che il secondo giocatore resti passeggero e che il proprietario resti l'unico controllore.
 - [ ] Verificare che il proprietario possa scendere con il comando di discesa vanilla.
 - [ ] Posizionare un cucciolo vicino ad adulti selvatici e verificare che gli adulti restino nella famiglia.
 - [ ] Attaccare un cucciolo e verificare la reazione difensiva degli adulti vicini.
@@ -560,7 +561,7 @@ Questo modulo richiede sia il plugin Paper sia l’estensione Geyser compilata d
 - [ ] Verificare che lo spawn naturale resti raro e non riempia il server di entità.
 - [ ] Collegarsi da Java senza resource pack e registrare il comportamento previsto: l’orso resta visivamente quello vanilla, non un’entità rotta.
 - [ ] Collegarsi da PlayStation tramite Geyser con l’estensione installata e verificare texture marrone, modello, animazioni, adulto e cucciolo.
-- [ ] Verificare movimento, attacco, famiglia, sella e cavalcatura da PlayStation, senza desync o crash.
+- [ ] Verificare movimento, attacco, famiglia, cavalcatura senza sella e doppia mount da PlayStation, senza desync o crash.
 - [ ] Riavviare server e Geyser con un grizzly presente e verificare che il registro `plugins/VanillaFixes/grizzly-entities.txt` venga riletto.
 - [ ] Togliere temporaneamente l’estensione Geyser, lasciare il plugin Paper attivo e verificare il fallback sicuro all’orso polare vanilla.
 - [ ] Modificare i biomi, `spawn-cubs`, nomi e `natural-spawn`, poi usare `/vanillafixes reload`; il comando `grizzly-test` deve restare riservato agli admin e nessun giocatore normale deve poter generare un grizzly.
