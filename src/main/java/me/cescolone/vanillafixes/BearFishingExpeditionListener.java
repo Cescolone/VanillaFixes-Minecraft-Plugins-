@@ -51,9 +51,12 @@ public final class BearFishingExpeditionListener implements Listener {
     private BukkitTask task;
 
     private boolean enabled;
+    private double maxOwnerDistance;
     private int waterRadius;
+    private int waterVerticalRadius;
     private long expeditionDurationMillis;
     private long cooldownMillis;
+    private long pathTimeoutMillis;
     private long tickPeriodTicks;
     private double returnDistance;
 
@@ -74,11 +77,15 @@ public final class BearFishingExpeditionListener implements Listener {
         }
 
         enabled = section.getBoolean("enabled", true);
-        waterRadius = Math.max(4, section.getInt("water-radius", 16));
+        maxOwnerDistance = Math.max(4.0, section.getDouble("owner-max-distance", 12.0));
+        waterRadius = Math.max(4, section.getInt("water-radius", 24));
+        waterVerticalRadius = Math.max(2, section.getInt("water-vertical-radius", 8));
         expeditionDurationMillis = Math.max(5_000L,
                 section.getLong("expedition-duration-seconds", 25L) * 1_000L);
         cooldownMillis = Math.max(0L,
                 section.getLong("cooldown-seconds", 120L) * 1_000L);
+        pathTimeoutMillis = Math.max(10_000L,
+                section.getLong("path-timeout-seconds", 60L) * 1_000L);
         tickPeriodTicks = Math.max(1L, section.getLong("tick-period-ticks", 10L));
         returnDistance = Math.max(1.5, section.getDouble("return-distance", 3.0));
 
@@ -133,6 +140,11 @@ public final class BearFishingExpeditionListener implements Listener {
             player.sendActionBar(ChatColor.YELLOW + "Questo orso è già in spedizione.");
             return;
         }
+        if (!bear.getWorld().equals(player.getWorld())
+                || bear.getLocation().distanceSquared(player.getLocation()) > maxOwnerDistance * maxOwnerDistance) {
+            player.sendActionBar(ChatColor.YELLOW + "Devi essere più vicino all'orso per dargli l'ordine.");
+            return;
+        }
 
         long now = System.currentTimeMillis();
         long availableAt = cooldownUntil.getOrDefault(bear.getUniqueId(), 0L);
@@ -148,12 +160,24 @@ public final class BearFishingExpeditionListener implements Listener {
             return;
         }
 
-        consumeOne(player, bait);
         bear.setTarget(null);
-        bear.getPathfinder().moveTo(water, 1.0);
+        if (!bear.getPathfinder().moveTo(water, 1.0)) {
+            player.sendActionBar(ChatColor.YELLOW + "L'orso non riesce a raggiungere quell'acqua.");
+            return;
+        }
+
+        consumeOne(player, bait);
         activeExpeditions.put(
                 bear.getUniqueId(),
-                new Expedition(bear.getUniqueId(), player.getUniqueId(), water, 0L, new ArrayList<>())
+                new Expedition(
+                        bear.getUniqueId(),
+                        player.getUniqueId(),
+                        bait.getType(),
+                        water,
+                        System.currentTimeMillis() + pathTimeoutMillis,
+                        0L,
+                        new ArrayList<>()
+                )
         );
         player.sendActionBar(ChatColor.AQUA + "L'orso è partito per una spedizione di pesca.");
         bear.getWorld().spawnParticle(Particle.SPLASH, bear.getLocation().add(0.0, 0.8, 0.0), 6, 0.25, 0.2, 0.25);
@@ -166,13 +190,21 @@ public final class BearFishingExpeditionListener implements Listener {
             PolarBear bear = findBear(expedition.bearId());
             Player owner = Bukkit.getPlayer(expedition.ownerId());
             if (bear == null || bear.isDead() || owner == null || !owner.isOnline()) {
+                refundBait(expedition, owner, bear);
                 activeExpeditions.remove(expedition.bearId());
                 continue;
             }
 
             if (expedition.fishingEndsAt() == 0L) {
-                bear.getPathfinder().moveTo(expedition.waterTarget(), 1.0);
-                if (bear.isInWater() || bear.getLocation().distanceSquared(expedition.waterTarget()) <= 3.0) {
+                if (now > expedition.arrivalDeadlineMillis()) {
+                    abortExpedition(owner, bear, expedition, "L'orso non è riuscito a raggiungere l'acqua.");
+                    continue;
+                }
+                if (!bear.isInWater() && !bear.getPathfinder().moveTo(expedition.waterTarget(), 1.0)) {
+                    abortExpedition(owner, bear, expedition, "L'orso non riesce più a raggiungere l'acqua.");
+                    continue;
+                }
+                if (bear.isInWater()) {
                     List<ItemStack> loot = collectFishingLoot(expedition.waterTarget(), bear);
                     Expedition fishing = expedition.withFishingEndsAt(now + expeditionDurationMillis, loot);
                     activeExpeditions.put(expedition.bearId(), fishing);
@@ -260,7 +292,7 @@ public final class BearFishingExpeditionListener implements Listener {
         double bestDistance = Double.MAX_VALUE;
         for (int x = -waterRadius; x <= waterRadius; x++) {
             for (int z = -waterRadius; z <= waterRadius; z++) {
-                for (int y = -6; y <= 6; y++) {
+                for (int y = -waterVerticalRadius; y <= waterVerticalRadius; y++) {
                     Block block = origin.getWorld().getBlockAt(
                             origin.getBlockX() + x,
                             origin.getBlockY() + y,
@@ -329,24 +361,61 @@ public final class BearFishingExpeditionListener implements Listener {
         }
     }
 
+    private void abortExpedition(Player owner, PolarBear bear, Expedition expedition, String message) {
+        if (bear != null) {
+            bear.getPathfinder().stopPathfinding();
+        }
+        refundBait(expedition, owner, bear);
+        activeExpeditions.remove(expedition.bearId());
+        if (owner != null && owner.isOnline()) {
+            owner.sendActionBar(ChatColor.YELLOW + message + " Pesce restituito.");
+        }
+    }
+
+    private void refundBait(Expedition expedition, Player owner, PolarBear bear) {
+        if (expedition.baitType() == null) {
+            return;
+        }
+
+        ItemStack bait = new ItemStack(expedition.baitType());
+        if (owner != null && owner.isOnline()) {
+            Map<Integer, ItemStack> leftovers = owner.getInventory().addItem(bait);
+            for (ItemStack leftover : leftovers.values()) {
+                owner.getWorld().dropItemNaturally(owner.getLocation(), leftover);
+            }
+        } else if (bear != null && !bear.isDead()) {
+            bear.getWorld().dropItemNaturally(bear.getLocation(), bait);
+        }
+    }
+
     private record Expedition(
             UUID bearId,
             UUID ownerId,
+            Material baitType,
             Location waterTarget,
+            long arrivalDeadlineMillis,
             long fishingEndsAt,
             List<ItemStack> loot,
             boolean returning
     ) {
-        private Expedition(UUID bearId, UUID ownerId, Location waterTarget, long fishingEndsAt, List<ItemStack> loot) {
-            this(bearId, ownerId, waterTarget, fishingEndsAt, loot, false);
+        private Expedition(
+                UUID bearId,
+                UUID ownerId,
+                Material baitType,
+                Location waterTarget,
+                long arrivalDeadlineMillis,
+                long fishingEndsAt,
+                List<ItemStack> loot
+        ) {
+            this(bearId, ownerId, baitType, waterTarget, arrivalDeadlineMillis, fishingEndsAt, loot, false);
         }
 
         private Expedition withFishingEndsAt(long end, List<ItemStack> loot) {
-            return new Expedition(bearId, ownerId, waterTarget, end, loot, false);
+            return new Expedition(bearId, ownerId, baitType, waterTarget, arrivalDeadlineMillis, end, loot, false);
         }
 
         private Expedition asReturning() {
-            return new Expedition(bearId, ownerId, waterTarget, fishingEndsAt, loot, true);
+            return new Expedition(bearId, ownerId, baitType, waterTarget, arrivalDeadlineMillis, fishingEndsAt, loot, true);
         }
     }
 }
