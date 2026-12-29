@@ -31,8 +31,11 @@ import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.EnumMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class ParrotSentinelListener {
 
@@ -56,6 +59,11 @@ public final class ParrotSentinelListener {
     private int criticalParticleCount;
     private float normalVolume;
     private float criticalVolume;
+    private boolean criticalChatEnabled;
+    private double criticalChatRadius;
+    private double criticalChatRadiusSquared;
+    private String criticalChatFormat;
+    private final List<String> criticalChatMessages = new ArrayList<>();
 
     public ParrotSentinelListener(VanillaFixesPlugin plugin) {
         this.plugin = plugin;
@@ -94,6 +102,12 @@ public final class ParrotSentinelListener {
         criticalParticleCount = Math.max(particleCount, section.getInt("critical-particle-count", 24));
         normalVolume = clampVolume(section.getDouble("normal-volume", 1.2));
         criticalVolume = clampVolume(section.getDouble("critical-volume", 2.0));
+        criticalChatEnabled = section.getBoolean("critical-creeper-chat-enabled", true);
+        criticalChatRadius = Math.max(0.0, section.getDouble("critical-creeper-chat-radius", 32.0));
+        criticalChatRadiusSquared = criticalChatRadius * criticalChatRadius;
+        criticalChatFormat = section.getString(
+                "critical-creeper-chat-format", "&a[{parrot}] &f{message}");
+        loadCriticalChatMessages(section.getStringList("critical-creeper-chat-messages"));
 
         loadColors(section.getConfigurationSection("colors"));
 
@@ -218,6 +232,7 @@ public final class ParrotSentinelListener {
                     criticalVolume,
                     0.8f);
             owner.sendActionBar(ChatColor.GREEN + "Sentinella: Creeper alle spalle!");
+            sendCriticalChat(source, owner);
         } else {
             source.getWorld().playSound(
                     owner.getLocation(),
@@ -302,6 +317,65 @@ public final class ParrotSentinelListener {
     private boolean hasShoulderParrot(Player player) {
         return isParrot(player.getShoulderEntityLeft())
                 || isParrot(player.getShoulderEntityRight());
+    }
+
+    private void sendCriticalChat(LivingEntity source, Player owner) {
+        if (!criticalChatEnabled) {
+            return;
+        }
+
+        String message = criticalChatMessages.get(
+                ThreadLocalRandom.current().nextInt(criticalChatMessages.size()));
+        String parrotName = parrotName(source, owner);
+        String formatted = criticalChatFormat
+                .replace("{parrot}", parrotName)
+                .replace("{message}", message);
+        formatted = ChatColor.translateAlternateColorCodes('&', formatted);
+
+        owner.sendMessage(formatted);
+        if (criticalChatRadius <= 0.0) {
+            return;
+        }
+
+        for (Entity entity : owner.getWorld().getNearbyEntities(
+                owner.getLocation(), criticalChatRadius, criticalChatRadius, criticalChatRadius,
+                candidate -> candidate instanceof Player && candidate != owner)) {
+            if (entity instanceof Player nearby && isValidPlayer(nearby)
+                    && nearby.getLocation().distanceSquared(owner.getLocation()) <= criticalChatRadiusSquared) {
+                nearby.sendMessage(formatted);
+            }
+        }
+    }
+
+    private String parrotName(LivingEntity source, Player owner) {
+        if (source instanceof Parrot parrot && parrot.getCustomName() != null
+                && !parrot.getCustomName().isBlank()) {
+            return parrot.getCustomName();
+        }
+        Entity[] shoulders = {owner.getShoulderEntityLeft(), owner.getShoulderEntityRight()};
+        for (Entity shoulder : shoulders) {
+            if (isParrot(shoulder) && shoulder.getCustomName() != null
+                    && !shoulder.getCustomName().isBlank()) {
+                return shoulder.getCustomName();
+            }
+        }
+        return "Pappagallo";
+    }
+
+    private void loadCriticalChatMessages(List<String> configured) {
+        criticalChatMessages.clear();
+        for (String message : configured) {
+            if (message != null && !message.isBlank()) {
+                criticalChatMessages.add(message);
+            }
+        }
+        if (criticalChatMessages.isEmpty()) {
+            criticalChatMessages.add("Creeper alle spalle!");
+            criticalChatMessages.add("SSSS… quello verde è troppo vicino!");
+            criticalChatMessages.add("Girati, esplosivo dietro di te!");
+            criticalChatMessages.add("BOOM? Io non resterei qui!");
+            criticalChatMessages.add("Attenzione: faccia verde sospetta in avvicinamento!");
+        }
     }
 
     private boolean isParrot(Entity entity) {
