@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.39.0
-- Ultima build verificata: 0.39.0 riuscita nella run 461. Artifact: [VanillaFixes-9258cecd96f60a997b54067c9f55eca0314c5b47](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18172461522/zip)
-- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Parrot Sentinella con messaggi chat è in 0.38.2; Vele e vento è in 0.39.0 come modulo sperimentale pronto al test; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger e Copper Golem Logistics+ sono implementati in 0.38.0, mentre Aurora con Benedizione dell’Aurora è in 0.38.1; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
+- Versione del plugin in sviluppo: 0.40.0
+- Ultima build verificata: 0.39.0 riuscita nella run 461. La 0.40.0 aggiunge il supporto alle corde vanilla dentro Catene arrampicabili+ ed è in compilazione CI.
+- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili+, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Parrot Sentinella con messaggi chat è in 0.38.2; Vele e vento è in 0.39.0 come modulo sperimentale pronto al test; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger e Copper Golem Logistics+ sono implementati in 0.38.0, mentre Aurora con Benedizione dell’Aurora è in 0.38.1; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: installare l'artifact 0.39.0 e testare Vele e vento su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
+- Prossimo lavoro: verificare la build 0.40.0 e testare Catene arrampicabili+ su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -206,17 +206,20 @@ Il plugin aggiunge correnti ascensionali ambientali senza oggetti custom, resour
 - Il modulo è progettato per restare compatibile con Geyser perché modifica la velocità del giocatore sul server e non richiede contenuti client.
 - Build riuscita; il test reale Java + PlayStation/Geyser deve ancora essere eseguito.
 
-#### Catene arrampicabili — implementate, pronte al test
+#### Catene arrampicabili+ — implementate, pronte al test
 
-Le catene diventano corde verticali solo quando il giocatore costruisce una colonna riconoscibile.
+Le catene e i segmenti vanilla tipo corda diventano scalabili solo quando il giocatore costruisce una colonna riconoscibile.
 
 - Una colonna verticale continua di almeno due blocchi `IRON_CHAIN` è scalabile.
+- `HANGING_ROOTS` è il segmento vanilla usato come corda sicura per il crossplay; può formare una colonna da solo o collegarsi a una colonna di catene.
+- La colonna può contenere catene e segmenti corda configurati, purché resti continua e ancorata sopra.
 - La colonna deve avere il blocco superiore ancorato a un blocco non passabile, salvo disattivazione di `require-top-anchor`.
 - Una catena isolata, orizzontale o puramente decorativa non viene modificata.
 - Tenendo **avanti** o **salto** il giocatore sale; usando **sneak** scende.
 - Senza input verticale il giocatore resta fermo sulla catena invece di cadere.
 - Il movimento usa gli input Paper ricevuti dal server e non richiede GUI, mod client o resource pack.
-- Velocità, ancoraggio e lunghezza minima sono configurabili nella sezione `climbable-chains`.
+- Velocità, ancoraggio, lunghezza minima e materiali corda sono configurabili nella sezione `climbable-chains`.
+- Non viene aggiunto un blocco custom: la rappresentazione usa blocchi vanilla riconosciuti anche da Bedrock/PlayStation e non richiede resource pack.
 - Build riuscita; il test reale Java + PlayStation/Geyser deve ancora essere eseguito.
 
 #### Crossplay PlayStation
@@ -728,6 +731,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 |---|---:|---|---|---|
 | Ricette Vanilla Plus | 1 | Implementata, pronta al test | Da testare | Da testare |
 | Campfire Rest | 1 | Implementata, pronta al test | Da testare | Da testare |
+| Catene arrampicabili+ | 2 | Implementata in 0.40.0, pronta al test | Da testare | Da testare |
 | Goat Horn di gruppo | 1 | Implementata, pronta al test | Da testare | Da testare |
 | Doppie porte e cancelli | 1 | Implementata, pronta al test | Da testare | Da testare |
 | Bundle intelligente | 1 | Implementata, pronta al test | Da testare | Da testare |
@@ -911,6 +915,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Implementare Copper Golem Logistics+ senza duplicare lo smistamento vanilla delle chest.
 - [x] Implementare Aurora nei biomi freddi con particelle, suoni vanilla e Benedizione dell’Aurora.
 - [x] Implementare Vele e vento con particelle private ai passeggeri della barca a vela.
+- [x] Estendere Catene arrampicabili+ con segmenti corda vanilla `HANGING_ROOTS`.
 - [ ] Eseguire test Java e PlayStation tramite Geyser.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
 - [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
@@ -965,6 +970,7 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-29 — Implementati Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora nei biomi freddi nella versione 0.38.0. Build finale riuscita nella run 439, artifact `VanillaFixes-5a9722a1e96cc6d796b33520bc8b2068ba881bc4`; test pratico Java + PlayStation/Geyser ancora da eseguire.
 - 2026-12-29 — Approvata e implementata la **Benedizione dell’Aurora** in versione 0.38.1: Visione notturna I, rigenerazione minima, Velocità I dopo esposizione prolungata e rara Fortuna I, applicate solo all’aperto ai giocatori coinvolti. Build riuscita nella run 446, artifact `VanillaFixes-15c0eaa97d4f81d565dd60a6b1c209ca0f435b8d`; test Java + PlayStation/Geyser ancora da eseguire.
 - 2026-12-29 — Approvato e implementato **Vele e vento** in versione 0.39.0: banner come vela, direzione del vento variabile, bonus server-side per barche a vela e particelle inviate soltanto ai passeggeri del veicolo. Modulo sperimentale; build e test Java + PlayStation/Geyser ancora da verificare.
+- 2026-12-29 — Esteso **Catene arrampicabili+** in versione 0.40.0: oltre alle colonne di `IRON_CHAIN`, il modulo riconosce `HANGING_ROOTS` come segmento corda vanilla e permette colonne miste continue. Nessun blocco custom, resource pack o entità aggiuntiva; build e test Java + PlayStation/Geyser ancora da verificare.
 - 2026-12-29 — Esteso Parrot Sentinella in versione 0.38.2: quando un Creeper entra nella zona critica alle spalle, il pappagallo invia una delle cinque frasi approvate in chat, usando il proprio nome o quello della targhetta. Il messaggio è limitato al proprietario e ai giocatori entro il raggio configurato. Build riuscita nella run 453, artifact `VanillaFixes-2d8ef69cef399e06710eac17e01d27d15500ad83`; test Java + PlayStation/Geyser ancora da eseguire.
 
 - 2026-12-29 — Approvato **Parrot Sentinella** come nuovo miglioramento mob: pappagallo addomesticato mobile sulla spalla o sentinella fissa da seduto, allarme server-side per mob ostili entro 16 blocchi con suoni e particelle vanilla, compatibile con Geyser/PlayStation e ancora da sviluppare e testare. **Gravity Catcher scartato** e non inserito nella roadmap.
