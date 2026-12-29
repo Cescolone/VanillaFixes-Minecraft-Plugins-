@@ -1,6 +1,6 @@
-id: vanillafixes
-name: VanillaFixesRealWagon
+id: ${id}
+name: ${name}
 main: me.cescolone.vanillafixes.geyser.RealWagonGeyserExtension
-api: 2.11.0
-version: 0.19.0
-authors: [Cescolone]
+api: ${api}
+version: ${version}
+authors: [${author}]
