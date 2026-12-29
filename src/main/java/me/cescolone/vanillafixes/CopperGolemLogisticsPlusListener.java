@@ -58,7 +58,6 @@ public final class CopperGolemLogisticsPlusListener implements Listener {
     public void reload() {
         shutdown();
         indexedContainers.clear();
-        indexLoadedChunks();
         ConfigurationSection section = plugin.getConfig().getConfigurationSection("copper-golem-logistics-plus");
         if (section == null) {
             enabled = false;
@@ -67,8 +66,8 @@ public final class CopperGolemLogisticsPlusListener implements Listener {
         }
 
         enabled = section.getBoolean("enabled", true);
-        horizontalRadius = Math.max(16, Math.min(128, section.getInt("horizontal-radius", 96)));
-        verticalRadius = Math.max(4, Math.min(32, section.getInt("vertical-radius", 24)));
+        horizontalRadius = Math.max(16, Math.min(96, section.getInt("horizontal-radius", 64)));
+        verticalRadius = Math.max(4, Math.min(24, section.getInt("vertical-radius", 16)));
         maxTargetsPerScan = Math.max(1, Math.min(32, section.getInt("max-targets-per-scan", 20)));
         scanPeriodTicks = Math.max(1L, section.getLong("scan-period-ticks", 10L));
         movementSpeed = Math.max(0.1, Math.min(1.5, section.getDouble("movement-speed", 0.75)));
@@ -77,6 +76,7 @@ public final class CopperGolemLogisticsPlusListener implements Listener {
         shulkerBoxes = section.getBoolean("containers.shulker-boxes", true);
         chestBoats = section.getBoolean("containers.chest-boats", true);
         chestMinecarts = section.getBoolean("containers.chest-minecarts", true);
+        indexLoadedChunks();
 
         if (enabled) {
             task = Bukkit.getScheduler().runTaskTimer(
@@ -226,6 +226,12 @@ public final class CopperGolemLogisticsPlusListener implements Listener {
         if (!entity.getChunk().isLoaded() || !isParked(entity)) {
             return null;
         }
+        if (entity instanceof ChestBoat && !chestBoats) {
+            return null;
+        }
+        if (entity instanceof StorageMinecart && !chestMinecarts) {
+            return null;
+        }
         if (!(entity instanceof ChestBoat) && !(entity instanceof StorageMinecart)) {
             return null;
         }
@@ -281,11 +287,14 @@ public final class CopperGolemLogisticsPlusListener implements Listener {
             return true;
         }
         for (ItemStack item : inventory.getContents()) {
-            if (item != null && !item.getType().isAir()) {
-                return item.getType() == held.getType();
+            if (item == null || item.getType().isAir()) {
+                return true;
+            }
+            if (item.getType() == held.getType()) {
+                return item.getAmount() < item.getMaxStackSize();
             }
         }
-        return true;
+        return false;
     }
 
     private void deposit(CopperGolem golem, Target target, ItemStack held) {
