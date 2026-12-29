@@ -1,9 +1,7 @@
 package me.cescolone.vanillafixes;
 
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
@@ -23,7 +21,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
@@ -41,7 +38,7 @@ public final class GrizzlyBearListener implements Listener {
     private final VanillaFixesPlugin plugin;
     private final org.bukkit.NamespacedKey grizzlyKey;
     private final Set<UUID> registeredEntities = new HashSet<>();
-    private final Set<org.bukkit.block.Biome> spawnBiomes = EnumSet.noneOf(org.bukkit.block.Biome.class);
+    private final Set<org.bukkit.block.Biome> spawnBiomes = new HashSet<>();
     private BukkitTask spawnTask;
 
     private boolean enabled;
@@ -194,7 +191,11 @@ public final class GrizzlyBearListener implements Listener {
 
     private PolarBear spawnBear(Location location, boolean adult) {
         PolarBear bear = location.getWorld().spawn(location, PolarBear.class);
-        bear.setAdult(adult);
+        if (adult) {
+            bear.setAdult();
+        } else {
+            bear.setBaby();
+        }
         markGrizzly(bear, adult);
         bear.setPersistent(true);
         return bear;
