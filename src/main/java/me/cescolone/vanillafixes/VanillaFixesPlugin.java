@@ -54,6 +54,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private HappyGhastEnhancementListener happyGhastEnhancementListener;
     private CopperGolemLogisticsPlusListener copperGolemLogisticsPlusListener;
     private AuroraListener auroraListener;
+    private SailingBoatListener sailingBoatListener;
 
     @Override
     public void onEnable() {
@@ -80,6 +81,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         copperGolemLogisticsPlusListener = new CopperGolemLogisticsPlusListener(this);
         getServer().getPluginManager().registerEvents(copperGolemLogisticsPlusListener, this);
         auroraListener = new AuroraListener(this);
+        sailingBoatListener = new SailingBoatListener(this);
+        getServer().getPluginManager().registerEvents(sailingBoatListener, this);
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
@@ -206,6 +209,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (auroraListener != null) {
             auroraListener.shutdown();
         }
+        if (sailingBoatListener != null) {
+            sailingBoatListener.shutdown();
+        }
         stopCampfireRest();
         unregisterRecipes();
     }
@@ -316,6 +322,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (auroraListener != null) {
             auroraListener.reload();
+        }
+        if (sailingBoatListener != null) {
+            sailingBoatListener.reload();
         }
     }
 
