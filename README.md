@@ -352,6 +352,12 @@ Il progetto potrà avanzare solo dopo un prototipo separato che dimostri, su Pla
 
 Finché questi test non sono superati, l’idea resta classificata come ricerca ad alto rischio e non modifica il requisito principale del progetto: compatibilità affidabile Java + Bedrock tramite Geyser.
 
+## Idee in forse
+
+Queste idee sono state discusse ma non entrano nella roadmap attiva, nel codice o nella checklist finché non vengono approvate nuovamente.
+
+- **Mulini e ruote idrauliche** — il concetto di semplice macchina per crafting automatico viene accantonato perché rischierebbe di duplicare il Crafter e gli hopper vanilla. Potrà essere rivalutato solo come sistema originale di pompe idrauliche costruite dal giocatore, capaci di sollevare acqua e alimentare canali o chiuse. Stato: non implementato e non pronto al test.
+
 ## Elementi esclusi
 
 ### Proposte generiche non adottate
@@ -864,6 +870,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-29 — Mulini e ruote idrauliche spostati in **idee in forse**: esclusa per ora la parte di crafting automatico, da rivalutare soltanto come pompa idraulica originale collegata a canali e chiuse. Nessun codice o test attivo.
 
 - 2026-12-28 — Implementate Termiche naturali per Elytra e Catene arrampicabili. Le termiche usano campfire, soul campfire, lava e magma block durante il volo con Elytra; le catene verticali continue ancorate diventano scalabili tramite input avanti/salto e sneak. Versione 0.32.0 compilata con successo nella run 314, artifact `VanillaFixes-3ff6d3a93a1536f18c03075b5aa709b14ab601d6` pubblicato. Pronte per il test pratico Java + PlayStation/Geyser.
 
