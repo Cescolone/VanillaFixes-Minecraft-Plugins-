@@ -359,6 +359,14 @@ Queste idee sono state discusse ma non entrano nella roadmap attiva, nel codice 
 
 - **Mulini e ruote idrauliche** — il concetto di semplice macchina per crafting automatico viene accantonato perché rischierebbe di duplicare il Crafter e gli hopper vanilla. Potrà essere rivalutato solo come sistema originale di pompe idrauliche costruite dal giocatore, capaci di sollevare acqua e alimentare canali o chiuse. Stato: non implementato e non pronto al test.
 
+## Nuove idee approvate — da definire
+
+Queste idee sono approvate come direzione del progetto, ma non sono ancora implementate né pronte per il test. Prima dello sviluppo verranno definite nei dettagli e ricontrollate contro la vanilla 26.3 e la compatibilità Java + Bedrock tramite Geyser.
+
+- **Teleferiche a catena** — linee costruite con due supporti solidi e una catena continua. Il giocatore interagisce a mano vuota con la catena per salire sulla tratta e scivolare lungo il percorso; la velocità dipende dalla pendenza, senza teletrasporto. Il giocatore può frenare o fermarsi con sneak e arriva automaticamente al termine. La prima versione riguarda solo i giocatori, con lunghezza configurabile fino a 128 blocchi, arresto sicuro davanti a ostacoli o chunk non caricati e nessun passaggio attraverso portali. Particelle e suoni restano vanilla e il comportamento è server-side per Java e Bedrock tramite Geyser.
+
+- **Volpe Raccoglitrice** — il giocatore può associare una volpe con Shift + click destro a mano vuota. La volpe controlla entro circa 12–16 blocchi gli oggetti lasciati a terra dal proprio proprietario, ne raccoglie uno alla volta, torna vicino al proprietario e li consegna; se c’è spazio può inserirli nell’inventario, altrimenti li lascia a terra in sicurezza. Ignora oggetti di altri giocatori, contenitori, lava e vuoto, si ferma se il proprietario si allontana oltre 12 blocchi e non sostituisce il Lupo Segugio nel recupero dopo la morte. Nessun teletrasporto, GUI custom, resource pack o nuova entità; interazioni, particelle e suoni devono restare compatibili con Geyser.
+
 ## Elementi esclusi
 
 ### Proposte generiche non adottate
@@ -871,6 +879,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-29 — Approvate per ora Teleferiche a catena e Volpe Raccoglitrice come nuove idee da definire: nessun codice attivo, nessuna build e nessun test ancora eseguito. Entrambe dovranno restare server-side e compatibili con Java + Bedrock tramite Geyser.
 
 - 2026-12-29 — Approvata l’interazione definitiva del Lupo Segugio: bussola vanilla + Shift + click destro per designare il lupo, click destro con bussola per attivare la ricerca; l’interazione a mano vuota resta vanilla per sedere/alzare il lupo.
 
