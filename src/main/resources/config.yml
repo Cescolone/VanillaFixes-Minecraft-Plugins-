@@ -491,3 +491,12 @@ wolf-armor-enchanting:
     - MENDING
     - BINDING_CURSE
     - VANISHING_CURSE
+
+
+# Experience Bottle Plus
+# La Bottle o' Enchanting resta l'oggetto vanilla e usa la normale traiettoria,
+# particelle e sfere XP. Viene modificata soltanto la quantità totale rilasciata.
+experience-bottle:
+  enabled: true
+  minimum-experience: 16
+  maximum-experience: 32
