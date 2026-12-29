@@ -12,11 +12,11 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Server: Paper/Spigot
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
-- Versione del plugin in sviluppo: 0.37.1
-- Ultima build verificata: versione 0.37.1 riuscita nella run 407, artifact `VanillaFixes-fc331877ba35f3a0c54f1ed8a76ba670b681afc9`; download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18154843691/zip. L’artifact include plugin Paper, estensione Geyser e pack Bedrock sperimentale
-- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Parrot Sentinella, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; il prototipo tecnico Real Wagon resta pronto per il primo test installativo, mentre il carro completo resta da sviluppare
+- Versione del plugin in sviluppo: 0.38.0
+- Ultima build verificata: 0.37.1 riuscita nella run 407. La build 0.38.0, che include i moduli Happy Ghast, Copper Golem Logistics+ e Aurora, è in compilazione CI e sostituirà questo riferimento appena verificata
+- Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Parrot Sentinella, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora sono implementati in 0.38.0 e attendono la build/test pratico; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: installare l’artifact 0.37.1 e testare Bear Fishing Expedition e Grizzly Bears su Java + PlayStation/Geyser senza attivarli nel server principale prima della verifica
+- Prossimo lavoro: verificare la build 0.38.0 e testare i nuovi moduli su Java + PlayStation/Geyser, senza attivarli nel server principale prima della verifica
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -74,7 +74,7 @@ Prima di proporre, confermare o implementare qualsiasi funzione bisogna verifica
 8. Leash Chain Physics — più entità legate si muovono come una carovana.
 9. Dual Mount — due giocatori possono stare sulla stessa cavalcatura.
 11. Campfire Rest — vicino a un falò acceso si ottiene un leggero effetto Comfort con lenta rigenerazione.
-12. Real Wagon — carro vero separato da barche e chest boat: uno o due mob trainanti affiancati, scelti dal giocatore, due posti davanti (guidatore + passeggero), due posti posteriori su panche contrapposte (uno di fronte all’altro), quattro posti totali, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; resta rimandato.
+12. Real Wagon — carro vero separato da barche e chest boat: uno o due mob trainanti affiancati, scelti dal giocatore, due posti davanti (guidatore + passeggero), due posti posteriori su panche contrapposte (uno di fronte all’altro), quattro posti totali, due casse grandi e una carovana opzionale di animali collegati dietro. Richiederà un modello Java, un resource pack Bedrock e una mappatura Geyser per il crossplay; è classificato tra i progetti ambiziosi/sperimentali.
 
 ### Attività Vanilla Profonde — approvate
 
@@ -305,7 +305,7 @@ Controllo collisioni con le ricette vanilla:
 
 ## Funzionalità rimandate
 
-- Real Wagon completo — resta rimandato; il prototipo tecnico crossplay è pronto per il primo test, ma il carro definitivo non è ancora implementato.
+- Real Wagon completo — il prototipo tecnico crossplay resta conservato, ma il carro definitivo è stato spostato nella sezione ambiziosa/sperimentale e non è ancora implementato.
 - Mob Nests & Territories — il prototipo tecnico è conservato nella cronologia Git, ma verrà ripreso più avanti con tane visibili, feedback chiaro al giocatore e composizioni miste di mob.
 - Village Guards e sistemi collegati — Village Guards, Village Alarm, Guard Formations, Weapon Handoff, Village Caravans e Guard Transformations sono da vedere dopo.
 
@@ -377,6 +377,8 @@ Queste idee sono state discusse ma non entrano nella roadmap attiva, nel codice 
 
 ## Progetti ambiziosi / sperimentali
 
+- **Real Wagon completo — carro-carovana crossplay:** prototipo tecnico esistente, ma la versione definitiva con trainanti scelti dal giocatore, quattro posti, due casse e animali collegati richiede un lavoro separato su rappresentazione Java, pack Bedrock e mapping Geyser. È quindi classificato come **ambizioso, sperimentale, non implementato e non pronto al test**. Il prototipo non viene confuso con Universal Better Towing né con chest boat.
+
 - **Diving Bell — campana subacquea:** progetto esplorativo per una cabina verticale costruita dal giocatore con rame, vetro e catene, riconosciuta dal plugin come ascensore per esplorare il fondale. I giocatori entrerebbero nella cabina e potrebbero scendere o risalire lentamente lungo un pozzo d’acqua usando controlli vanilla, restando protetti dall’annegamento solo durante il trasporto. Il sistema dovrebbe fermarsi davanti a ostacoli, chunk scarichi o percorsi interrotti, supportare più passeggeri, salvare la posizione dopo il riavvio e permettere l’uscita sul fondale senza teletrasporto. La rappresentazione Java/Bedrock richiederebbe un modello o adapter Geyser dedicato, con fallback vanilla se il custom content non fosse disponibile. Stato: **ambizioso, sperimentale, non implementato e non pronto al test**; da rivalutare solo dopo un prototipo tecnico di movimento, collisioni, passeggeri e compatibilità PlayStation.
 
 ## Nuove idee approvate — da definire
@@ -396,6 +398,13 @@ Queste idee sono approvate come direzione del progetto, ma non sono ancora imple
 - **Chiseled Bookshelf Sequencer** — estensione opzionale del chiseled bookshelf vanilla in una struttura riconoscibile con ingresso e uscita redstone. I sei slot rappresentano sei passaggi: un libro presente indica un passo attivo, uno slot vuoto indica una pausa. Ogni impulso redstone avanza al passo successivo; un impulso di reset riporta il cursore al primo passo e l’uscita genera un impulso soltanto sui passi attivi. L’inserimento e la rimozione dei libri restano compatibili con l’interazione vanilla e il modulo non si attiva sui bookshelf normali privi della struttura redstone prevista. Pensato per porte a pistoni, luci sequenziali, trappole, musica e irrigazione, senza oggetti custom, GUI o resource pack e con logica server-side compatibile con Geyser.
 
 - **Copper Golem Logistics+** — estensione del comportamento vanilla del Copper Golem senza duplicarne lo smistamento di base. La Copper Chest resta il punto di raccolta; oltre alle chest normali e doppie, il golem può usare barili, shulker box posizionate, chest boat parcheggiate e chest minecart parcheggiati. I contenitori vuoti accettano il primo oggetto, quelli già usati accettano soltanto lo stesso tipo; non servono cartelli, nomi o GUI custom. Il raggio predefinito è di **64 blocchi orizzontali e 16 verticali**, con massimo configurabile di **96 orizzontali e 24 verticali**. Vengono considerati solo chunk caricati, con priorità ai contenitori più vicini e un limite di 10–20 contenitori controllati per ciclo. Se non trova spazio, il golem torna alla Copper Chest senza perdere oggetti; se un veicolo viene spostato durante il percorso, il trasferimento viene annullato in sicurezza. Il modulo resta server-side, senza resource pack, per Java e Bedrock tramite Geyser.
+
+### Implementazioni versione 0.38.0 — pronte per la build e il test
+
+- **Happy Ghast Extra Seats:** aggiunge fino a otto giocatori totali sullo stesso Happy Ghast, mantenendo pilota e primi quattro passeggeri nel comportamento vanilla. I posti dal quinto all’ottavo usano sedute marker server-side invisibili che seguono il ghast senza tentare di superare direttamente il limite vanilla della sua lista passeggeri. Il dismount volontario rimuove la seduta; i messaggi sono actionbar privati.
+- **Happy Ghast Aerial Boat Passenger:** conserva nella barca o chest boat i giocatori già saliti quando il veicolo viene trainato da un Happy Ghast tramite guinzaglio. La capienza della barca non cambia, Shift permette di uscire, e rimozione del guinzaglio, disconnessione o invalidazione del veicolo interrompono il mantenimento in sicurezza. Non usa nuovi oggetti, GUI o resource pack.
+- **Copper Golem Logistics+:** non sostituisce lo smistamento vanilla verso le chest. Indicizza soltanto barili e shulker box in chunk caricati e aggiunge chest boat/chest minecart parcheggiati come destinazioni extra. I contenitori vuoti accettano il primo tipo; quelli occupati accettano soltanto lo stesso tipo; gli oggetti rimasti restano nella mano del golem. Il raggio attivo è 96×24 configurabile, il controllo è limitato a 20 destinazioni per ciclo e i veicoli in movimento vengono ignorati.
+- **Aurora nei biomi freddi:** evento raro e notturno, locale ai giocatori nei biomi freddi configurati. Produce fasce sottili di particelle DUST verdi, blu e viola, qualche END_ROD e un suono ambientale molto leggero; non invia messaggi globali, non usa pack custom e non modifica il gameplay. La resa è server-side e quindi adatta alla verifica Java + Geyser/PlayStation.
 
 - **Teleferiche a catena** — linee costruite con due supporti solidi e una catena continua. Il giocatore interagisce a mano vuota con la catena per salire sulla tratta e scivolare lungo il percorso; la velocità dipende dalla pendenza, senza teletrasporto. Il giocatore può frenare o fermarsi con sneak e arriva automaticamente al termine. La prima versione riguarda solo i giocatori, con lunghezza configurabile fino a 128 blocchi, arresto sicuro davanti a ostacoli o chunk non caricati e nessun passaggio attraverso portali. Particelle e suoni restano vanilla e il comportamento è server-side per Java e Bedrock tramite Geyser.
 
@@ -723,7 +732,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Fletching Table potenziato | 2 | Implementata, pronta al test | Da testare | Da testare |
 | Pozioni Vanilla Plus | 3 | Implementata, pronta al test | Da testare | Da testare |
 | Lupo Alfa | 5 | Implementata, pronta al test | Da testare | Da testare |
-| Real Wagon — prototipo crossplay | 4 | Prototipo tecnico pronto al primo test; carro completo rimandato | Da testare | Da testare |
+| Real Wagon — prototipo crossplay | Ambizioso | Prototipo tecnico conservato; carro completo sperimentale, non implementato | Da testare | Da testare |
 | Mob Nests & Territories | 5 | Prototipo tecnico in revisione, non pronta al test | Da testare | Da testare |
 | Build automatica Gradle | Struttura | Attiva | Verificata dalla CI | Non applicabile |
 | Attività Vanilla Profonde | 6 | Approvata, da definire | Da testare | Da testare |
@@ -746,6 +755,10 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 | Sniffer Garden | 8 | Da rivedere, non approvata | Non testato | Non testato |
 | Phantom Roosts | 8 | Implementata, pronta al test | Da testare | Da testare |
 | Hoglin Herds | 8 | Implementata, pronta al test | Da testare | Da testare |
+| Happy Ghast Extra Seats | Happy Ghast | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
+| Happy Ghast Aerial Boat Passenger | Happy Ghast | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
+| Copper Golem Logistics+ | 9 | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
+| Aurora nei biomi freddi | 9 | Implementata in 0.38.0, pronta al test | Da testare | Da testare |
 | Geyser Extended Dimensions — ricerca sperimentale | Ricerca | Solo idea approvata, non implementata | Non testato | Non testato |
 | Resto del backlog approvato | 2–4 | Pianificato | Da testare | Da testare |
 
@@ -801,7 +814,8 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Minecart Coupling.
 - [x] Leash Chain Physics.
 - [x] Dual Mount.
-- [x] Real Wagon — prototipo crossplay pronto per il primo test (carro completo rimandato).
+- [x] Real Wagon — prototipo crossplay conservato.
+- [ ] Real Wagon completo — ambizioso/sperimentale, da sviluppare dopo un nuovo prototipo crossplay.
 
 ### Fase 5 — Sistemi complessi
 
@@ -878,6 +892,14 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 - [x] Implementare Phantom Roosts (pronta al test).
 - [x] Approvare Hoglin Herds.
 - [x] Implementare Hoglin Herds (pronta al test).
+
+### Fase 9 — Happy Ghast, logistica e ambienti
+
+- [x] Implementare Happy Ghast Extra Seats fino a 8 giocatori totali.
+- [x] Implementare Happy Ghast Aerial Boat Passenger.
+- [x] Implementare Copper Golem Logistics+ senza duplicare lo smistamento vanilla delle chest.
+- [x] Implementare Aurora nei biomi freddi con particelle e suoni vanilla server-side.
+- [ ] Eseguire test Java e PlayStation tramite Geyser.
 - [ ] Verificare che ogni comportamento sia assente dalla vanilla 26.3 o rappresenti un’estensione reale.
 - [ ] Definire interazioni, distanze, durate e condizioni per ogni mob.
 - [ ] Implementare un modulo alla volta senza creare nuove entità.
