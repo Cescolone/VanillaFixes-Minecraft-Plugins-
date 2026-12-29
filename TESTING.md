@@ -8,7 +8,7 @@ Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/G
 
 ## Installazione
 
-- [ ] Scaricare l'artifact 0.38.1 della build CI dopo la pubblicazione.
+- [ ] Scaricare l'artifact 0.38.1 della run 446: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18165787160/zip
 - [ ] Inserire il JAR nella cartella plugins del server.
 - [ ] Riavviare il server.
 - [ ] Controllare la console: non devono esserci errori di caricamento.
