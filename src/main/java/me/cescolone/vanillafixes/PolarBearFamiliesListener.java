@@ -53,6 +53,7 @@ public final class PolarBearFamiliesListener implements Listener {
     private double huntingRadius;
     private double followSpeed;
     private double ridingSpeed;
+    private double waterRidingSpeedMultiplier;
     private double jumpStrength;
     private long scanPeriodTicks;
     private boolean huntSalmon;
@@ -83,6 +84,8 @@ public final class PolarBearFamiliesListener implements Listener {
         huntingRadius = Math.max(4.0, section.getDouble("hunting-radius", 16.0));
         followSpeed = Math.max(0.05, section.getDouble("family-follow-speed", 0.22));
         ridingSpeed = Math.max(0.05, section.getDouble("riding-speed", 0.42));
+        waterRidingSpeedMultiplier = Math.max(1.0,
+                section.getDouble("water-riding-speed-multiplier", 1.20));
         jumpStrength = Math.max(0.1, section.getDouble("jump-strength", 0.52));
         scanPeriodTicks = Math.max(1L, section.getLong("scan-period-ticks", 20L));
         huntSalmon = section.getBoolean("hunt-salmon", true);
@@ -293,7 +296,8 @@ public final class PolarBearFamiliesListener implements Listener {
         direction.add(new Vector(Math.cos(radians), 0.0, Math.sin(radians)).multiply(sideways));
 
         if (direction.lengthSquared() > 0.0) {
-            direction.normalize().multiply(ridingSpeed);
+            double speed = ridingSpeed * (bear.isInWater() ? waterRidingSpeedMultiplier : 1.0);
+            direction.normalize().multiply(speed);
             bear.setRotation(yaw, 0.0f);
         } else {
             direction.zero();
