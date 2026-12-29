@@ -39,8 +39,18 @@ val decodeWagonTexture = tasks.register("decodeWagonTexture") {
     }
 }
 
+val decodeGrizzlyTexture = tasks.register("decodeGrizzlyTexture") {
+    dependsOn(prepareBedrockPack)
+    doLast {
+        val source = file("src/main/bedrock-pack/textures/entity/grizzly.png.b64")
+        val target = packStagingDir.get().file("textures/entity/grizzly.png").asFile
+        target.parentFile.mkdirs()
+        target.writeBytes(Base64.getDecoder().decode(source.readText().trim()))
+    }
+}
+
 val packageBedrockPack = tasks.register<Zip>("packageBedrockPack") {
-    dependsOn(decodeWagonTexture)
+    dependsOn(decodeWagonTexture, decodeGrizzlyTexture)
     from(packStagingDir)
     archiveFileName.set("real-wagon-bedrock.mcpack")
     destinationDirectory.set(packOutputDir)
