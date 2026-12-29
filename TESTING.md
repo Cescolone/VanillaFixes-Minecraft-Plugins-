@@ -546,6 +546,8 @@ Questo modulo richiede sia il plugin Paper sia l’estensione Geyser compilata d
 - [ ] Lasciare `grizzly-bears.enabled: false` e verificare che il server continui ad avviarsi normalmente.
 - [ ] In un server di test impostare `grizzly-bears.enabled: true`, riavviare e verificare che il modulo si abiliti.
 - [ ] Restare in Taiga abbastanza a lungo e verificare che il grizzly possa comparire senza comandi.
+- [ ] Concedere `vanillafixes.testing` solo all'admin tester e usare `/vanillafixes grizzly-test spawn family` per il collaudo rapido di adulto + cucciolo; verificare che un giocatore normale riceva un rifiuto.
+- [ ] Ripetere il comando con `adult` e `cub`, verificando che sia chiaramente uno strumento di test e non una meccanica disponibile ai giocatori.
 - [ ] Verificare che un gruppo naturale possa comprendere un adulto e uno o più cuccioli.
 - [ ] Verificare che gli animali siano internamente `POLAR_BEAR`, con hitbox, famiglia, cuccioli, danni e interazioni coerenti con il modulo Polar Bear Families.
 - [ ] Verificare che il nome server-side sia `Grizzly` per l’adulto e `Cucciolo di grizzly` per il cucciolo.
@@ -556,7 +558,7 @@ Questo modulo richiede sia il plugin Paper sia l’estensione Geyser compilata d
 - [ ] Verificare movimento, attacco, famiglia, sella e cavalcatura da PlayStation, senza desync o crash.
 - [ ] Riavviare server e Geyser con un grizzly presente e verificare che il registro `plugins/VanillaFixes/grizzly-entities.txt` venga riletto.
 - [ ] Togliere temporaneamente l’estensione Geyser, lasciare il plugin Paper attivo e verificare il fallback sicuro all’orso polare vanilla.
-- [ ] Modificare i biomi, `spawn-cubs`, nomi e `natural-spawn`, poi usare `/vanillafixes reload`; nessun comando deve generare direttamente un grizzly.
+- [ ] Modificare i biomi, `spawn-cubs`, nomi e `natural-spawn`, poi usare `/vanillafixes reload`; il comando `grizzly-test` deve restare riservato agli admin e nessun giocatore normale deve poter generare un grizzly.
 - [ ] Ripetere il test con due giocatori Java e due Bedrock/PlayStation nello stesso gruppo.
 
 ## Criterio di completamento
