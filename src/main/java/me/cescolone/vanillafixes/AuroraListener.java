@@ -4,6 +4,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
@@ -13,7 +15,9 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -26,6 +30,9 @@ public final class AuroraListener {
     private final VanillaFixesPlugin plugin;
     private final Set<Biome> coldBiomes = new HashSet<>();
     private final List<Color> colors = new ArrayList<>();
+    private final Map<java.util.UUID, Long> exposureTicks = new HashMap<>();
+    private final Map<java.util.UUID, Long> healedAtExposure = new HashMap<>();
+    private final Set<java.util.UUID> luckRolled = new HashSet<>();
     private BukkitTask task;
 
     private boolean enabled;
@@ -37,6 +44,15 @@ public final class AuroraListener {
     private double skyHeight;
     private double horizontalRadius;
     private double verticalWave;
+    private boolean blessingEnabled;
+    private boolean blessingNightVision;
+    private long blessingSpeedAfterTicks;
+    private long blessingSpeedDurationTicks;
+    private long blessingHealPeriodTicks;
+    private double blessingHealAmount;
+    private long blessingLuckAfterTicks;
+    private long blessingLuckDurationTicks;
+    private double blessingLuckChance;
     private long activeUntil;
 
     public AuroraListener(VanillaFixesPlugin plugin) {
@@ -64,6 +80,24 @@ public final class AuroraListener {
         skyHeight = Math.max(8.0, Math.min(40.0, section.getDouble("sky-height", 22.0)));
         horizontalRadius = Math.max(8.0, Math.min(48.0, section.getDouble("horizontal-radius", 28.0)));
         verticalWave = Math.max(1.0, Math.min(10.0, section.getDouble("vertical-wave", 4.0)));
+
+        ConfigurationSection blessing = section.getConfigurationSection("aurora-blessing");
+        blessingEnabled = blessing == null || blessing.getBoolean("enabled", true);
+        blessingNightVision = blessing == null || blessing.getBoolean("night-vision", true);
+        blessingSpeedAfterTicks = Math.max(0L, blessing == null
+                ? 300L : blessing.getLong("speed-after-ticks", 300L));
+        blessingSpeedDurationTicks = Math.max(20L, blessing == null
+                ? 140L : blessing.getLong("speed-duration-ticks", 140L));
+        blessingHealPeriodTicks = Math.max(20L, blessing == null
+                ? 200L : blessing.getLong("heal-period-ticks", 200L));
+        blessingHealAmount = Math.max(0.0, Math.min(2.0, blessing == null
+                ? 1.0 : blessing.getDouble("heal-amount", 1.0)));
+        blessingLuckAfterTicks = Math.max(0L, blessing == null
+                ? 600L : blessing.getLong("luck-after-ticks", 600L));
+        blessingLuckDurationTicks = Math.max(20L, blessing == null
+                ? 200L : blessing.getLong("luck-duration-ticks", 200L));
+        blessingLuckChance = Math.max(0.0, Math.min(1.0, blessing == null
+                ? 0.15 : blessing.getDouble("luck-chance", 0.15)));
 
         loadBiomes(section.getStringList("biomes"));
         loadColors(section.getStringList("colors"));
@@ -98,6 +132,9 @@ public final class AuroraListener {
             task = null;
         }
         activeUntil = 0L;
+        exposureTicks.clear();
+        healedAtExposure.clear();
+        luckRolled.clear();
     }
 
     private void tick() {
@@ -123,11 +160,15 @@ public final class AuroraListener {
             activeUntil = System.currentTimeMillis() + (durationTicks * 50L);
         }
         if (activeUntil < System.currentTimeMillis()) {
+            exposureTicks.clear();
+            healedAtExposure.clear();
+            luckRolled.clear();
             return;
         }
 
         double phase = (System.currentTimeMillis() % 30_000L) / 30_000.0 * Math.PI * 2.0;
         for (Player player : eligible) {
+            applyAuroraBlessing(player);
             spawnAurora(player, phase);
         }
     }
@@ -159,7 +200,54 @@ public final class AuroraListener {
     private boolean isEligible(Player player, boolean night) {
         return night
                 && player.getWorld().getEnvironment() == World.Environment.NORMAL
-                && coldBiomes.contains(player.getLocation().getBlock().getBiome());
+                && coldBiomes.contains(player.getLocation().getBlock().getBiome())
+                && player.getWorld().getHighestBlockYAt(player.getLocation()) <= player.getLocation().getBlockY();
+    }
+
+    private void applyAuroraBlessing(Player player) {
+        if (!blessingEnabled) {
+            return;
+        }
+
+        java.util.UUID playerId = player.getUniqueId();
+        long exposure = exposureTicks.merge(playerId, scanPeriodTicks, Long::sum);
+
+        if (blessingNightVision) {
+            refreshPotion(player, PotionEffectType.NIGHT_VISION, 0, 140L);
+        }
+
+        if (exposure >= blessingHealPeriodTicks && blessingHealAmount > 0.0) {
+            long healCycle = exposure / blessingHealPeriodTicks;
+            long lastCycle = healedAtExposure.getOrDefault(playerId, 0L);
+            if (healCycle > lastCycle && player.getHealth() < player.getMaxHealth()) {
+                player.setHealth(Math.min(player.getMaxHealth(), player.getHealth() + blessingHealAmount));
+                healedAtExposure.put(playerId, healCycle);
+            }
+        }
+
+        if (exposure >= blessingSpeedAfterTicks) {
+            refreshPotion(player, PotionEffectType.SPEED, 0, blessingSpeedDurationTicks);
+        }
+
+        if (exposure >= blessingLuckAfterTicks && luckRolled.add(playerId)
+                && ThreadLocalRandom.current().nextDouble() < blessingLuckChance) {
+            refreshPotion(player, PotionEffectType.LUCK, 0, blessingLuckDurationTicks);
+        }
+    }
+
+    private void refreshPotion(Player player, PotionEffectType type, int amplifier, long durationTicks) {
+        PotionEffect current = player.getPotionEffect(type);
+        if (current != null && (current.getAmplifier() > amplifier || current.getDuration() > durationTicks / 2)) {
+            return;
+        }
+        player.addPotionEffect(new PotionEffect(
+                type,
+                (int) Math.min(Integer.MAX_VALUE, durationTicks),
+                amplifier,
+                true,
+                false,
+                false
+        ), false);
     }
 
     private boolean isNight(long time) {
