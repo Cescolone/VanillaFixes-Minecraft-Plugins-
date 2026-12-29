@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.38.0
-- Ultima build verificata: 0.37.1 riuscita nella run 407. La build 0.38.0, che include i moduli Happy Ghast, Copper Golem Logistics+ e Aurora, è in compilazione CI e sostituirà questo riferimento appena verificata
+- Ultima build verificata: versione 0.38.0 riuscita nella run 433, artifact `VanillaFixes-2190075f2a491a869f35bd45692f8fe12c6353f7`; download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18163832431/zip. L’artifact include plugin Paper, estensione Geyser e pack Bedrock sperimentale
 - Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Parrot Sentinella, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora sono implementati in 0.38.0 e attendono la build/test pratico; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: verificare la build 0.38.0 e testare i nuovi moduli su Java + PlayStation/Geyser, senza attivarli nel server principale prima della verifica
+- Prossimo lavoro: installare l’artifact 0.38.0 e testare i nuovi moduli su Java + PlayStation/Geyser, senza attivarli nel server principale prima della verifica
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
@@ -908,7 +908,7 @@ Il reload rilegge la configurazione, ricrea le ricette e aggiorna le funzioni at
 
 ## Documentazione di test
 
-La checklist operativa è nel file TESTING.md. La build 0.37.1 è riuscita nella run 407 e l’artifact pubblicato è `VanillaFixes-fc331877ba35f3a0c54f1ed8a76ba670b681afc9` (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18154843691/zip). Include Paper, estensione Geyser e pack Bedrock sperimentale, con Bear Fishing Expedition pronta per il test insieme ai moduli già completati. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre anche il percorso fisico dell’orso, le tre estrazioni dalla pesca vanilla, il cooldown di due minuti e le verifiche Java e PlayStation/Geyser.
+La checklist operativa è nel file TESTING.md. La build 0.38.0 è riuscita nella run 433 e l’artifact pubblicato è `VanillaFixes-2190075f2a491a869f35bd45692f8fe12c6353f7` (download: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18163832431/zip). Include Paper, estensione Geyser e pack Bedrock sperimentale, con Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora pronti per il test insieme ai moduli già completati. Mob Nests & Territories, Pufferfish Sentinels e Drowned Coastal Patrol restano esclusi dal codice attivo. La checklist copre anche capienza massima di 8 giocatori, barche trainate in volo, contenitori extra del Copper Golem, evento aurora e verifiche Java e PlayStation/Geyser.
 
 Un plugin è pronto per la fase di test quando:
 
@@ -949,6 +949,8 @@ Un plugin è pronto per la fase di test quando:
 - 2026-12-29 — Approvata come nuova estensione da definire **Bear Fishing Expedition**: orso polare/grizzly addomesticato, ordine con Shift + click destro e merluzzo/salmone, spedizione fisica in acqua, tre estrazioni dalla pesca vanilla e ritorno con tre drop vicino al proprietario. Definito cooldown predefinito di **2 minuti**; l’idea resta da implementare dopo la conferma finale dell’interazione.
 - 2026-12-29 — Implementata **Bear Fishing Expedition** in versione 0.37.0: Shift + click destro con merluzzo/salmone, raggiungimento fisico dell’acqua, 25 secondi di pesca, tre estrazioni dalle loot table vanilla, ritorno dal proprietario, tre drop e cooldown di due minuti. Nessun loot custom, GUI, comando o resource pack. Build riuscita nella run 404, artifact `VanillaFixes-b440bf1927c480cc25ab443e02549812d64ebe64`.
 - 2026-12-29 — Estesi i limiti della Bear Fishing Expedition nella versione 0.37.1: giocatore entro 12 blocchi, acqua entro 24 blocchi orizzontali e 8 verticali, timeout percorso di 60 secondi e rimborso del pesce se l’orso non riesce a raggiungere l’acqua. Build riuscita nella run 407, artifact `VanillaFixes-fc331877ba35f3a0c54f1ed8a76ba670b681afc9`; test Java + PlayStation/Geyser ancora da eseguire.
+- 2026-12-29 — Spostato Real Wagon completo tra i progetti ambiziosi/sperimentali: il prototipo tecnico crossplay resta conservato, mentre carro completo, trainanti, quattro posti, casse e carovana richiederanno una fase dedicata di compatibilità Java + Bedrock/Geyser.
+- 2026-12-29 — Implementati Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger, Copper Golem Logistics+ e Aurora nei biomi freddi nella versione 0.38.0. Build riuscita nella run 433, artifact `VanillaFixes-2190075f2a491a869f35bd45692f8fe12c6353f7`; test pratico Java + PlayStation/Geyser ancora da eseguire.
 
 - 2026-12-29 — Approvato **Parrot Sentinella** come nuovo miglioramento mob: pappagallo addomesticato mobile sulla spalla o sentinella fissa da seduto, allarme server-side per mob ostili entro 16 blocchi con suoni e particelle vanilla, compatibile con Geyser/PlayStation e ancora da sviluppare e testare. **Gravity Catcher scartato** e non inserito nella roadmap.
 
