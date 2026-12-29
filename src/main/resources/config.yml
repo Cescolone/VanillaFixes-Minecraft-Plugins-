@@ -363,6 +363,7 @@ polar-bear:
   hunting-radius: 16.0
   hunt-salmon: true
   riding-speed: 0.42
+  water-riding-speed-multiplier: 1.20
   jump-strength: 0.52
   scan-period-ticks: 20
   owner-only-riding: true
