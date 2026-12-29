@@ -102,12 +102,16 @@ crafting-strip-wood:
 # Catene arrampicabili
 # Una colonna verticale continua di catene diventa scalabile quando è ancorata sopra.
 # Una catena isolata o decorativa non viene modificata.
+# I materiali in rope-materials sono segmenti verticali vanilla aggiuntivi tipo corda.
+# HANGING_ROOTS è usato come rappresentazione sicura per Java e Bedrock/PlayStation.
 climbable-chains:
   enabled: true
   require-top-anchor: true
   minimum-continuous-blocks: 2
   climb-speed: 0.20
   descent-speed: 0.18
+  rope-materials:
+    - HANGING_ROOTS
 
 
 # Termiche naturali per Elytra
