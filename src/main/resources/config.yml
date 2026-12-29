@@ -508,7 +508,7 @@ experience-bottle:
 # e dal pack incluso. Lasciare disattivato finché l'estensione Geyser non è installata.
 grizzly-bears:
   enabled: false
-  natural-spawn: false
+  natural-spawn: true
   scan-period-ticks: 1200
   spawn-chance-per-scan: 0.15
   spawn-radius: 32
