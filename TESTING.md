@@ -8,7 +8,7 @@ Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/G
 
 ## Installazione
 
-- [ ] Scaricare l'[artifact 0.39.0 della run 461](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18172461522/zip).
+- [ ] Scaricare l'artifact 0.40.0 della build CI dopo la pubblicazione.
 - [ ] Inserire il JAR nella cartella plugins del server.
 - [ ] Riavviare il server.
 - [ ] Controllare la console: non devono esserci errori di caricamento.
@@ -189,7 +189,7 @@ La funzione usa la GUI crafting vanilla del server: non apre finestre custom e n
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
-- [ ] Installare l’artifact della build 0.32.0 e verificare che il plugin si avvii senza errori.
+- [ ] Installare l’artifact della build 0.40.0 e verificare che il plugin si avvii senza errori.
 - [ ] Indossare un’Elytra e planare vicino a un campfire acceso.
 - [ ] Verificare che il campfire spento non generi alcuna spinta.
 - [ ] Verificare la corrente vicino a un soul campfire acceso.
@@ -203,12 +203,14 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Modificare i valori in `elytra-thermals`, usare `/vanillafixes reload` e verificare il nuovo comportamento.
 - [ ] Disattivare `elytra-thermals.enabled`, ricaricare e verificare che il modulo si fermi.
 
-## Catene arrampicabili — pronta al test
+## Catene arrampicabili+ — pronta al test
 
 Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 
 - [ ] Installare l’artifact della build 0.32.0 e verificare che il plugin si avvii senza errori.
 - [ ] Costruire una colonna verticale di due `IRON_CHAIN` ancorata sopra a un blocco solido.
+- [ ] Costruire una colonna verticale di due `HANGING_ROOTS` sotto a un blocco solido e verificare che funzioni come corda.
+- [ ] Collegare segmenti `IRON_CHAIN` e `HANGING_ROOTS` nella stessa colonna e verificare la salita continua.
 - [ ] Avvicinarsi alla colonna e tenere premuto avanti: verificare la salita.
 - [ ] Tenere premuto salto: verificare la salita.
 - [ ] Usare sneak: verificare la discesa.
@@ -216,10 +218,11 @@ Da Java Edition e da Bedrock tramite PlayStation/Geyser:
 - [ ] Provare una singola catena isolata e verificare che non sia scalabile.
 - [ ] Provare una colonna non ancorata sopra e verificare che resti decorativa quando `require-top-anchor: true`.
 - [ ] Provare catene orizzontali e verificare che non attivino la scalata.
+- [ ] Provare un singolo `HANGING_ROOTS` isolato e verificare che non sia scalabile.
 - [ ] Verificare che la colonna non venga modificata o consumata.
 - [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
-- [ ] Modificare velocità, lunghezza minima e ancoraggio in `climbable-chains`, poi usare `/vanillafixes reload`.
-- [ ] Disattivare `climbable-chains.enabled`, ricaricare e verificare che le catene tornino decorative.
+- [ ] Modificare velocità, lunghezza minima, ancoraggio e `rope-materials` in `climbable-chains`, poi usare `/vanillafixes reload`.
+- [ ] Disattivare `climbable-chains.enabled`, ricaricare e verificare che catene e corde tornino decorative.
 
 ## Mount Sync
 ## Portal Convoy
@@ -663,7 +666,7 @@ Il modulo estende soltanto i contenitori extra: la gestione vanilla delle chest 
 
 ## Vele e vento — build 0.39.0, sperimentale
 
-- [ ] Installare l'artifact 0.39.0 e verificare che il plugin si avvii senza errori.
+- [ ] Installare l'artifact 0.40.0 e verificare che il plugin si avvii senza errori.
 - [ ] Tenere un banner e fare Shift + click destro su una barca vuota: verificare che il banner venga consumato e la vela venga montata.
 - [ ] Ripetere con una chest boat e verificare che la funzione sia disponibile anche lì.
 - [ ] Salire sulla barca a vela e verificare le particelle di vento visibili soltanto al passeggero.
