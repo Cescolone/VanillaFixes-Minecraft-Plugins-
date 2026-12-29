@@ -13,10 +13,10 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.39.0
-- Ultima build verificata: 0.38.2 riuscita nella run 453. La 0.39.0 aggiunge Vele e vento in versione sperimentale ed è in compilazione CI
+- Ultima build verificata: 0.39.0 riuscita nella run 461. Artifact: [VanillaFixes-9258cecd96f60a997b54067c9f55eca0314c5b47](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18172461522/zip)
 - Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Parrot Sentinella con messaggi chat è in 0.38.2; Vele e vento è in 0.39.0 come modulo sperimentale pronto al test; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger e Copper Golem Logistics+ sono implementati in 0.38.0, mentre Aurora con Benedizione dell’Aurora è in 0.38.1; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
-- Prossimo lavoro: verificare la build 0.39.0 e testare Vele e vento su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
+- Prossimo lavoro: installare l'artifact 0.39.0 e testare Vele e vento su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
 
 Il progetto sviluppa prima i plugin più semplici della lista approvata. Ogni plugin viene portato a una condizione completa e installabile prima di passare al successivo; i test pratici possono poi essere eseguiti insieme, come deciso.
 
