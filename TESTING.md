@@ -8,7 +8,7 @@ Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/G
 
 ## Installazione
 
-- [ ] Scaricare l'artifact JAR dall'ultima build GitHub Actions.
+- [ ] Scaricare l'artifact 0.37.0 della run 404: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18154802099/zip
 - [ ] Inserire il JAR nella cartella plugins del server.
 - [ ] Riavviare il server.
 - [ ] Controllare la console: non devono esserci errori di caricamento.
@@ -569,6 +569,23 @@ Questo modulo richiede sia il plugin Paper sia l’estensione Geyser compilata d
 - [ ] Togliere temporaneamente l’estensione Geyser, lasciare il plugin Paper attivo e verificare il fallback sicuro all’orso polare vanilla.
 - [ ] Modificare i biomi, `spawn-cubs`, nomi e `natural-spawn`, poi usare `/vanillafixes reload`; il comando `grizzly-test` deve restare riservato agli admin e nessun giocatore normale deve poter generare un grizzly.
 - [ ] Ripetere il test con due giocatori Java e due Bedrock/PlayStation nello stesso gruppo.
+
+## Bear Fishing Expedition
+
+Questo modulo richiede l'artifact 0.37.0 del plugin Paper. Non usa resource pack né GUI custom; il test su PlayStation passa dalla normale connessione Geyser.
+
+- [ ] Installare l'artifact 0.37.0 e verificare che il plugin si avvii senza errori.
+- [ ] Preparare un orso polare adulto addomesticato e, quando disponibile, un grizzly adulto addomesticato con un tratto d'acqua raggiungibile entro `water-radius`.
+- [ ] Fare un click destro normale con merluzzo o salmone e verificare che il click resti disponibile per addomesticamento/love mode: non deve partire la spedizione.
+- [ ] Tenere premuto Shift e fare click destro con merluzzo crudo o salmone crudo sull'orso libero e verificare che venga consumato un solo pesce, salvo modalità Creativa.
+- [ ] Verificare che senza acqua raggiungibile il pesce non venga consumato e compaia il messaggio di avviso.
+- [ ] Verificare che l'orso raggiunga fisicamente la fonte d'acqua, senza teletrasporto, e che resti in zona per circa 25 secondi.
+- [ ] Verificare che il server usi le loot table vanilla della pesca: tre estrazioni indipendenti, con risultati fish/junk/treasure coerenti con l'open water; nessun loot custom.
+- [ ] Verificare che dopo la pesca l'orso torni fisicamente dal proprietario e lasci i tre risultati a terra vicino a lui, anche quando alcuni risultati coincidono.
+- [ ] Verificare il cooldown predefinito di 120 secondi e il messaggio con il tempo rimanente.
+- [ ] Verificare che un orso con un passeggero o già in veicolo rifiuti la spedizione senza consumare il pesce.
+- [ ] Modificare `water-radius`, `expedition-duration-seconds`, `cooldown-seconds` e `return-distance`, poi usare `/vanillafixes reload` e verificare i nuovi valori.
+- [ ] Ripetere tutti i casi principali con un giocatore Bedrock su PlayStation tramite Geyser, controllando interazione Shift, messaggi, movimento dell'orso, drop e assenza di desync/crash.
 
 ## Criterio di completamento
 
