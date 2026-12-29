@@ -470,3 +470,24 @@ real-wagon-prototype:
   enabled: false
   max-passengers: 2
   require-empty-hand: true
+
+
+# Wolf Armor Enchanting
+# Supporto esclusivamente per incantesimi vanilla sulla Wolf Armor vanilla.
+# La GUI resta quella normale dell'enchanting table e dell'incudine: nessun item,
+# menu, modello o resource pack custom. Gli incantesimi senza effetto sensato
+# sull'armatura del lupo non vengono mostrati né trasferiti.
+wolf-armor-enchanting:
+  enabled: true
+  enchanting-table: true
+  anvil: true
+  allow-curses: true
+  supported-enchantments:
+    - PROTECTION
+    - FIRE_PROTECTION
+    - BLAST_PROTECTION
+    - THORNS
+    - UNBREAKING
+    - MENDING
+    - BINDING_CURSE
+    - VANISHING_CURSE
