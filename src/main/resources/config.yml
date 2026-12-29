@@ -598,3 +598,13 @@ cold-biome-aurora:
     - "55,255,170"
     - "55,175,255"
     - "175,90,255"
+  aurora-blessing:
+    enabled: true
+    night-vision: true
+    speed-after-ticks: 300
+    speed-duration-ticks: 140
+    heal-period-ticks: 200
+    heal-amount: 1.0
+    luck-after-ticks: 600
+    luck-duration-ticks: 200
+    luck-chance: 0.15
