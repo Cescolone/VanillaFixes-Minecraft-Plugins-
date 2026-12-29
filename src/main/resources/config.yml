@@ -416,6 +416,32 @@ hoglin-herds:
   scan-period-ticks: 20
 
 
+# Parrot Sentinella
+# Un pappagallo sulla spalla sorveglia il proprietario; un pappagallo seduto sorveglia la propria posizione.
+# Le particelle DUST sono server-side e non richiedono resource pack.
+# Il Creeper usa un allarme verde brillante e un suono più forte.
+parrot-sentinel:
+  enabled: true
+  scan-period-ticks: 5
+  detection-radius: 16.0
+  delivery-radius: 32.0
+  critical-creeper-radius: 12.0
+  alert-cooldown-ticks: 80
+  critical-creeper-cooldown-ticks: 80
+  require-line-of-sight: true
+  particle-count: 12
+  critical-particle-count: 24
+  normal-volume: 1.2
+  critical-volume: 2.0
+  colors:
+    creeper: "55,255,45"
+    ranged: "255,215,45"
+    aquatic: "45,180,255"
+    flying: "190,75,255"
+    nether: "255,125,35"
+    melee: "255,65,65"
+
+
 # Allay Logistics Network
 # Una stazione è un Note Block con Chest, Trapped Chest, Copper Chest (anche ossidata/waxed) o Barrel direttamente sotto.
 # Le chest doppie vengono trattate come un unico inventario da 54 slot.
