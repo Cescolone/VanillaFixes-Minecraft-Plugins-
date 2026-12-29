@@ -48,6 +48,7 @@ public final class VanillaFixesPlugin extends JavaPlugin {
     private ElytraThermalsListener elytraThermalsListener;
     private ClimbableChainListener climbableChainListener;
     private WolfArmorEnchantingListener wolfArmorEnchantingListener;
+    private ExperienceBottleListener experienceBottleListener;
 
     @Override
     public void onEnable() {
@@ -65,6 +66,8 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(climbableChainListener, this);
         wolfArmorEnchantingListener = new WolfArmorEnchantingListener(this);
         getServer().getPluginManager().registerEvents(wolfArmorEnchantingListener, this);
+        experienceBottleListener = new ExperienceBottleListener(this);
+        getServer().getPluginManager().registerEvents(experienceBottleListener, this);
         registerVanillaFixesCommand();
         goatHornGroupListener = new GoatHornGroupListener(this);
         getServer().getPluginManager().registerEvents(goatHornGroupListener, this);
@@ -171,6 +174,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         if (wolfArmorEnchantingListener != null) {
             wolfArmorEnchantingListener.shutdown();
         }
+        if (experienceBottleListener != null) {
+            experienceBottleListener.shutdown();
+        }
         stopCampfireRest();
         unregisterRecipes();
     }
@@ -263,6 +269,9 @@ public final class VanillaFixesPlugin extends JavaPlugin {
         }
         if (wolfArmorEnchantingListener != null) {
             wolfArmorEnchantingListener.reload();
+        }
+        if (experienceBottleListener != null) {
+            experienceBottleListener.reload();
         }
     }
 
