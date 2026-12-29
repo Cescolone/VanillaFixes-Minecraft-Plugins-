@@ -46,6 +46,12 @@ Floodgate o altri componenti non sono considerati presenti finché non vengono c
 
 Nessun giocatore normale deve poter creare mob o varianti tramite comandi. Durante il gameplay le entità devono essere incontrabili tramite generazione naturale o tramite un sistema automatico equivalente alla naturale generazione, limitato ai biomi configurati e con crescita/comportamenti coerenti con la vanilla. È ammesso un comando separato di test, riservato agli admin con permesso `vanillafixes.testing`, da usare solo su un server di prova: non è una meccanica di gioco e non deve essere concesso ai giocatori normali.
 
+### Regola delle comunicazioni in-game
+
+Quando un giocatore avvia un’azione con un mob, i messaggi di feedback devono arrivare solo al giocatore che l’ha avviata o al proprietario dell’entità coinvolta. Questo vale per chat, actionbar, titoli, avvisi di errore, conferme, cooldown e stati dell’azione: non devono diventare broadcast globali e non devono riempire la chat degli altri giocatori.
+
+Suoni e particelle possono invece restare ambientali e visibili ai giocatori vicini quando fanno parte dell’effetto naturale dell’azione. Le eccezioni ai messaggi privati sono ammesse solo quando la funzione è esplicitamente di gruppo, come un segnale destinato ai membri dello stesso convoglio o gruppo; anche in quel caso il messaggio va limitato ai partecipanti effettivi, mai a tutto il server.
+
 ## Regola obbligatoria prima di proporre nuove funzioni
 
 Prima di proporre, confermare o implementare qualsiasi funzione bisogna verificare che non esista già nella vanilla di Minecraft 26.3, sia Java sia Bedrock, considerando anche il comportamento tramite Paper e Geyser.
