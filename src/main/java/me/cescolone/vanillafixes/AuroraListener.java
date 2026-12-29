@@ -12,7 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -24,7 +24,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class AuroraListener {
 
     private final VanillaFixesPlugin plugin;
-    private final Set<Biome> coldBiomes = EnumSet.noneOf(Biome.class);
+    private final Set<Biome> coldBiomes = new HashSet<>();
     private final List<Color> colors = new ArrayList<>();
     private BukkitTask task;
 
