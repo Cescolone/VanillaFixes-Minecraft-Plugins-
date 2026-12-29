@@ -363,6 +363,8 @@ Queste idee sono state discusse ma non entrano nella roadmap attiva, nel codice 
 
 Queste idee sono approvate come direzione del progetto, ma non sono ancora implementate né pronte per il test. Prima dello sviluppo verranno definite nei dettagli e ricontrollate contro la vanilla 26.3 e la compatibilità Java + Bedrock tramite Geyser.
 
+- **Happy Ghast Extra Seats — sperimentale** — estensione del Happy Ghast harnessed fino a un massimo di **8 giocatori totali**: un pilota davanti e sette passeggeri. I primi quattro useranno le posizioni vanilla; gli altri quattro useranno sedute server-side aggiuntive nella parte posteriore/laterale del ghast. Il pilota resta l’unico controllore, mentre tutti gli altri restano passeggeri e possono scendere con il comando di dismount vanilla. La funzione non modifica il trasporto di barche o animali. È subordinata a un test reale Java + Bedrock/Geyser: il limite di 8 non sarà dichiarato pronto finché tutti i passeggeri non risultano visibili, stabili e capaci di salire/scendere correttamente su PlayStation. Nessun resource pack o oggetto custom previsto.
+
 - **Conduit Relay Network** — rete di conduit costruita sott’acqua usando conduit vanilla attivi. Il giocatore collega due nodi con Shift + click destro a mano vuota; il collegamento è bidirezionale e richiede un percorso d’acqua continuo tra i nodi. La tratta massima prevista è di 128 blocchi tra due conduit e genera una fascia server-side larga circa 8 blocchi lungo il tunnel. I giocatori immersi nel percorso ricevono Conduit Power; l’effetto termina fuori dall’acqua. Il danno ai mob resta limitato al normale raggio vanilla del conduit e non viene esteso. Blocchi solidi, chunk non caricati o rotture del percorso sospendono la tratta. Nessun oggetto custom, GUI o resource pack; particelle, effetti e suoni restano vanilla per Java e Bedrock tramite Geyser.
 
 - **Chiseled Bookshelf Sequencer** — estensione opzionale del chiseled bookshelf vanilla in una struttura riconoscibile con ingresso e uscita redstone. I sei slot rappresentano sei passaggi: un libro presente indica un passo attivo, uno slot vuoto indica una pausa. Ogni impulso redstone avanza al passo successivo; un impulso di reset riporta il cursore al primo passo e l’uscita genera un impulso soltanto sui passi attivi. L’inserimento e la rimozione dei libri restano compatibili con l’interazione vanilla e il modulo non si attiva sui bookshelf normali privi della struttura redstone prevista. Pensato per porte a pistoni, luci sequenziali, trappole, musica e irrigazione, senza oggetti custom, GUI o resource pack e con logica server-side compatibile con Geyser.
@@ -885,6 +887,8 @@ Un plugin è pronto per la fase di test quando:
 8. Prima di dichiarare una funzione completata, verificare codice, configurazione e build.
 
 ## Cronologia
+
+- 2026-12-29 — Approvato come obiettivo sperimentale Happy Ghast Extra Seats: massimo 8 giocatori totali sullo stesso Happy Ghast, con un pilota e sette passeggeri. La funzionalità resterà non implementata finché il posizionamento e il dismount non saranno verificati su Java e Bedrock tramite Geyser/PlayStation.
 
 - 2026-12-29 — Approvati Conduit Relay Network e Chiseled Bookshelf Sequencer. Il primo estende Conduit Power lungo tunnel d’acqua collegati tra conduit attivi; il secondo usa i sei slot di un chiseled bookshelf come sequenza redstone a passi attivi e pause. Entrambi restano da implementare, compilare e testare su Java + Bedrock/Geyser.
 
