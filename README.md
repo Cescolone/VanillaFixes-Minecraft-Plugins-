@@ -13,7 +13,7 @@ Questo README è la memoria operativa del progetto: ogni nuova chat deve leggerl
 - Compatibilità Bedrock: Geyser installato
 - Client Bedrock prioritario: PlayStation
 - Versione del plugin in sviluppo: 0.40.0
-- Ultima build verificata: 0.39.0 riuscita nella run 461. La 0.40.0 aggiunge il supporto alle corde vanilla dentro Catene arrampicabili+ ed è in compilazione CI.
+- Ultima build verificata: 0.40.0 riuscita nella run 468. Artifact: [VanillaFixes-1af22cebf92fbc272d868d47756e552aec01d214](https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18176766695/zip)
 - Stato: Scortecciatura tramite crafting, Termiche naturali per Elytra, Catene arrampicabili+, Allay Logistics Network, Dolphin Navigator, Bee Pollination, Bat Echolocation, Polar Bear Families, Bear Fishing Expedition, Stray Hunter Behavior, Phantom Roosts, Hoglin Herds, Wolf Armor Enchanting e Experience Bottle Plus sono implementati e pronti per il test pratico; Parrot Sentinella con messaggi chat è in 0.38.2; Vele e vento è in 0.39.0 come modulo sperimentale pronto al test; Grizzly Bears è implementato in versione 0.36.0 come modulo sperimentale disattivato di default; Happy Ghast Extra Seats, Happy Ghast Aerial Boat Passenger e Copper Golem Logistics+ sono implementati in 0.38.0, mentre Aurora con Benedizione dell’Aurora è in 0.38.1; Real Wagon completo è stato spostato tra i progetti ambiziosi/sperimentali
 - Test Java e PlayStation: da eseguire nella fase di test aggregata
 - Prossimo lavoro: verificare la build 0.40.0 e testare Catene arrampicabili+ su Java + PlayStation/Geyser, senza attivarla nel server principale prima della verifica
