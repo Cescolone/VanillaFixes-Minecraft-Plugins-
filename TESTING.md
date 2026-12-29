@@ -550,6 +550,8 @@ Questo modulo richiede sia il plugin Paper sia l’estensione Geyser compilata d
 - [ ] Ripetere il comando con `adult` e `cub`, verificando che sia chiaramente uno strumento di test e non una meccanica disponibile ai giocatori.
 - [ ] Verificare che un gruppo naturale possa comprendere un adulto e uno o più cuccioli.
 - [ ] Verificare che gli animali siano internamente `POLAR_BEAR`, con hitbox, famiglia, cuccioli, danni e interazioni coerenti con il modulo Polar Bear Families.
+- [ ] Dopo l'implementazione del breeding, dare un merluzzo crudo o salmone crudo a ciascuno di due grizzly adulti addomesticati dello stesso proprietario e verificare l'ingresso in love mode.
+- [ ] Verificare che il cucciolo erediti automaticamente proprietario, tag grizzly e compatibilità Bedrock, senza richiedere tre pesci per un nuovo addomesticamento.
 - [ ] Verificare che il nome server-side sia `Grizzly` per l’adulto e `Cucciolo di grizzly` per il cucciolo.
 - [ ] Abilitare `natural-spawn: true` e controllare che lo spawn avvenga solo in TAIGA, OLD_GROWTH_PINE_TAIGA, OLD_GROWTH_SPRUCE_TAIGA e SNOWY_TAIGA.
 - [ ] Verificare che lo spawn naturale resti raro e non riempia il server di entità.
