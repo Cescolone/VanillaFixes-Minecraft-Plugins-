@@ -377,6 +377,7 @@ Finché questi test non sono superati, l’idea resta classificata come ricerca 
 Queste idee sono state discusse ma non entrano nella roadmap attiva, nel codice o nella checklist finché non vengono approvate nuovamente.
 
 - **Mulini e ruote idrauliche** — il concetto di semplice macchina per crafting automatico viene accantonato perché rischierebbe di duplicare il Crafter e gli hopper vanilla. Potrà essere rivalutato solo come sistema originale di pompe idrauliche costruite dal giocatore, capaci di sollevare acqua e alimentare canali o chiuse. Stato: non implementato e non pronto al test.
+- **Shield Parry** — parata perfetta con lo scudo contro attacchi corpo a corpo, con breve apertura sull’attaccante. Proiettili, raggi e altri attacchi a distanza non possono causare stordimento; boss e mob molto grandi riceverebbero al massimo una reazione ridotta. Stato: non implementato, non in roadmap e non pronto al test.
 
 ## Progetti ambiziosi / sperimentali
 
