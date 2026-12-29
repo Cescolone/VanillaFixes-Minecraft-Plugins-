@@ -8,7 +8,7 @@ Ogni sezione va provata sia da Java Edition sia da Bedrock tramite PlayStation/G
 
 ## Installazione
 
-- [ ] Scaricare l'artifact 0.38.0 della run 439: https://api.github.com/repos/Cescolone/VanillaFixes-Minecraft-Plugins-/actions/artifacts/18164212155/zip
+- [ ] Scaricare l'artifact 0.38.1 della build CI dopo la pubblicazione.
 - [ ] Inserire il JAR nella cartella plugins del server.
 - [ ] Riavviare il server.
 - [ ] Controllare la console: non devono esserci errori di caricamento.
@@ -631,15 +631,21 @@ Il modulo estende soltanto i contenitori extra: la gestione vanilla delle chest 
 - [ ] Modificare `horizontal-radius`, `vertical-radius`, `max-targets-per-scan` e i flag `containers.*`, poi usare `/vanillafixes reload`.
 - [ ] Ripetere i casi principali con un giocatore Bedrock su PlayStation tramite Geyser.
 
-## Aurora nei biomi freddi — build 0.38.0
+## Aurora nei biomi freddi — build 0.38.1
 
 - [ ] Entrare di notte in Snowy Plains, Ice Spikes, Snowy Taiga, Grove, Snowy Slopes, Frozen Peaks o Jagged Peaks.
 - [ ] Attendere un evento e verificare fasce sottili verdi, blu e viola sopra il giocatore, senza nastri enormi o cielo coperto.
+- [ ] Restare all’aperto durante l’evento e verificare Visione notturna I senza particelle o icone aggiuntive invasive.
+- [ ] Restare coinvolti per circa 10 secondi e verificare la rigenerazione minima di mezzo cuore, senza superare la vita massima.
+- [ ] Restare sotto l’Aurora per circa 15 secondi e verificare Velocità I temporanea.
+- [ ] Restare sotto l’Aurora per circa 30 secondi e verificare che Fortuna I possa arrivare raramente, senza essere garantita a ogni evento.
+- [ ] Entrare sotto un tetto o in una grotta e verificare che non si accumulino nuovi effetti.
 - [ ] Verificare il suono ambientale leggero e che non compaia alcun messaggio globale in chat.
 - [ ] Controllare che l’effetto sia visibile ai giocatori vicini e che non richieda resource pack.
 - [ ] Verificare che di giorno, fuori dai biomi configurati e nel Nether/End non venga generata l’Aurora.
 - [ ] Ricaricare la configurazione con `/vanillafixes reload` e provare colori, durata, probabilità e biomi modificati.
 - [ ] Ripetere da PlayStation/Geyser verificando particelle, suono e assenza di crash o desync.
+- [ ] Modificare `aurora-blessing.*`, usare `/vanillafixes reload` e verificare che gli effetti siano configurabili senza riavvio.
 
 ## Criterio di completamento
 
