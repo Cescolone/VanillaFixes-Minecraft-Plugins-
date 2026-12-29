@@ -500,3 +500,24 @@ experience-bottle:
   enabled: true
   minimum-experience: 16
   maximum-experience: 32
+
+
+# Grizzly Bears - sperimentale, PlayStation/Geyser first
+# Sul server l'animale resta un Polar Bear vanilla con un tag persistente.
+# La texture marrone viene sostituita solo ai client Bedrock dall'estensione Geyser
+# e dal pack incluso. Lasciare disattivato finché l'estensione Geyser non è installata.
+grizzly-bears:
+  enabled: false
+  natural-spawn: false
+  scan-period-ticks: 1200
+  spawn-chance-per-scan: 0.15
+  spawn-radius: 32
+  spawn-cubs: true
+  show-name: true
+  adult-name: "Grizzly"
+  cub-name: "Cucciolo di grizzly"
+  spawn-biomes:
+    - TAIGA
+    - OLD_GROWTH_PINE_TAIGA
+    - OLD_GROWTH_SPRUCE_TAIGA
+    - SNOWY_TAIGA
